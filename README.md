@@ -38,6 +38,22 @@ npm run db:migrate
 
 The schema separates approved sentence/token data from analysis-run history and student attempts. NLP proposals must be reviewed before publication.
 
+## Vocabulary quizzes
+
+Open [Create a vocabulary quiz](http://localhost:3000/admin/vocabulary) and enter a title. Add questions individually or paste a school vocabulary list with each entry starting on a new line. Review the imported English prompts and Latin forms before saving. Students choose a saved quiz from [Vocabulary quizzes](http://localhost:3000/student/vocabulary). Grading ignores capitalization and macrons, accepts standard gender abbreviations, and shows corrections after submission.
+
+Vocabulary quizzes need Next.js and PostgreSQL. To run the smallest stack with Docker and Node.js installed:
+
+```sh
+docker compose up -d database
+npm install
+npm run db:generate
+npx prisma migrate deploy
+npm run dev
+```
+
+Copy `.env.example` to `.env` before running the host commands. The quiz uses the authored answer key directly.
+
 ## Documentation
 
 - [Architecture](docs/architecture.md)

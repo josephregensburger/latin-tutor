@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { WorkflowSteps } from "@/components/WorkflowSteps";
 
 const workflow = [
@@ -12,6 +13,7 @@ export default function AdminPage() {
     <main className="admin-page">
       <p className="admin-eyebrow">LINGUA · AUTHORING</p>
       <h1>Sentence truthing</h1>
+      <p><Link href="/admin/vocabulary">Create a vocabulary quiz</Link></p>
       <p className="admin-intro">
         NLP output is a proposal. Review and approve every analysis before it enters student practice.
       </p>

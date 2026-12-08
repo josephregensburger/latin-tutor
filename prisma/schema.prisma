@@ -100,3 +100,34 @@ model StudentAttempt {
 
   @@index([sentenceId, createdAt])
 }
+
+enum VocabularyPartOfSpeech {
+  NOUN
+  PLURAL_NOUN
+  INDECLINABLE_NOUN
+  ADVERB
+  ADJECTIVE
+  VERB
+  CONJUNCTION
+  ONE_TERMINATION_ADJECTIVE
+  TWO_TERMINATION_ADJECTIVE
+}
+
+model VocabularyQuiz {
+  id        String               @id @default(cuid())
+  title     String
+  questions VocabularyQuestion[]
+  createdAt DateTime             @default(now())
+}
+
+model VocabularyQuestion {
+  id           String                 @id @default(cuid())
+  quizId       String
+  quiz         VocabularyQuiz         @relation(fields: [quizId], references: [id], onDelete: Cascade)
+  position     Int
+  english      String
+  partOfSpeech VocabularyPartOfSpeech
+  answers      String[]
+
+  @@unique([quizId, position])
+}
