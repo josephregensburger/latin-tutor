@@ -26,11 +26,13 @@ Use this page as the project tracker. Check an item only after its acceptance co
 
 ## Milestone 2 — Evaluate Latin NLP against real course material
 
-- [ ] Select 20–30 representative sentences from the current Latin curriculum.
-- [ ] Confirm the sources and reuse permissions for each sentence.
-- [ ] Install LatinCy in the NLP service and record the model/version used.
+- [x] Select 20–30 representative sentences from the current Latin curriculum.
+- [x] Confirm the sources and reuse permissions for each sentence.
+- [x] Install LatinCy in the NLP service and record the model/version used. Verified in Docker with `la_core_web_lg` 3.9.8 and spaCy 3.8.18.
+- [ ] Fix the test cases "Serve, aquam porta", "Puer currit ut amicum videat.", "Puella librum quem pater dedit legit.", and "Urbs a Romanis capta est". (See notes in ChatGPT)
 - [ ] Run the sample sentences through LatinCy; save the token, morphology, and dependency output.
-- [ ] Run the same sentences through Morpheus where available; preserve multiple candidate parses.
+- [ ] Pilot the Latin-Parsing Stanza `MERG_Classical` checkpoint and Stanford Stanza's official Latin Perseus package on the same sample. Compare both against LatinCy, then choose a second parser for routine truthing.
+- [ ] Compare aligned parser outputs and send substantive conflicts to an LLM for evidence and alternate readings. Audit a sample of agreements for shared errors.
 - [ ] Compare model outputs with a trusted answer for each sentence.
 - [ ] Record errors and ambiguities by category: morphology, syntax, vocabulary, and translation.
 - [ ] Decide which sentence types are safe to include in the first student set.
@@ -41,6 +43,7 @@ Use this page as the project tracker. Check an item only after its acceptance co
 
 - [ ] Generate the Prisma client from `prisma/schema.prisma`.
 - [ ] Create and apply the first PostgreSQL migration.
+- [ ] Verify that PostgreSQL assigns each sentence a unique UUID and that lessons can reuse sentences in their own order.
 - [ ] Add a small seed set of reviewed sentences and annotations.
 - [ ] Represent tokens with positions, lemmas, parts of speech, morphology, and syntactic relations.
 - [ ] Store literal and natural translations, alternate accepted translations, source, difficulty, and grammar topics.

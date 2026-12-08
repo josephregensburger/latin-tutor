@@ -1,6 +1,6 @@
 import os
 from functools import lru_cache
-from typing import Any
+from typing import Annotated, Any
 
 import spacy
 from fastapi import FastAPI, HTTPException
@@ -10,8 +10,44 @@ app = FastAPI(title="Latin NLP service", version="0.1.0")
 MODEL_NAME = os.getenv("LATINCY_MODEL", "la_core_web_lg")
 
 
+def analyze_sentence(text: str) -> dict[str, Any]:
+    try:
+        nlp = load_model()
+    except (OSError, ImportError) as error:
+        raise HTTPException(
+            status_code=503,
+            detail=f"LatinCy model '{MODEL_NAME}' is not installed. Install it before analyzing sentences.",
+        ) from error
+
+    doc = nlp(text)
+    return {
+        "provider": "spacy",
+        "model": MODEL_NAME,
+        "text": text,
+        "tokens": [
+            {
+                "position": index,
+                "text": token.text,
+                "lemma": token.lemma_,
+                "partOfSpeech": token.pos_,
+                "morphology": str(token.morph),
+                "dependency": token.dep_,
+                "headPosition": token.head.i,
+            }
+            for index, token in enumerate(doc)
+        ],
+    }
+
+
+SentenceText = Annotated[str, Field(min_length=1, max_length=2000)]
+
+
+class BulkAnalyzeRequest(BaseModel):
+    texts: list[SentenceText] = Field(min_length=1, max_length=100)
+
+
 class AnalyzeRequest(BaseModel):
-    text: str = Field(min_length=1, max_length=2000)
+    text: SentenceText
 
 
 @lru_cache(maxsize=1)
@@ -31,29 +67,9 @@ def health() -> dict[str, str]:
 
 @app.post("/analyze")
 def analyze(request: AnalyzeRequest) -> dict[str, Any]:
-    try:
-        nlp = load_model()
-    except (OSError, ImportError) as error:
-        raise HTTPException(
-            status_code=503,
-            detail=f"LatinCy model '{MODEL_NAME}' is not installed. Install it before analyzing sentences.",
-        ) from error
+    return analyze_sentence(request.text)
 
-    doc = nlp(request.text)
-    return {
-        "provider": "spacy",
-        "model": MODEL_NAME,
-        "text": request.text,
-        "tokens": [
-            {
-                "position": index,
-                "text": token.text,
-                "lemma": token.lemma_,
-                "partOfSpeech": token.pos_,
-                "morphology": str(token.morph),
-                "dependency": token.dep_,
-                "headPosition": token.head.i,
-            }
-            for index, token in enumerate(doc)
-        ],
-    }
+
+@app.post("/analyze/bulk")
+def bulk_analyze(request: BulkAnalyzeRequest) -> list[dict[str, Any]]:
+    return [analyze_sentence(text) for text in request.texts]

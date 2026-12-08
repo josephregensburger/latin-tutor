@@ -16,6 +16,7 @@ enum SentenceStatus {
 
 model Sentence {
   id                    String           @id @default(cuid())
+  uuid                  String           @unique @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   latin                 String           @unique
   literalTranslation    String?
   translation           String?
@@ -29,10 +30,31 @@ model Sentence {
   tokens                SentenceToken[]
   analysisRuns          AnalysisRun[]
   attempts              StudentAttempt[]
+  lessons               LessonSentence[]
   createdAt             DateTime         @default(now())
   updatedAt             DateTime         @updatedAt
 
   @@index([status, difficulty])
+}
+
+model Lesson {
+  id        String           @id @default(cuid())
+  title     String
+  sentences LessonSentence[]
+  createdAt DateTime         @default(now())
+  updatedAt DateTime         @updatedAt
+}
+
+model LessonSentence {
+  lessonId   String
+  lesson     Lesson   @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  sentenceId String
+  sentence   Sentence @relation(fields: [sentenceId], references: [id], onDelete: Cascade)
+  position   Int
+
+  @@id([lessonId, sentenceId])
+  @@unique([lessonId, position])
+  @@index([sentenceId])
 }
 
 model SentenceToken {
