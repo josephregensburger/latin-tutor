@@ -24,6 +24,16 @@ Use this page as the project tracker. Check an item only after its acceptance co
 
 **Done when:** the web app, database, and NLP service start together on the development Mac, and the student screen and health endpoint load.
 
+## First release priority — School vocabulary quizzes
+
+- [x] Add quiz authoring for English prompts and canonical Latin answers, with a paste-and-review workflow for wrapped school vocabulary lists.
+- [x] Store each quiz and its ordered questions in PostgreSQL.
+- [x] Let students choose a quiz, submit Latin forms, and see a score and corrections by field.
+- [x] Support noun case forms and gender, adjective gender forms, and all four verb principal parts. Handle plural nouns, indeclinable nouns, and adverbs from the supplied list.
+- [ ] Practice with the first school quiz and confirm the answer labels and grading conventions match classroom expectations.
+
+**Done when:** a student can select a school vocabulary quiz and complete it independently of the sentence truthing workflow. Finish this slice before resuming sentence review.
+
 ## Milestone 2 — Evaluate Latin NLP against real course material
 
 - [x] Select 20–30 representative sentences from the current Latin curriculum.
@@ -115,7 +125,6 @@ Use this page as the project tracker. Check an item only after its acceptance co
 - [ ] Add server-side LLM explanations and hints with API keys kept out of the browser.
 - [ ] Add LLM-assisted sentence authoring, with generated content always requiring human approval.
 - [ ] Generate controlled practice sentences from an explicit grammar and vocabulary specification.
-- [ ] Add accounts if more than one student needs separate progress.
 - [ ] Add adaptive sentence selection based on skill-level progress.
 - [ ] Evaluate offline model options if local inference becomes a requirement.
 
@@ -126,3 +135,10 @@ Append a short dated note after each work session: what changed, what is now com
 | Date | Completed | Decisions or blockers | Next task |
 | --- | --- | --- | --- |
 | 2026-11-21 | Milestone 1 complete. Verified `/student`, `/admin`, `/api/health`, and `/api/dbhealth`. The NLP health endpoint reports `la_core_web_lg` ready. | PostgreSQL responds to `SELECT 1` from the web app and is reachable from the terminal via `pgcli`. | Start Milestone 2 by saving the initial LatinCy analyses with their reviewed answers, then select 20–30 representative curriculum sentences. |
+| 2026-12-07 | Added vocabulary quiz authoring, import, and student feedback. Saved a 12-question school vocabulary quiz locally and verified submission and grading. | Quiz grading uses the authored key and runs independently of NLP and sentence review. | Try the quiz with the student and confirm classroom grading conventions. |
+
+## Future vocabulary work
+
+- [ ] Add lightweight sign-in for multiple students and administrators. Keep student practice easy to open and restrict quiz authoring to administrators.
+- [ ] Save each submitted vocabulary response in PostgreSQL with the student, vocabulary entry, answer field, and grading result. Use that history to filter vocabulary and build practice quizzes around words each student struggles with.
+- [ ] Let authors add English cognates as optional vocabulary hints and preserve cognates supplied in parentheses in imported lists. In targeted practice, offer a hint on request after the student answers that word incorrectly. Keep school-style quizzes hint-free. For example, a student who misses `administro` can request “administer” before retrying “manage, direct.”
