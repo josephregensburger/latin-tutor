@@ -1,10 +1,17 @@
 import "dotenv/config";
-import { defineConfig } from "prisma/config";
+import { definePrismaConfig } from "prisma/config";
+import { defineConfig, postgres17, postgresDriver, prisma7Schema } from "@prisma/orm-postgres/config";
+import { databaseUrl } from "./lib/database/connection";
 
-export default defineConfig({
-  schema: "prisma/schema.prisma",
-  migrations: { path: "prisma/migrations" },
-  datasource: {
-    url: process.env.DATABASE_URL ?? "postgresql://latin:latin@localhost:5432/latin_tutor?schema=public",
-  },
+export default definePrismaConfig({
+  orm: defineConfig({
+    contract: prisma7Schema("prisma/schema.prisma", {
+      requiredCapabilities: [...postgres17, ...postgresDriver],
+    }),
+    output: "generated/prisma8",
+    // Contract generation during image builds needs no database or secrets.
+    db: process.env.DATABASE_URL || process.env.DATABASE_USERNAME || process.env.DATABASE_PASSWORD
+      ? { connection: databaseUrl() }
+      : undefined,
+  }),
 });

@@ -1,4 +1,0 @@
-$kind: http-request
-url: "{{Front End URL}}/api/health"
-method: GET
-order: 4000

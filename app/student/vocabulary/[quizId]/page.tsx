@@ -8,16 +8,12 @@ export const dynamic = "force-dynamic";
 
 export default async function VocabularyQuizPage({ params }: { params: Promise<{ quizId: string }> }) {
   const { quizId } = await params;
-  const quiz = await prisma.vocabularyQuiz.findUnique({
-    where: { id: quizId },
-    select: {
-      title: true,
-      questions: {
-        orderBy: { position: "asc" },
-        select: { id: true, english: true, partOfSpeech: true },
-      },
-    },
-  });
+  const quiz = await prisma.orm.public.VocabularyQuiz
+    .whereUnique({ id: quizId })
+    .include("questions", (questions) =>
+      questions.orderBy((question) => question.position.asc()).select("id", "english", "partOfSpeech")
+    )
+    .first();
   if (!quiz) notFound();
 
   const questions = [...quiz.questions];

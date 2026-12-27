@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/database/prisma";
-import { isVocabularyKind, maxAnswerLength, maxQuestions, vocabularyFields } from "@/lib/vocabulary/fields";
+import { type VocabularyKind, isVocabularyKind, maxAnswerLength, maxQuestions, vocabularyFields } from "@/lib/vocabulary/fields";
 
 export async function createQuiz(_previous: string, form: FormData): Promise<string> {
   const title = String(form.get("title") ?? "").trim();
@@ -12,7 +12,7 @@ export async function createQuiz(_previous: string, form: FormData): Promise<str
     return "Enter a quiz title and between 1 and 100 questions.";
   }
 
-  const questions = [];
+  const questions: { position: number; partOfSpeech: VocabularyKind; english: string; answers: string[] }[] = [];
   for (const [position, partOfSpeech] of kinds.entries()) {
     const english = String(form.get(`english-${position}`) ?? "").trim();
     if (!isVocabularyKind(partOfSpeech) || !english || english.length > 240) {
@@ -29,9 +29,9 @@ export async function createQuiz(_previous: string, form: FormData): Promise<str
 
   let quizId: string;
   try {
-    const quiz = await prisma.vocabularyQuiz.create({
-      data: { title, questions: { create: questions } },
-      select: { id: true },
+    const quiz = await prisma.orm.public.VocabularyQuiz.create({
+      title,
+      questions: (relation) => relation.create(questions),
     });
     quizId = quiz.id;
   } catch (error) {

@@ -1,144 +1,247 @@
-# Project development checklist
+# Latin Tutor — Product and Engineering Roadmap
 
-Use this page as the project tracker. Check an item only after its acceptance condition is true in the running app or repository. Add dates or notes beside items when a decision needs context.
+**Version:** 0.2 · December 26, 2026<br>
+**Planning baseline:** December 26, 2026  
+**Owner:** Parent<br>
+**Primary learner:** Student (Latin I)<br>
+**Status:** M1.1 and M1.2 complete. M1.3 design review in progress.<br>
+**Initial target:** A verified, private MVP by Sunday, January 3, 2027. The semester starts Monday, January 4.
 
-## Current state
+## Next session · Home lab deployment rehearsal
 
-- [x] Move the original static lesson into `public/prototype/` so it remains available during the migration.
-- [x] Add the Next.js App Router shell, `/student`, `/admin`, and `/api/health` routes.
-- [x] Add the initial PostgreSQL/Prisma schema and database helper scaffold.
-- [x] Add the Docker Compose services and Python Latin NLP API scaffold.
-- [x] Document the architecture, grammar conventions, and human-reviewed truthing workflow.
-- [x] Install dependencies and verify the scaffold starts successfully.
+Start here before resuming schema design. The goal is to reproduce the local build from GitHub and verify connectivity on the home lab. Keep access restricted to the test client. Student access waits for M6.
 
-## Milestone 1 — Run the foundation locally
+1. Review the working tree on `feat/q3dev`, run checks and commit all intended changes. Exclude secrets, private school materials, learner data and local ingestion tooling.
+2. Push the branch to GitHub and record its commit SHA. Clone or fast-forward the home lab checkout and verify the same SHA.
+3. Confirm the target host, checkout path, credentials, port availability and existing volumes. Document rollback and protect existing data before starting the [Compose stack](../README.md).
+4. Confirm the intended client can reach web. Check web-to-PostgreSQL and web-to-NLP DNS and health, model readiness, database loopback binding and NLP isolation. Restart, repeat the checks and confirm data persists.
+5. Record results and any manual fixes in the [handoff](implementation-status.md). Reassess the January 3 target after the rehearsal and the PostgreSQL extension check.
 
-- [x] Install the required local tools: Node.js 22+, npm, Docker Desktop, and Git.
-- [x] Copy `.env.example` to `.env` for commands run outside Docker.
-- [x] Run `docker compose up --build` successfully.
-- [x] Open the student prototype at `http://localhost:3000/student`.
-- [x] Open the authoring overview at `http://localhost:3000/admin`.
-- [x] Confirm `http://localhost:3000/api/health` returns `status: ok`.
-- [X] Confirm PostgreSQL is healthy and the NLP service reports whether its model is installed.
-- [x] Record any setup fixes in this checklist or README.
+## Release path
 
-**Done when:** the web app, database, and NLP service start together on the development Mac, and the student screen and health endpoint load.
+Release acceptance depends on demonstrated software behavior, linguistic correctness, reliability, privacy and curriculum alignment. Evaluate proficiency, mastery and school performance over time. No learner score, improvement or demonstration of mastery is required for release.
 
-## First release priority — School vocabulary quizzes
+| Milestone | Current state | Evidence needed to advance |
+|---|---|---|
+| M1 Foundation | 2 of 5 tasks complete | Validated schema, isolated migrations and server-enforced ownership |
+| M2 Lexicon and morphology | Pending | Import one verified school list and pass independently reviewed morphology tests |
+| M3 First working tutor | Pending | Verify that Guided and Independent sessions persist, provide targeted feedback and pass the early homework checks below |
+| M4 Paradigms and understanding | Preferred | Verify paradigm drills and transfer to unfamiliar examples |
+| M5 Curriculum and modes | Preferred | Check source-linked activities, scaffolding and deferred exam feedback |
+| M6 Release | Required for Student access | Verify authentication, access isolation, accessibility, backup, restore and private deployment |
 
-- [x] Add quiz authoring for English prompts and canonical Latin answers, with a paste-and-review workflow for wrapped school vocabulary lists.
-- [x] Store each quiz and its ordered questions in PostgreSQL.
-- [x] Let students choose a quiz, submit Latin forms, and see a score and corrections by field.
-- [x] Support noun case forms and gender, adjective gender forms, and all four verb principal parts. Handle plural nouns, indeclinable nouns, and adverbs from the supplied list.
-- [ ] Practice with the first school quiz and confirm the answer labels and grading conventions match classroom expectations.
+Prioritize M1–M3 and M6 if time is short. Parent reviews the demonstrated scope before release. The original estimates below exclude the added rehearsal and are not estimates of remaining work.
 
-**Done when:** a student can select a school vocabulary quiz and complete it independently of the sentence truthing workflow. Finish this slice before resuming sentence review.
+## 1. Product direction
 
-## Milestone 2 — Evaluate Latin NLP against real course material
+Help Student develop durable Latin understanding and prepare for school assessments without replacing classroom instruction. Achieve this through a single shared exercise engine that supports two complementary objectives:
 
-- [x] Select 20–30 representative sentences from the current Latin curriculum.
-- [x] Confirm the sources and reuse permissions for each sentence.
-- [x] Install LatinCy in the NLP service and record the model/version used. Verified in Docker with `la_core_web_lg` 3.9.8 and spaCy 3.8.18.
-- [ ] Fix the test cases "Serve, aquam porta", "Puer currit ut amicum videat.", "Puella librum quem pater dedit legit.", and "Urbs a Romanis capta est". (See notes in ChatGPT)
-- [ ] Run the sample sentences through LatinCy; save the token, morphology, and dependency output.
-- [ ] Pilot the Latin-Parsing Stanza `MERG_Classical` checkpoint and Stanford Stanza's official Latin Perseus package on the same sample. Compare both against LatinCy, then choose a second parser for routine truthing.
-- [ ] Compare aligned parser outputs and send substantive conflicts to an LLM for evidence and alternate readings. Audit a sample of agreements for shared errors.
-- [ ] Compare model outputs with a trusted answer for each sentence.
-- [ ] Record errors and ambiguities by category: morphology, syntax, vocabulary, and translation.
-- [ ] Decide which sentence types are safe to include in the first student set.
+- **Assessment readiness:** recall assigned vocabulary, principal parts and forms; practice quiz-like tasks and paradigms.
+- **Conceptual mastery:** identify grammatical functions, distinguish confusable concepts, explain diagnostic cues and apply knowledge to unfamiliar reviewed examples.
 
-**Done when:** you know where the tools help, where they fail on your course material, and what a human reviewer must confirm.
+The near-term goal is a reliable educational feedback loop, not comprehensive Latin coverage or an AI tutor. Start with deterministic exercises and trustworthy learner evidence; expand capabilities only as demonstrated needs justify them.
 
-## Milestone 3 — Establish the sentence database
+## 2. How to use this roadmap
 
-- [ ] Generate the Prisma client from `prisma/schema.prisma`.
-- [ ] Create and apply the first PostgreSQL migration.
-- [ ] Verify that PostgreSQL assigns each sentence a unique UUID and that lessons can reuse sentences in their own order.
-- [ ] Add a small seed set of reviewed sentences and annotations.
-- [ ] Represent tokens with positions, lemmas, parts of speech, morphology, and syntactic relations.
-- [ ] Store literal and natural translations, alternate accepted translations, source, difficulty, and grammar topics.
-- [ ] Store NLP/LLM analysis runs separately from approved annotations, including provider and model version.
-- [ ] Enforce a publication status so only approved sentences are used in student practice.
-- [ ] Confirm re-analysis creates a new proposal without silently replacing approved data.
+This is the release-level sequence, not a duplicate task backlog.
 
-**Done when:** a sentence and its approved token analysis can be saved, retrieved, and audited in PostgreSQL.
+| Document | Responsibility |
+|---|---|
+| Project charter (v0.2) | Purpose, scope, architectural decisions and acceptance criteria |
+| AGENTS.md | Persistent development, testing, privacy and handoff instructions |
+| Codex implementation plan | Detailed task IDs M1.1–M6.5, proposed time estimates and milestone gates |
+| This roadmap | Release priorities, dependencies, capability progression and exit criteria |
+| Implementation status | Verified completion, blockers, actual coverage, decisions and next task |
 
-## Milestone 4 — Build sentence authoring and truthing
+Treat dates as flexible targets. Inspect the repository and actual progress before doing work. Follow the most recent explicit owner decisions; reconcile contradictory drafts rather than silently overriding them. Do not mark any milestone or release complete until its gate is demonstrated.
 
-- [ ] Add an admin form for Latin text, source, translation, difficulty, and grammar topics.
-- [ ] Call the Python service to propose tokenization, morphology, and dependencies.
-- [ ] Display candidate analyses and make uncertainty or missing model output visible.
-- [ ] Allow the reviewer to edit token forms, lemmas, morphology, roles, and word relationships.
-- [ ] Allow the reviewer to preserve more than one valid analysis where Latin is ambiguous.
-- [ ] Add literal and natural translation fields and record reviewer corrections.
-- [ ] Add draft, in-review, approved, and archived transitions.
-- [ ] Require explicit human approval before a sentence is available to students.
-- [ ] Keep a review history when annotations or translations change.
+Priority definitions:
 
-**Done when:** an administrator can turn an unreviewed sentence into a human-approved exercise, and the complete proposal/review history is retained.
+- **P0:** required for a worthwhile, verified initial release.
+- **P1:** preferred initial MVP scope; may be deferred if availability is limited.
+- **Later:** not a blocker for MVP; revisit after the learner uses the first release.
 
-## Milestone 5 — Build the guided student exercise
+## 3. Release overview
 
-- [ ] Replace the `/student` prototype iframe with native React components while preserving its visual design.
-- [ ] Select only approved sentences, randomly or by chosen grammar topic.
-- [ ] Implement **SCAN**: identify verbs, conjunctions, and clauses.
-- [ ] Implement **LABEL**: identify word class and relevant morphology.
-- [ ] Implement **LINK**: connect verbs, subjects, objects, adjectives, and phrases.
-- [ ] Implement **TRANSLATE**: collect a natural English translation after analysis.
-- [ ] Implement **CHECK**: review tense, agreement, cases, negation, conjunctions, and completeness.
-- [ ] Show one step at a time and provide a way to revisit earlier work.
-- [ ] Preserve a student's in-progress translation between refreshes.
-- [ ] Make the workflow usable on the laptop and iPad-sized screens.
+| Release | Target window | Main outcome |
+|---|---|---|
+| MVP / v1.0 | Dec 26, 2026 – Jan 3, 2027 | First useful practice website, validated lexical/morphology drills, persisted individual history; preferred scope includes paradigm and early-quarter conceptual exercises |
+| v1.1 | Jan–Feb 2027 (proposed) | Expand verified curriculum coverage, competency reporting and evidence-based practice selection |
+| v2 | Longer-term; no committed date | Evaluate AI-assisted instruction and contextual generation; extend carefully into higher cognitive tasks |
+| Beyond v2 | Opportunity-led | Additional languages and optional integrations where justified |
 
-**Done when:** a student can complete a full exercise from an approved sentence without seeing the answer key before submitting their work.
+A limited initial release is acceptable if it satisfies all P0 safeguards. Call it a limited release and document what is missing rather than label it the full preferred MVP.
 
-## Milestone 6 — Deterministic grading and useful feedback
+## 4. MVP / v1.0 — detailed roadmap
 
-- [ ] Check objective morphology and role answers against approved annotations.
-- [ ] Accept explicitly stored alternate answers and terminology variants.
-- [ ] Avoid treating exact string comparison as proof that a free translation is wrong.
-- [ ] Explain an error by pointing to the relevant Latin form or grammatical relationship.
-- [ ] Add graduated hints that guide the student before revealing the answer.
-- [ ] Save stage answers, final translation, completion time, and feedback events.
-- [ ] Show a simple progress summary by grammar skill.
-- [ ] Keep normal answer grading independent of NLP and LLM calls.
+### 4.1 Architectural and educational guardrails (all milestones)
 
-**Done when:** the app gives reliable feedback for structured answers, records attempts, and handles free translation with appropriate flexibility.
+- Preserve the [future read-only home lab reporting design](decisions/002-home-lab-reporting.md) while keeping the tutor independent of the reporting server.
 
-## Milestone 7 — First release acceptance checklist
+- TypeScript, PostgreSQL, Prisma and Docker. Reuse existing repository conventions and home-lab infrastructure. No new frontend framework or database topology without an actual need.
+- One shared database and simple Person identity with a test-user designation. Each practice assessment/session must have personId; responses inherit ownership. Parent's dogfooding must not alter Student's learning record, derived state or item selection. Test users are excluded from aggregate educational reporting.
+- Relational data by default. New JSONB fields only for lexeme.inherent_features and word_form.features, with version-controlled pg_jsonschema CHECK constraints and native PostgreSQL integrity constraints preserved in migrations. No silent relaxation of these safeguards.
+- Distinguish lexical identity, senses, forms, principal parts and grammatical features; allow multiple valid analyses of the same spelling. No passing off unsupported forms as valid.
+- Separate curriculum specifications, supplied school prompts, tutor-generated instances and learner evidence. Do not invent school data; missing values remain unknown. Preserve provenance, item/answer snapshots or immutable versions, and reproducible inputs/seeds.
+- Separate competency, Bloom cognitive process, knowledge type, difficulty, exercise format, mode, confidence, correctness and assistance. Recall success is not conceptual mastery. Guided success is not unassisted evidence. Do not use response time as a mastery penalty.
+- One mobile-first responsive webpage for iPhone, iPad and desktop browsers. Ordinary browser bookmarking, shared authenticated account and server-side session continuation. No native app, PWA installation, service worker, offline functionality, or separate mobile milestone.
+- Keep student content and records private; verify source permissions, owner access, isolated development setup, backups and authorized local deployment. Do not expose a service publicly or change existing infrastructure without owner approval.
 
-- [ ] The app starts through Docker Compose.
-- [ ] An administrator can enter a Latin sentence.
-- [ ] The NLP service returns a proposed analysis for supported sentences.
-- [ ] An administrator can correct and approve the analysis.
-- [ ] Approved sentence data is stored in PostgreSQL.
-- [ ] A student can receive an approved practice sentence.
-- [ ] The student can complete all five translation stages.
-- [ ] Incorrect structured answers receive useful feedback.
-- [ ] Completed exercises are recorded and can be reviewed.
-- [ ] Setup, architecture, grammar conventions, and truthing rules are documented.
+### 4.2 Critical path and estimates
 
-**Done when:** all acceptance items above work in a fresh local setup using a small, human-reviewed sentence set.
+The companion implementation plan contains task IDs and concrete checks. The roadmap intentionally preserves that order.
 
-## Later — Add only when the core workflow is working
+| Milestone | Proposed date | Focused effort | Priority / dependency |
+|---|---|---:|---|
+| M1 Foundation | Dec 26–28 | 2–3 h | P0 |
+| M2 Lexical and morphology engine | Dec 29 | 3–5 h | P0; source curation and M1 services |
+| M3 First working tutor | Dec 30 | 3–4 h | P0; M1–M2 |
+| M4 Paradigms and understanding | Dec 31 | 3–5 h | P1; M2–M3 |
+| M5 Curriculum and learning modes | Jan 1 | 3–4 h | P1; M3 and available M4 capabilities |
+| M6 Dogfooding and release | Jan 2–3 | 2–4 h | P0 for any release; test existing supported scope |
 
-- [ ] Add server-side LLM explanations and hints with API keys kept out of the browser.
-- [ ] Add LLM-assisted sentence authoring, with generated content always requiring human approval.
-- [ ] Generate controlled practice sentences from an explicit grammar and vocabulary specification.
-- [ ] Add adaptive sentence selection based on skill-level progress.
-- [ ] Evaluate offline model options if local inference becomes a requirement.
+Reserve January 2–3 for Parent testing, corrections, backup and restore checks, deployment and acceptance. Defer unfinished P1 features if they would consume this window.
 
-## Session notes
+**Total planning estimate:** 16–25 focused hours with Codex assistance, not a guarantee. M1–M3 alone are approximately 8–12 hours; add M6's mandatory verification/deployment safeguards before even a limited learner-facing release. Work in dependency order, not calendar order. Some independent data curation or pure unit tests can proceed while environment setup is blocked.
 
-Append a short dated note after each work session: what changed, what is now complete, what is blocked, and the next concrete task.
+### M1 — Foundation (P0)
 
-| Date | Completed | Decisions or blockers | Next task |
-| --- | --- | --- | --- |
-| 2026-11-21 | Milestone 1 complete. Verified `/student`, `/admin`, `/api/health`, and `/api/dbhealth`. The NLP health endpoint reports `la_core_web_lg` ready. | PostgreSQL responds to `SELECT 1` from the web app and is reachable from the terminal via `pgcli`. | Start Milestone 2 by saving the initial LatinCy analyses with their reviewed answers, then select 20–30 representative curriculum sentences. |
-| 2026-12-07 | Added vocabulary quiz authoring, import, and student feedback. Saved a 12-question school vocabulary quiz locally and verified submission and grading. | Quiz grading uses the authored key and runs independently of NLP and sentence review. | Try the quiz with the student and confirm classroom grading conventions. |
+**Outcome:** a repeatable isolated development environment with a validated persistence model and separate learning records.
 
-## Future vocabulary work
+- [x] **M1.1** Inventory the existing application, tooling and supplied design artifacts.
+- [x] **M1.2** Verify local Compose networking, health, development and test isolation, startup, credentials, TypeScript, ESLint and Vitest. The [Prisma 8.0.1 upgrade](decisions/003-prisma-8.md) passed isolated migration and application checks.
+- [ ] **M1.3** Resume with `WordForm` after the rehearsal. Review macrons, lookup normalization, alternate analyses, duplicate prevention and review status. Reconcile the lexical and curriculum drafts, then design Person, owned assessments, immutable items, accepted answers and responses.
+- [ ] **M1.4** Supply `pg_jsonschema`, missing from the current PostgreSQL image. Verify extension support, clean migrations, feature checks, uniqueness and foreign keys in isolated environments.
+- [ ] **M1.5** Provision test and learner identities with labeled fixtures. Verify server-side ownership, [Parent read-only review](decisions/001-review-and-ingestion.md), denied cross-person writes and test-history isolation.
 
-- [ ] Add lightweight sign-in for multiple students and administrators. Keep student practice easy to open and restrict quiz authoring to administrators.
-- [ ] Save each submitted vocabulary response in PostgreSQL with the student, vocabulary entry, answer field, and grading result. Use that history to filter vocabulary and build practice quizzes around words each student struggles with.
-- [ ] Let authors add English cognates as optional vocabulary hints and preserve cognates supplied in parentheses in imported lists. In targeted practice, offer a hint on request after the student answers that word incorrectly. Keep school-style quizzes hint-free. For example, a student who misses `administro` can request “administer” before retrying “manage, direct.”
+**Design checkpoint.** [ADR 004](decisions/004-lexical-subtypes.md) covers the approved lexical core, shared principal-part roles and paradigms, Latin nouns, verbs, adjectives, possessives, pronouns, adverbs and sense-specific preposition government. These designs await implementation. The current baseline has eight application models. Verify the school's fourth principal-part convention before importing verb answers.
+
+**Deferred.** Keep [enclitic coordination](design/latin-conjunction.md), generalized case governance, lexical derivation links and [home lab reporting via FDW](decisions/002-home-lab-reporting.md) outside the immediate work. Track the development-only `tar` audit finding for release review.
+
+**Exit gate:** clean startup, successful migration and seed, invalid feature bundles rejected, identical analysis duplicates rejected, authorized access succeeds and cross-person access fails. If PostgreSQL extension setup is blocked, continue only independent code/tests; do not claim the gate passed.
+
+### M2 — Verified lexical data and morphology engine (P0)
+
+**Outcome:** usable, authoritative starter data and reproducible linguistic operations.
+
+- Obtain actual starter vocabulary lists and relevant principal-part conventions from authorized school materials. Begin with a complete early-quarter list (e.g. page 147 if supplied) and familiar words for foundational forms. Preserve the list identity and original order; repeated school quizzes share the same list.
+- Establish ingestion as a first-class task: validate structure/feature values; preserve stable IDs, source references and original spelling; identify duplicate or unresolved entries; support repeatable, idempotent imports with explicit rejected-row reports.
+- Implement lexical lookup, approved glosses, principal parts/stems, form production and form analysis. Initially use verified materialized forms and bounded deterministic paradigms; distinguish unsupported requests from incorrect student responses.
+- Independently curate a golden dataset: reviewed forms, principal parts, accepted alternative parses, incorrect answers, spelling/macron cases and unsupported/irregular cases. Record review and source; never derive the expected golden results solely from the generator under test.
+- Add reproducible sampling and grading contracts for vocabulary and morphology. Preserve answer policies and generator/version provenance.
+
+**Exit gate:** verified starter data, import counts and rejection evidence, deterministic tests pass, ambiguous forms handled correctly, unsupported cases fail closed. If school source pages are missing, continue labeled fixture testing, not school-aligned content claims.
+
+### M3 — First working tutor (P0)
+
+**Outcome:** a complete, independently useful feedback loop on the learner's actual devices.
+
+- Mobile-first one-question-at-a-time browser practice; clear start/resume action and minimal navigation. Support typing/touch selection and explicit uncertainty.
+- Implement reviewed vocabulary recall (both directions where appropriate), principal-part and word-form drills supported by M2. Correct, incorrect and unsure responses have clear, useful feedback.
+- Basic Learn/Guided scaffolding where supported; prioritize Guided and Independent as the minimum release modes. Mode and assistance remain separate from correctness and confidence.
+- Persist immutable served items, responses, timestamps and session summary; handle repeat submissions without duplicates. Resume after reload and server restart.
+- Keep test-account and learner history separate. Validate access to another person's assessment is denied.
+- Adapt phone, tablet and desktop layouts from the beginning: large touch targets, keyboard access, readable Latin with macrons, browser zoom, no hover-dependent controls and no clipped items. The same authenticated person can start on a phone and resume on an iPad or desktop.
+
+- Verify [M3.6](latin-tutor-codex-implementation-plan.md) with reviewed test cases for the first three assignments. Check diagnostic feedback and targeted follow-up without requiring learner participation.
+
+**Exit gate — first usable vertical slice.** Verify that the tutor serves a short reviewed session, returns feedback and a summary, resumes saved practice and isolates individual records. Verify representative phone/tablet/desktop browser layouts and cross-device session continuity. Missing authentic source data means prototype only. Perform M6 release checks before Student uses it on the shared network.
+
+### M4 — Paradigms and conceptual understanding (P1, preferred MVP)
+
+**Outcome:** move beyond isolated recall into structured application and discrimination without uncontrolled sentence generation.
+
+- Reusable paradigm UI with independent cell grading, accepted variants and feedback. Declension varies case/number (and controlled gender when relevant); conjugation fixes tense/voice/mood and varies person/number; synopsis fixes person/number/voice/mood and varies supported tenses.
+- Start with verified earlier material and early-quarter pronouns, then supported regular verbs and bounded passive forms as data permits. Enable six-tense synopses only for verified verbs and voice.
+- Run Experiment 01: five familiar human subject nouns × five suitable transitive verbs, attempting 25 contrast pairs (maximum 50 target sentences). Use deterministic grammatical realization plus seeded/constructive semantic selection; provide clear non-subject antecedents in context. Independently review each accepted pair; record failures, yields and data-model implications. Quarantine unsupported or unreviewed outputs. A smaller reviewed bank is acceptable for student use if the experiment is incomplete, but report the incomplete gate.
+- Integrate at least one contextual distinction, initially reflexive versus non-reflexive pronouns. Work through example, diagnostic cue, near contrast and independent discrimination. Add possessive reference or case versus grammatical function only as verified content/time permit.
+- Add a small number of curated parsing/phrase or constrained translation tasks; grade only validated objective components and alternatives. Do not claim general free-form translation scoring.
+- Adapt tables and analysis layouts for phones (logical sections or labeled table scrolling), tablets and desktops without dropping required cells or feedback.
+
+**Exit gate:** verified cell-level paradigm assessments; at least one taught, independently testable contrast; only reviewed sentences available to learner; report experiment yield and actual supported paradigms. Reuse curated examples if generator yield is weak.
+
+### M5 — Curriculum alignment and instructional modes (P1, preferred MVP)
+
+**Outcome:** practice driven by school's expectations and underlying learning objectives.
+
+- Seed early third-quarter schedule, prioritize first ten instructional days and verified lists; keep day number distinct from assignment/quiz numbering. Represent homework prompts and quiz study specifications honestly; do not generate missing actual school exam questions.
+- Map school activity sections to task types, reusable lists, competency and cognitive/knowledge-type metadata. Maintain the contrast catalog and case/function references. Report import completeness and unavailable source pages.
+- Select practice by current instructional day, upcoming quiz scope or homework concepts. Distinguish quiz-readiness practice from concept practice. Default to taught content; optional preview must be explicit.
+- Complete four modes within supported exercise types: Learn (examples/explanation), Guided (hints), Independent (no pre-response hints, feedback after response) and Exam (deferred feedback). Verify that mode changes assistance, not the Bloom level.
+- Offer a selectable short mobile session (e.g. 3–5 minutes) and a fuller session (~20 minutes): recall, morphology, a paradigm, discrimination and supported contextual exercises. Keep learner pacing flexible and allow smaller quotas.
+- Store underlying response evidence and uncertainty. Apply simple content selection initially; sophisticated adaptive mastery, spacing or 40/40/20 selection can follow in v1.1.
+
+**Exit gate:** traceable early-quarter objectives, reusable shared lists, separate school-readiness and concept practice, four modes behave as specified for supported tasks, mixed practice session works. Report actual days/lists/activities imported and unsupported material.
+
+### M6 — Dogfooding, deployment and release (P0)
+
+**Outcome:** a stable, privately hosted tool with reviewed content, safe access and a clean learner record.
+
+- Parent dogfoods as test user, identifies bad exercises or confusing interactions, and fixes/quarantines issues. Test Guided and Independent behavior, session resume, duplicate submit and feedback.
+- Confirm direct cross-person access attempts fail, test-user aggregate exclusion and no effect on Student's history or selection. Verify Student's clean real learner account before use.
+- Run and record unit, integration/migration, build/type/lint and end-to-end checks using actual repository scripts. Record any failures, unsupported content or unverified tests.
+- Check accessibility and responsive views, including touch, keyboard, zoom, narrow-screen paradigms and cross-device continuation. Verify actual iPhone/iPad Safari when available; if physical devices were unavailable, disclose that compatibility remains unverified and request owner verification rather than claiming success.
+- Prepare local Docker deployment configuration, persistent DB, health check, backup/restore and rollback instructions. Use existing private Debian lab and internal HTTPS/DNS only with explicit approval; no public access. Verify authenticated LAN access.
+- Deliver parent/operator quick start, supported-coverage statement, release notes and outstanding backlog; leave existing environment intact until authorized.
+
+**Release gate:** all P0 gates are verified, real reviewed practice works, identity isolation holds, local deployment and persistence have been checked and owner approves release. An unavailable deployment or unverified safeguard is a blocker, not completed work. If M4/M5 are incomplete, communicate a limited release and remaining scope.
+
+### 4.3 MVP coverage and acceptance matrix
+
+| Capability | Minimum verified release | Preferred MVP |
+|---|---|---|
+| Lexical data | One source-backed starter list, principal parts, reviewed forms | Additional early-quarter lists and reusable references |
+| Morphology | Bounded form production/analysis, accepted alternatives | Paradigm UI, more verified forms/synopses |
+| Conceptual practice | Case and pronoun contrasts, structured parsing, bidirectional translation and targeted retry | Broader contrasts and independent transfer tasks |
+| Curriculum | Traceable starter content aligned to 3-2-1, 3-3-2 and 3-4-3 | First ten instructional days, source-backed homework/quiz specifications |
+| Learning modes | Guided and Independent in narrow form | All four modes for supported exercises |
+| Persistence | Person-specific history, uncertainty, grades and resume | Mixed sessions and further mode/competency evidence |
+| Mobile web | Responsive phone/tablet/desktop browser flow and cross-device continuity | Adaptive table layouts and short-session options |
+| Quality | Golden tests, verified source, safe migration, access isolation, documented deployment | Generator experiment results and wider content review |
+
+No guaranteed grades or complete mastery thresholds are promised. Establish baseline learner evidence before choosing quantitative educational measures. Avoid a single score that hides unassessed versus weak skills.
+
+### 4.4 If availability is limited
+
+- 30–60 minutes: finish the smallest scoped test or verified import/task. Record checkpoint.
+- 1–2 hours: finish a small capability with executable checks.
+- Prioritize M1–M3 plus mandatory M6 checks over adding new exercise families. Defer M4/M5 breadth rather than release incoherent exercises, insecure access or unreliable grading.
+- When a source is missing, ask for the actual page/packet and use clearly labeled fixtures only for tests. When a generator fails, fall back to curated approved examples. When infrastructure is unavailable, continue pure tests and report the blocked release gate.
+- The owner decides whether a limited release is acceptable; security, data isolation, reviewed content and persistent evidence are not discretionary.
+
+## 5. v1.1 — Curriculum breadth and evidence-based practice
+
+**Proposed window:** January–February 2027, after early use and feedback.
+
+- Extend reviewed third-quarter curriculum coverage: pronouns, idioms, passive voice, third/third-io/fourth conjugation, perfect passive system, relative pronouns, case/function, more paradigms and guided parsing.
+- Expand concept contrast catalog and lexical sources incrementally; refine ingestion and regression set based on errors identified in use. Continue deterministic grading where reliable.
+- Add competency reporting with separate readiness and conceptual evidence, unassessed versus weak, assistance, uncertainty and independent reassessment. Introduce prerequisite relationships and misconception classification where evidence supports them.
+- Add simple adaptive scheduling and spaced repetition. Trial previously proposed sampling heuristic: 40% missed/uncertain, 40% new within taught scope, 20% previously successful; adjust based on observed benefit. Consider short browser-based review sessions, not a new app.
+- Improve parent review and exercise quality reporting, still using the simple shared database and authorized person-scoped access.
+
+**Gate to close v1.1:** expanded source-backed coverage, reviewed diagnostics, reproducible selection, and evidence that reporting distinguishes recall from understanding. Measure actual use and compare independent performance on comparable tasks; avoid inventing an effectiveness claim or fixed mastery threshold.
+
+## 6. v2 — AI-assisted instruction and language generalization
+
+**No committed date; gated by a reliable deterministic baseline.**
+
+- Evaluate Latin-specific models and local small language models for explanation, analysis/feedback and constrained contextual generation. Use the curated golden dataset and separate task-specific benchmarks for grammatical validity, semantic coherence, feedback accuracy and cost. Assess actual model capabilities and runtime compatibility; no assumption that a particular model is sufficient.
+- Trial AI-assistance where it adds educational value: contextual explanation, guided translation and bounded composition. Keep deterministic validation as a safeguard; human review and failure paths before publishing unverified outputs.
+- Explore metacognitive coaching, Evaluate/Create tasks, deeper misconception remediation and more robust mastery estimates once enough independent evidence exists.
+- Investigate an AI gateway/control plane (privacy filtering, cost/usage monitoring and reliability) only when model integration justifies it. No default transmission of learner records to external models.
+
+**Exit principle:** measurable improvement over the deterministic baseline, transparent limitations, safe privacy/data handling and validated pedagogical feedback. AI is optional, not a requirement for continuing the product.
+
+## 7. Beyond v2 — optional opportunities
+
+- Generalize reusable pedagogical contracts to other languages, validating with a new language-specific morphology and curriculum adapter.
+- Evaluate corpus ingestion, richer lexical/semantic models, attested examples and constrained sentence-generation scaling only if reviewed content and licensing justify the effort.
+- Consider additional private-access or integrations only upon demonstrated need, with explicit owner authorization. Native apps, public hosting and classroom/tenant management remain deferred rather than implied commitments.
+
+## 8. Repository and review cadence
+
+Suggested organization: keep AGENTS.md at repository root; this roadmap at `docs/roadmap.md` (or root `roadmap.md` if preferred); charter and detailed implementation plan under `docs/`; design references under `docs/design/`. Preserve a short implementation status log and important decision records. Do not assume prior ChatGPT materials are directly available to Codex; supply the files explicitly.
+
+After each milestone, record completed task IDs, commands/tests and results, content coverage, blockers and next task. Review actual progress and Student's feedback with Parent before promoting scope. Revisit later-stage roadmap items after the first release has accumulated useful evidence.
+
+See the [project charter](latin-tutor-project-charter.md), [implementation plan](latin-tutor-codex-implementation-plan.md) and [verification log](implementation-status.md) for scope, task definitions and evidence.

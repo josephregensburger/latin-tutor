@@ -1,3 +1,4 @@
+import { databaseUrl } from "@/lib/database/connection";
 import { NextResponse } from "next/server";
 import { Client } from "pg";
 
@@ -6,15 +7,10 @@ export const runtime = "nodejs";
 const responseOptions = { headers: { "Cache-Control": "no-store" } };
 
 export async function GET() {
-  const connectionString = process.env.DATABASE_URL;
-  if (!connectionString) {
-    return NextResponse.json({ status: "unavailable" }, { ...responseOptions, status: 503 });
-  }
-
   let client: Client | undefined;
   try {
     client = new Client({
-      connectionString,
+      connectionString: databaseUrl(),
       connectionTimeoutMillis: 3000,
       query_timeout: 3000,
     });

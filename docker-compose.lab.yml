@@ -1,0 +1,21 @@
+# Use with -p latin-tutor-lab -f docker-compose.yml -f docker-compose.lab.yml
+# Keep this Debian-based PostgreSQL cluster separate from Alpine volumes.
+services:
+  web:
+    ports: !override
+      - "127.0.0.1:${WEB_PORT:-3030}:3000"
+    volumes: !reset []
+  database:
+    image: latin-tutor-pg17:0.3.4
+    build: ./docker/postgres
+    volumes: !override
+      - lexical_pg17:/var/lib/postgresql/data
+    ports: !override
+      - "127.0.0.1:${DATABASE_PORT:-55432}:5432"
+
+networks:
+  latin-tutor:
+    name: "${COMPOSE_PROJECT_NAME}-db"
+
+volumes:
+  lexical_pg17:

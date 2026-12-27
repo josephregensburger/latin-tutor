@@ -5,3 +5,9 @@ node_modules
 !.env.example
 services/latin-nlp/.venv
 services/latin-nlp/__pycache__
+
+ingestion
+docs/Latin+I+Homework+2026-2027.pdf
+
+generated
+*.log

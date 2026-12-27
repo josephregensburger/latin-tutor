@@ -1,0 +1,331 @@
+// M1.3 standalone design draft. See docs/decisions/004-lexical-subtypes.md.
+// From repository root: npx prisma contract emit --config prisma/drafts/prisma.config.ts
+// SQL notes below describe required future constraints, not applied migrations.
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Lexeme {
+  id               BigInt @id @default(autoincrement())
+  languageCode     String @map("language_code")
+  lemma            String
+  partOfSpeech     String @map("part_of_speech")
+  // SQL: versioned pg_jsonschema object check excluding relational properties.
+  inherentFeatures Json   @default("{}") @map("inherent_features") @db.JsonB
+
+  noun         LatinNoun?
+  verb         LatinVerb?
+  adjective    LatinAdjective?
+  pronoun      LatinPronoun?
+  adverb       LatinAdverb?
+  preposition  LatinPreposition?
+  wordForms    WordForm[]
+  senses       LexicalSense[]
+  principalParts PrincipalPart[]
+
+  // Composite target for language and part-of-speech consistency. Allow homographs.
+  @@unique([id, languageCode, partOfSpeech])
+  @@index([languageCode, lemma], map: "lexeme_lookup_idx")
+  @@map("lexeme")
+}
+
+model Paradigm {
+  languageCode String @map("language_code")
+  partOfSpeech String @map("part_of_speech")
+  code         String
+  nouns        LatinNoun[]
+  verbs        LatinVerb[]
+  adjectives   LatinAdjective[]
+  pronouns     LatinPronoun[]
+  adverbs      LatinAdverb[]
+
+  @@id([languageCode, partOfSpeech, code])
+  @@map("paradigm")
+}
+
+model PrincipalPartRole {
+  id           BigInt @id @default(autoincrement())
+  languageCode String @map("language_code")
+  partOfSpeech String @map("part_of_speech")
+  code         String
+  description  String
+  citations    PrincipalPart[]
+
+  @@unique([languageCode, partOfSpeech, code])
+  @@unique([id, languageCode, partOfSpeech])
+  @@map("principal_part_role")
+}
+
+model PrincipalPart {
+  lexemeId     BigInt  @map("lexeme_id")
+  languageCode String  @map("language_code")
+  partOfSpeech String  @map("part_of_speech")
+  roleId       BigInt  @map("role_id")
+  ordinal      Int     @db.SmallInt // SQL: ordinal > 0
+  citationText String  @map("citation_text")
+  wordFormId   BigInt? @map("word_form_id")
+
+  lexeme   Lexeme            @relation(fields: [lexemeId, languageCode, partOfSpeech], references: [id, languageCode, partOfSpeech], onDelete: Cascade, onUpdate: NoAction)
+  role     PrincipalPartRole @relation(fields: [roleId, languageCode, partOfSpeech], references: [id, languageCode, partOfSpeech], onDelete: Restrict, onUpdate: NoAction)
+  wordForm WordForm?         @relation(fields: [lexemeId, wordFormId], references: [lexemeId, id], onDelete: Restrict, onUpdate: NoAction)
+
+  @@id([lexemeId, roleId])
+  @@unique([lexemeId, ordinal])
+  @@map("principal_part")
+}
+
+// Provisional supporting models from the handoff. WordForm is next for review.
+// SQL: strict versioned pg_jsonschema on features and UNIQUE(lexeme_id, surface_form, features).
+model WordForm {
+  id             BigInt @id @default(autoincrement())
+  lexemeId       BigInt @map("lexeme_id")
+  surfaceForm    String @map("surface_form")
+  searchForm     String @map("search_form")
+  features       Json   @db.JsonB
+  origin         String
+  reviewStatus   String @default("pending") @map("review_status")
+  lexeme         Lexeme @relation(fields: [lexemeId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  principalParts PrincipalPart[]
+
+  @@unique([lexemeId, id])
+  @@index([searchForm])
+  // Native SQL (Prisma 8 cannot express this operator class):
+  // CREATE INDEX word_form_features_idx ON public.word_form USING gin (features jsonb_path_ops);
+  @@map("word_form")
+}
+
+model LexicalSense {
+  id              BigInt  @id @default(autoincrement())
+  lexemeId        BigInt  @map("lexeme_id")
+  gloss           String
+  definition      String?
+  sourceReference String? @map("source_reference")
+  lexeme          Lexeme  @relation(fields: [lexemeId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  government      LatinPrepositionGovernment[]
+
+  @@unique([lexemeId, id])
+  @@map("lexical_sense")
+}
+
+// Subtype scope columns join both parent and paradigm. Defaults alone do not
+// constrain them. SQL must fix language_code = 'la' and part_of_speech to
+// each subtype's specified value. Do not infer regularity from missing input.
+
+model LatinNoun {
+  lexemeId     BigInt @id @map("lexeme_id")
+  languageCode String @default("la") @map("language_code")
+  partOfSpeech String @default("NOUN") @map("part_of_speech")
+  lexeme       Lexeme @relation(fields: [lexemeId, languageCode, partOfSpeech], references: [id, languageCode, partOfSpeech], onDelete: Cascade, onUpdate: NoAction)
+
+  paradigmKey String?   @map("paradigm_key")
+  paradigm    Paradigm? @relation(fields: [languageCode, partOfSpeech, paradigmKey], references: [languageCode, partOfSpeech, code], onDelete: Restrict, onUpdate: NoAction)
+  irregular   Boolean   @default(false)
+  gender            LatinGender
+  declension        Int?              @db.SmallInt
+  declensionSubtype String?           @map("declension_subtype")
+  numberRestriction NumberRestriction @map("number_restriction")
+  indeclinable      Boolean           @default(false)
+  // SQL: declension 1–5 when present, null if indeclinable.
+
+  @@unique([lexemeId, languageCode, partOfSpeech])
+  @@map("latin_noun")
+}
+
+model LatinVerb {
+  lexemeId     BigInt @id @map("lexeme_id")
+  languageCode String @default("la") @map("language_code")
+  partOfSpeech String @default("VERB") @map("part_of_speech")
+  lexeme       Lexeme @relation(fields: [lexemeId, languageCode, partOfSpeech], references: [id, languageCode, partOfSpeech], onDelete: Cascade, onUpdate: NoAction)
+
+  paradigmKey String?   @map("paradigm_key")
+  paradigm    Paradigm? @relation(fields: [languageCode, partOfSpeech, paradigmKey], references: [languageCode, partOfSpeech, code], onDelete: Restrict, onUpdate: NoAction)
+  irregular   Boolean   @default(false)
+  conjugation        Int?                 @db.SmallInt
+  conjugationSubtype LatinVerbSubtype?    @map("conjugation_subtype")
+  voiceBehavior      LatinVoiceBehavior   @map("voice_behavior")
+  personBehavior     LatinPersonBehavior  @map("person_behavior")
+  defective          Boolean              @default(false)
+  // SQL: conjugation 1–4 when present. THIRD_IO requires a non-null 3.
+
+  @@unique([lexemeId, languageCode, partOfSpeech])
+  @@map("latin_verb")
+}
+
+model LatinAdjective {
+  lexemeId     BigInt @id @map("lexeme_id")
+  languageCode String @default("la") @map("language_code")
+  partOfSpeech String @default("ADJECTIVE") @map("part_of_speech")
+  lexeme       Lexeme @relation(fields: [lexemeId, languageCode, partOfSpeech], references: [id, languageCode, partOfSpeech], onDelete: Cascade, onUpdate: NoAction)
+
+  paradigmKey String?   @map("paradigm_key")
+  paradigm    Paradigm? @relation(fields: [languageCode, partOfSpeech, paradigmKey], references: [languageCode, partOfSpeech, code], onDelete: Restrict, onUpdate: NoAction)
+  irregular   Boolean   @default(false)
+  declensionPattern      LatinAdjectiveDeclension?   @map("declension_pattern")
+  terminationCount       Int?                        @map("termination_count") @db.SmallInt
+  comparisonAvailability LatinComparisonAvailability @map("comparison_availability")
+  comparisonIrregular    Boolean                     @default(false) @map("comparison_irregular")
+  indeclinable           Boolean                     @default(false)
+  possessive             LatinPossessive?
+  // SQL: termination_count 1–3 when present, null pattern if indeclinable.
+
+  @@unique([lexemeId, languageCode, partOfSpeech])
+  @@map("latin_adjective")
+}
+
+model LatinPronoun {
+  lexemeId     BigInt @id @map("lexeme_id")
+  languageCode String @default("la") @map("language_code")
+  partOfSpeech String @default("PRONOUN") @map("part_of_speech")
+  lexeme       Lexeme @relation(fields: [lexemeId, languageCode, partOfSpeech], references: [id, languageCode, partOfSpeech], onDelete: Cascade, onUpdate: NoAction)
+
+  paradigmKey String?   @map("paradigm_key")
+  paradigm    Paradigm? @relation(fields: [languageCode, partOfSpeech, paradigmKey], references: [languageCode, partOfSpeech, code], onDelete: Restrict, onUpdate: NoAction)
+  irregular   Boolean   @default(false)
+  pronounType       LatinPronounType       @map("pronoun_type")
+  grammaticalPerson Int?                   @map("grammatical_person") @db.SmallInt
+  reflexiveBehavior LatinReflexiveBehavior @map("reflexive_behavior")
+  usage             LatinPronounUsage
+  defective         Boolean                @default(false)
+  indeclinable      Boolean                @default(false)
+  // SQL: person 1–3 when present, REFLEXIVE type requires REFLEXIVE behavior.
+  // An indeclinable pronoun must have a null paradigm key.
+
+  @@unique([lexemeId, languageCode, partOfSpeech])
+  @@map("latin_pronoun")
+}
+
+model LatinAdverb {
+  lexemeId     BigInt @id @map("lexeme_id")
+  languageCode String @default("la") @map("language_code")
+  partOfSpeech String @default("ADVERB") @map("part_of_speech")
+  lexeme       Lexeme @relation(fields: [lexemeId, languageCode, partOfSpeech], references: [id, languageCode, partOfSpeech], onDelete: Cascade, onUpdate: NoAction)
+
+  paradigmKey String?   @map("paradigm_key")
+  paradigm    Paradigm? @relation(fields: [languageCode, partOfSpeech, paradigmKey], references: [languageCode, partOfSpeech, code], onDelete: Restrict, onUpdate: NoAction)
+  irregular   Boolean   @default(false)
+  comparisonAvailability LatinComparisonAvailability @map("comparison_availability")
+
+  @@unique([lexemeId, languageCode, partOfSpeech])
+  @@map("latin_adverb")
+}
+
+model LatinPreposition {
+  lexemeId     BigInt @id @map("lexeme_id")
+  languageCode String @default("la") @map("language_code")
+  partOfSpeech String @default("PREPOSITION") @map("part_of_speech")
+  lexeme       Lexeme @relation(fields: [lexemeId, languageCode, partOfSpeech], references: [id, languageCode, partOfSpeech], onDelete: Cascade, onUpdate: NoAction)
+
+  placement  LatinPrepositionPlacement
+  government LatinPrepositionGovernment[]
+
+  @@unique([lexemeId, languageCode, partOfSpeech])
+  @@map("latin_preposition")
+}
+
+model LatinPossessive {
+  lexemeId        BigInt               @id @map("lexeme_id")
+  possessorPerson Int                  @map("possessor_person") @db.SmallInt // SQL: 1–3
+  possessorNumber LatinPossessorNumber @map("possessor_number")
+  reflexive       Boolean
+  adjective       LatinAdjective       @relation(fields: [lexemeId], references: [lexemeId], onDelete: Cascade, onUpdate: NoAction)
+
+  @@map("latin_possessive")
+}
+
+model LatinPrepositionGovernment {
+  lexemeId     BigInt           @map("lexeme_id")
+  senseId      BigInt           @map("sense_id")
+  governedCase LatinCase        @map("governed_case")
+  preposition  LatinPreposition @relation(fields: [lexemeId], references: [lexemeId], onDelete: Cascade, onUpdate: NoAction)
+  sense        LexicalSense     @relation(fields: [lexemeId, senseId], references: [lexemeId, id], onDelete: Restrict, onUpdate: NoAction)
+
+  @@id([lexemeId, senseId, governedCase])
+  @@map("latin_preposition_government")
+}
+
+enum LatinGender {
+  MASCULINE
+  FEMININE
+  NEUTER
+  COMMON
+}
+
+enum NumberRestriction {
+  BOTH
+  SINGULAR_ONLY
+  PLURAL_ONLY
+}
+
+enum LatinVerbSubtype {
+  THIRD_IO
+}
+
+enum LatinVoiceBehavior {
+  STANDARD
+  DEPONENT
+  SEMI_DEPONENT
+}
+
+enum LatinPersonBehavior {
+  PERSONAL
+  IMPERSONAL
+  BOTH
+}
+
+enum LatinAdjectiveDeclension {
+  FIRST_SECOND
+  THIRD
+}
+
+enum LatinComparisonAvailability {
+  FULL
+  PARTIAL
+  NONE
+}
+
+enum LatinPossessorNumber {
+  SINGULAR
+  PLURAL
+  BOTH
+}
+
+enum LatinPronounType {
+  PERSONAL
+  REFLEXIVE
+  DEMONSTRATIVE
+  RELATIVE
+  INTERROGATIVE
+  INDEFINITE
+  INTENSIVE
+  IDENTITY
+  NEGATIVE
+}
+
+enum LatinReflexiveBehavior {
+  REFLEXIVE
+  NON_REFLEXIVE
+  BOTH
+}
+
+enum LatinPronounUsage {
+  SUBSTANTIVAL
+  ADJECTIVAL
+  BOTH
+}
+
+enum LatinPrepositionPlacement {
+  PREPOSITIVE
+  POSTPOSITIVE
+  BOTH
+}
+
+enum LatinCase {
+  NOMINATIVE
+  GENITIVE
+  DATIVE
+  ACCUSATIVE
+  ABLATIVE
+  VOCATIVE
+  LOCATIVE
+}

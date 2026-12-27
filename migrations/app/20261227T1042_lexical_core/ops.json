@@ -1,0 +1,2722 @@
+[
+  {
+    "id": "createNativeEnumType.LatinAdjectiveDeclension",
+    "label": "Create enum type \"LatinAdjectiveDeclension\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "type",
+        "name": "LatinAdjectiveDeclension"
+      }
+    },
+    "precheck": [],
+    "execute": [
+      {
+        "description": "create enum type \"LatinAdjectiveDeclension\"",
+        "sql": "CREATE TYPE \"public\".\"LatinAdjectiveDeclension\" AS ENUM ('FIRST_SECOND', 'THIRD')",
+        "params": []
+      }
+    ],
+    "postcheck": []
+  },
+  {
+    "id": "createNativeEnumType.LatinCase",
+    "label": "Create enum type \"LatinCase\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "type",
+        "name": "LatinCase"
+      }
+    },
+    "precheck": [],
+    "execute": [
+      {
+        "description": "create enum type \"LatinCase\"",
+        "sql": "CREATE TYPE \"public\".\"LatinCase\" AS ENUM ('NOMINATIVE', 'GENITIVE', 'DATIVE', 'ACCUSATIVE', 'ABLATIVE', 'VOCATIVE', 'LOCATIVE')",
+        "params": []
+      }
+    ],
+    "postcheck": []
+  },
+  {
+    "id": "createNativeEnumType.LatinComparisonAvailability",
+    "label": "Create enum type \"LatinComparisonAvailability\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "type",
+        "name": "LatinComparisonAvailability"
+      }
+    },
+    "precheck": [],
+    "execute": [
+      {
+        "description": "create enum type \"LatinComparisonAvailability\"",
+        "sql": "CREATE TYPE \"public\".\"LatinComparisonAvailability\" AS ENUM ('FULL', 'PARTIAL', 'NONE')",
+        "params": []
+      }
+    ],
+    "postcheck": []
+  },
+  {
+    "id": "createNativeEnumType.LatinGender",
+    "label": "Create enum type \"LatinGender\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "type",
+        "name": "LatinGender"
+      }
+    },
+    "precheck": [],
+    "execute": [
+      {
+        "description": "create enum type \"LatinGender\"",
+        "sql": "CREATE TYPE \"public\".\"LatinGender\" AS ENUM ('MASCULINE', 'FEMININE', 'NEUTER', 'COMMON')",
+        "params": []
+      }
+    ],
+    "postcheck": []
+  },
+  {
+    "id": "createNativeEnumType.LatinPersonBehavior",
+    "label": "Create enum type \"LatinPersonBehavior\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "type",
+        "name": "LatinPersonBehavior"
+      }
+    },
+    "precheck": [],
+    "execute": [
+      {
+        "description": "create enum type \"LatinPersonBehavior\"",
+        "sql": "CREATE TYPE \"public\".\"LatinPersonBehavior\" AS ENUM ('PERSONAL', 'IMPERSONAL', 'BOTH')",
+        "params": []
+      }
+    ],
+    "postcheck": []
+  },
+  {
+    "id": "createNativeEnumType.LatinPossessorNumber",
+    "label": "Create enum type \"LatinPossessorNumber\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "type",
+        "name": "LatinPossessorNumber"
+      }
+    },
+    "precheck": [],
+    "execute": [
+      {
+        "description": "create enum type \"LatinPossessorNumber\"",
+        "sql": "CREATE TYPE \"public\".\"LatinPossessorNumber\" AS ENUM ('SINGULAR', 'PLURAL', 'BOTH')",
+        "params": []
+      }
+    ],
+    "postcheck": []
+  },
+  {
+    "id": "createNativeEnumType.LatinPrepositionPlacement",
+    "label": "Create enum type \"LatinPrepositionPlacement\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "type",
+        "name": "LatinPrepositionPlacement"
+      }
+    },
+    "precheck": [],
+    "execute": [
+      {
+        "description": "create enum type \"LatinPrepositionPlacement\"",
+        "sql": "CREATE TYPE \"public\".\"LatinPrepositionPlacement\" AS ENUM ('PREPOSITIVE', 'POSTPOSITIVE', 'BOTH')",
+        "params": []
+      }
+    ],
+    "postcheck": []
+  },
+  {
+    "id": "createNativeEnumType.LatinPronounType",
+    "label": "Create enum type \"LatinPronounType\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "type",
+        "name": "LatinPronounType"
+      }
+    },
+    "precheck": [],
+    "execute": [
+      {
+        "description": "create enum type \"LatinPronounType\"",
+        "sql": "CREATE TYPE \"public\".\"LatinPronounType\" AS ENUM ('PERSONAL', 'REFLEXIVE', 'DEMONSTRATIVE', 'RELATIVE', 'INTERROGATIVE', 'INDEFINITE', 'INTENSIVE', 'IDENTITY', 'NEGATIVE')",
+        "params": []
+      }
+    ],
+    "postcheck": []
+  },
+  {
+    "id": "createNativeEnumType.LatinPronounUsage",
+    "label": "Create enum type \"LatinPronounUsage\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "type",
+        "name": "LatinPronounUsage"
+      }
+    },
+    "precheck": [],
+    "execute": [
+      {
+        "description": "create enum type \"LatinPronounUsage\"",
+        "sql": "CREATE TYPE \"public\".\"LatinPronounUsage\" AS ENUM ('SUBSTANTIVAL', 'ADJECTIVAL', 'BOTH')",
+        "params": []
+      }
+    ],
+    "postcheck": []
+  },
+  {
+    "id": "createNativeEnumType.LatinReflexiveBehavior",
+    "label": "Create enum type \"LatinReflexiveBehavior\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "type",
+        "name": "LatinReflexiveBehavior"
+      }
+    },
+    "precheck": [],
+    "execute": [
+      {
+        "description": "create enum type \"LatinReflexiveBehavior\"",
+        "sql": "CREATE TYPE \"public\".\"LatinReflexiveBehavior\" AS ENUM ('REFLEXIVE', 'NON_REFLEXIVE', 'BOTH')",
+        "params": []
+      }
+    ],
+    "postcheck": []
+  },
+  {
+    "id": "createNativeEnumType.LatinVerbSubtype",
+    "label": "Create enum type \"LatinVerbSubtype\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "type",
+        "name": "LatinVerbSubtype"
+      }
+    },
+    "precheck": [],
+    "execute": [
+      {
+        "description": "create enum type \"LatinVerbSubtype\"",
+        "sql": "CREATE TYPE \"public\".\"LatinVerbSubtype\" AS ENUM ('THIRD_IO')",
+        "params": []
+      }
+    ],
+    "postcheck": []
+  },
+  {
+    "id": "createNativeEnumType.LatinVoiceBehavior",
+    "label": "Create enum type \"LatinVoiceBehavior\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "type",
+        "name": "LatinVoiceBehavior"
+      }
+    },
+    "precheck": [],
+    "execute": [
+      {
+        "description": "create enum type \"LatinVoiceBehavior\"",
+        "sql": "CREATE TYPE \"public\".\"LatinVoiceBehavior\" AS ENUM ('STANDARD', 'DEPONENT', 'SEMI_DEPONENT')",
+        "params": []
+      }
+    ],
+    "postcheck": []
+  },
+  {
+    "id": "createNativeEnumType.NumberRestriction",
+    "label": "Create enum type \"NumberRestriction\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "type",
+        "name": "NumberRestriction"
+      }
+    },
+    "precheck": [],
+    "execute": [
+      {
+        "description": "create enum type \"NumberRestriction\"",
+        "sql": "CREATE TYPE \"public\".\"NumberRestriction\" AS ENUM ('BOTH', 'SINGULAR_ONLY', 'PLURAL_ONLY')",
+        "params": []
+      }
+    ],
+    "postcheck": []
+  },
+  {
+    "id": "table.latin_adjective",
+    "label": "Create table \"latin_adjective\"",
+    "summary": "Creates table \"latin_adjective\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "latin_adjective"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"latin_adjective\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"latin_adjective\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"latin_adjective\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"latin_adjective\"",
+        "sql": "CREATE TABLE \"public\".\"latin_adjective\" (\n  \"comparison_availability\" \"LatinComparisonAvailability\" NOT NULL,\n  \"comparison_irregular\" bool DEFAULT false NOT NULL,\n  \"declension_pattern\" \"LatinAdjectiveDeclension\",\n  \"indeclinable\" bool DEFAULT false NOT NULL,\n  \"irregular\" bool DEFAULT false NOT NULL,\n  \"language_code\" text DEFAULT 'la' NOT NULL,\n  \"lexeme_id\" int8 NOT NULL,\n  \"paradigm_key\" text,\n  \"part_of_speech\" text DEFAULT 'ADJECTIVE' NOT NULL,\n  \"termination_count\" int2,\n  PRIMARY KEY (\"lexeme_id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"latin_adjective\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"latin_adjective\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"latin_adjective\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.latin_adverb",
+    "label": "Create table \"latin_adverb\"",
+    "summary": "Creates table \"latin_adverb\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "latin_adverb"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"latin_adverb\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"latin_adverb\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"latin_adverb\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"latin_adverb\"",
+        "sql": "CREATE TABLE \"public\".\"latin_adverb\" (\n  \"comparison_availability\" \"LatinComparisonAvailability\" NOT NULL,\n  \"irregular\" bool DEFAULT false NOT NULL,\n  \"language_code\" text DEFAULT 'la' NOT NULL,\n  \"lexeme_id\" int8 NOT NULL,\n  \"paradigm_key\" text,\n  \"part_of_speech\" text DEFAULT 'ADVERB' NOT NULL,\n  PRIMARY KEY (\"lexeme_id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"latin_adverb\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"latin_adverb\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"latin_adverb\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.latin_noun",
+    "label": "Create table \"latin_noun\"",
+    "summary": "Creates table \"latin_noun\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "latin_noun"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"latin_noun\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"latin_noun\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"latin_noun\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"latin_noun\"",
+        "sql": "CREATE TABLE \"public\".\"latin_noun\" (\n  \"declension\" int2,\n  \"declension_subtype\" text,\n  \"gender\" \"LatinGender\" NOT NULL,\n  \"indeclinable\" bool DEFAULT false NOT NULL,\n  \"irregular\" bool DEFAULT false NOT NULL,\n  \"language_code\" text DEFAULT 'la' NOT NULL,\n  \"lexeme_id\" int8 NOT NULL,\n  \"number_restriction\" \"NumberRestriction\" NOT NULL,\n  \"paradigm_key\" text,\n  \"part_of_speech\" text DEFAULT 'NOUN' NOT NULL,\n  PRIMARY KEY (\"lexeme_id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"latin_noun\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"latin_noun\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"latin_noun\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.latin_possessive",
+    "label": "Create table \"latin_possessive\"",
+    "summary": "Creates table \"latin_possessive\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "latin_possessive"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"latin_possessive\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"latin_possessive\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"latin_possessive\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"latin_possessive\"",
+        "sql": "CREATE TABLE \"public\".\"latin_possessive\" (\n  \"lexeme_id\" int8 NOT NULL,\n  \"possessor_number\" \"LatinPossessorNumber\" NOT NULL,\n  \"possessor_person\" int2 NOT NULL,\n  \"reflexive\" bool NOT NULL,\n  PRIMARY KEY (\"lexeme_id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"latin_possessive\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"latin_possessive\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"latin_possessive\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.latin_preposition",
+    "label": "Create table \"latin_preposition\"",
+    "summary": "Creates table \"latin_preposition\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "latin_preposition"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"latin_preposition\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"latin_preposition\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"latin_preposition\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"latin_preposition\"",
+        "sql": "CREATE TABLE \"public\".\"latin_preposition\" (\n  \"language_code\" text DEFAULT 'la' NOT NULL,\n  \"lexeme_id\" int8 NOT NULL,\n  \"part_of_speech\" text DEFAULT 'PREPOSITION' NOT NULL,\n  \"placement\" \"LatinPrepositionPlacement\" NOT NULL,\n  PRIMARY KEY (\"lexeme_id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"latin_preposition\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"latin_preposition\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"latin_preposition\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.latin_preposition_government",
+    "label": "Create table \"latin_preposition_government\"",
+    "summary": "Creates table \"latin_preposition_government\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "latin_preposition_government"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"latin_preposition_government\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"latin_preposition_government\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"latin_preposition_government\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"latin_preposition_government\"",
+        "sql": "CREATE TABLE \"public\".\"latin_preposition_government\" (\n  \"governed_case\" \"LatinCase\" NOT NULL,\n  \"lexeme_id\" int8 NOT NULL,\n  \"sense_id\" int8 NOT NULL,\n  PRIMARY KEY (\"lexeme_id\", \"sense_id\", \"governed_case\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"latin_preposition_government\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"latin_preposition_government\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"latin_preposition_government\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.latin_pronoun",
+    "label": "Create table \"latin_pronoun\"",
+    "summary": "Creates table \"latin_pronoun\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "latin_pronoun"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"latin_pronoun\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"latin_pronoun\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"latin_pronoun\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"latin_pronoun\"",
+        "sql": "CREATE TABLE \"public\".\"latin_pronoun\" (\n  \"defective\" bool DEFAULT false NOT NULL,\n  \"grammatical_person\" int2,\n  \"indeclinable\" bool DEFAULT false NOT NULL,\n  \"irregular\" bool DEFAULT false NOT NULL,\n  \"language_code\" text DEFAULT 'la' NOT NULL,\n  \"lexeme_id\" int8 NOT NULL,\n  \"paradigm_key\" text,\n  \"part_of_speech\" text DEFAULT 'PRONOUN' NOT NULL,\n  \"pronoun_type\" \"LatinPronounType\" NOT NULL,\n  \"reflexive_behavior\" \"LatinReflexiveBehavior\" NOT NULL,\n  \"usage\" \"LatinPronounUsage\" NOT NULL,\n  PRIMARY KEY (\"lexeme_id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"latin_pronoun\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"latin_pronoun\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"latin_pronoun\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.latin_verb",
+    "label": "Create table \"latin_verb\"",
+    "summary": "Creates table \"latin_verb\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "latin_verb"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"latin_verb\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"latin_verb\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"latin_verb\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"latin_verb\"",
+        "sql": "CREATE TABLE \"public\".\"latin_verb\" (\n  \"conjugation\" int2,\n  \"conjugation_subtype\" \"LatinVerbSubtype\",\n  \"defective\" bool DEFAULT false NOT NULL,\n  \"irregular\" bool DEFAULT false NOT NULL,\n  \"language_code\" text DEFAULT 'la' NOT NULL,\n  \"lexeme_id\" int8 NOT NULL,\n  \"paradigm_key\" text,\n  \"part_of_speech\" text DEFAULT 'VERB' NOT NULL,\n  \"person_behavior\" \"LatinPersonBehavior\" NOT NULL,\n  \"voice_behavior\" \"LatinVoiceBehavior\" NOT NULL,\n  PRIMARY KEY (\"lexeme_id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"latin_verb\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"latin_verb\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"latin_verb\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.lexeme",
+    "label": "Create table \"lexeme\"",
+    "summary": "Creates table \"lexeme\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "lexeme"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"lexeme\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"lexeme\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"lexeme\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"lexeme\"",
+        "sql": "CREATE TABLE \"public\".\"lexeme\" (\n  \"id\" BIGSERIAL NOT NULL,\n  \"inherent_features\" jsonb DEFAULT '{}'::jsonb NOT NULL,\n  \"language_code\" text NOT NULL,\n  \"lemma\" text NOT NULL,\n  \"part_of_speech\" text NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"lexeme\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"lexeme\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"lexeme\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.lexical_sense",
+    "label": "Create table \"lexical_sense\"",
+    "summary": "Creates table \"lexical_sense\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "lexical_sense"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"lexical_sense\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"lexical_sense\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"lexical_sense\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"lexical_sense\"",
+        "sql": "CREATE TABLE \"public\".\"lexical_sense\" (\n  \"definition\" text,\n  \"gloss\" text NOT NULL,\n  \"id\" BIGSERIAL NOT NULL,\n  \"lexeme_id\" int8 NOT NULL,\n  \"source_reference\" text,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"lexical_sense\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"lexical_sense\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"lexical_sense\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.paradigm",
+    "label": "Create table \"paradigm\"",
+    "summary": "Creates table \"paradigm\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "paradigm"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"paradigm\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"paradigm\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"paradigm\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"paradigm\"",
+        "sql": "CREATE TABLE \"public\".\"paradigm\" (\n  \"code\" text NOT NULL,\n  \"language_code\" text NOT NULL,\n  \"part_of_speech\" text NOT NULL,\n  PRIMARY KEY (\"language_code\", \"part_of_speech\", \"code\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"paradigm\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"paradigm\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"paradigm\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.principal_part",
+    "label": "Create table \"principal_part\"",
+    "summary": "Creates table \"principal_part\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "principal_part"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"principal_part\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"principal_part\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"principal_part\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"principal_part\"",
+        "sql": "CREATE TABLE \"public\".\"principal_part\" (\n  \"citation_text\" text NOT NULL,\n  \"language_code\" text NOT NULL,\n  \"lexeme_id\" int8 NOT NULL,\n  \"ordinal\" int2 NOT NULL,\n  \"part_of_speech\" text NOT NULL,\n  \"role_id\" int8 NOT NULL,\n  \"word_form_id\" int8,\n  PRIMARY KEY (\"lexeme_id\", \"role_id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"principal_part\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"principal_part\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"principal_part\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.principal_part_role",
+    "label": "Create table \"principal_part_role\"",
+    "summary": "Creates table \"principal_part_role\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "principal_part_role"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"principal_part_role\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"principal_part_role\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"principal_part_role\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"principal_part_role\"",
+        "sql": "CREATE TABLE \"public\".\"principal_part_role\" (\n  \"code\" text NOT NULL,\n  \"description\" text NOT NULL,\n  \"id\" BIGSERIAL NOT NULL,\n  \"language_code\" text NOT NULL,\n  \"part_of_speech\" text NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"principal_part_role\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"principal_part_role\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"principal_part_role\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.word_form",
+    "label": "Create table \"word_form\"",
+    "summary": "Creates table \"word_form\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "word_form"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"word_form\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"word_form\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"word_form\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"word_form\"",
+        "sql": "CREATE TABLE \"public\".\"word_form\" (\n  \"features\" jsonb NOT NULL,\n  \"id\" BIGSERIAL NOT NULL,\n  \"lexeme_id\" int8 NOT NULL,\n  \"origin\" text NOT NULL,\n  \"review_status\" text DEFAULT 'pending' NOT NULL,\n  \"search_form\" text NOT NULL,\n  \"surface_form\" text NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"word_form\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"word_form\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"word_form\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "index.latin_adjective.latin_adjective_lexeme_id_language_code_part_of_speech_key",
+    "label": "Create index \"latin_adjective_lexeme_id_language_code_part_of_speech_key\" on \"latin_adjective\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "latin_adjective_lexeme_id_language_code_part_of_speech_key",
+        "table": "latin_adjective"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"latin_adjective_lexeme_id_language_code_part_of_speech_key\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"latin_adjective_lexeme_id_language_code_part_of_speech_key\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"latin_adjective_lexeme_id_language_code_part_of_speech_key\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"latin_adjective_lexeme_id_language_code_part_of_speech_key\"",
+        "sql": "CREATE UNIQUE INDEX \"latin_adjective_lexeme_id_language_code_part_of_speech_key\" ON \"public\".\"latin_adjective\" (\"lexeme_id\", \"language_code\", \"part_of_speech\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"latin_adjective_lexeme_id_language_code_part_of_speech_key\" exists on \"latin_adjective\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND \"i\".\"indisunique\" AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"latin_adjective_lexeme_id_language_code_part_of_speech_key\"",
+          "i",
+          "I",
+          "\"public\".\"latin_adjective\"",
+          "btree",
+          "[\"lexeme_id\",\"language_code\",\"part_of_speech\"]",
+          "[0,0,0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.latin_adverb.latin_adverb_lexeme_id_language_code_part_of_speech_key",
+    "label": "Create index \"latin_adverb_lexeme_id_language_code_part_of_speech_key\" on \"latin_adverb\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "latin_adverb_lexeme_id_language_code_part_of_speech_key",
+        "table": "latin_adverb"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"latin_adverb_lexeme_id_language_code_part_of_speech_key\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"latin_adverb_lexeme_id_language_code_part_of_speech_key\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"latin_adverb_lexeme_id_language_code_part_of_speech_key\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"latin_adverb_lexeme_id_language_code_part_of_speech_key\"",
+        "sql": "CREATE UNIQUE INDEX \"latin_adverb_lexeme_id_language_code_part_of_speech_key\" ON \"public\".\"latin_adverb\" (\"lexeme_id\", \"language_code\", \"part_of_speech\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"latin_adverb_lexeme_id_language_code_part_of_speech_key\" exists on \"latin_adverb\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND \"i\".\"indisunique\" AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"latin_adverb_lexeme_id_language_code_part_of_speech_key\"",
+          "i",
+          "I",
+          "\"public\".\"latin_adverb\"",
+          "btree",
+          "[\"lexeme_id\",\"language_code\",\"part_of_speech\"]",
+          "[0,0,0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.latin_noun.latin_noun_lexeme_id_language_code_part_of_speech_key",
+    "label": "Create index \"latin_noun_lexeme_id_language_code_part_of_speech_key\" on \"latin_noun\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "latin_noun_lexeme_id_language_code_part_of_speech_key",
+        "table": "latin_noun"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"latin_noun_lexeme_id_language_code_part_of_speech_key\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"latin_noun_lexeme_id_language_code_part_of_speech_key\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"latin_noun_lexeme_id_language_code_part_of_speech_key\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"latin_noun_lexeme_id_language_code_part_of_speech_key\"",
+        "sql": "CREATE UNIQUE INDEX \"latin_noun_lexeme_id_language_code_part_of_speech_key\" ON \"public\".\"latin_noun\" (\"lexeme_id\", \"language_code\", \"part_of_speech\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"latin_noun_lexeme_id_language_code_part_of_speech_key\" exists on \"latin_noun\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND \"i\".\"indisunique\" AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"latin_noun_lexeme_id_language_code_part_of_speech_key\"",
+          "i",
+          "I",
+          "\"public\".\"latin_noun\"",
+          "btree",
+          "[\"lexeme_id\",\"language_code\",\"part_of_speech\"]",
+          "[0,0,0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.latin_preposition.latin_preposition_lexeme_id_language_code_part_of_speech_key",
+    "label": "Create index \"latin_preposition_lexeme_id_language_code_part_of_speech_key\" on \"latin_preposition\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "latin_preposition_lexeme_id_language_code_part_of_speech_key",
+        "table": "latin_preposition"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"latin_preposition_lexeme_id_language_code_part_of_speech_key\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"latin_preposition_lexeme_id_language_code_part_of_speech_key\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"latin_preposition_lexeme_id_language_code_part_of_speech_key\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"latin_preposition_lexeme_id_language_code_part_of_speech_key\"",
+        "sql": "CREATE UNIQUE INDEX \"latin_preposition_lexeme_id_language_code_part_of_speech_key\" ON \"public\".\"latin_preposition\" (\"lexeme_id\", \"language_code\", \"part_of_speech\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"latin_preposition_lexeme_id_language_code_part_of_speech_key\" exists on \"latin_preposition\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND \"i\".\"indisunique\" AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"latin_preposition_lexeme_id_language_code_part_of_speech_key\"",
+          "i",
+          "I",
+          "\"public\".\"latin_preposition\"",
+          "btree",
+          "[\"lexeme_id\",\"language_code\",\"part_of_speech\"]",
+          "[0,0,0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.latin_pronoun.latin_pronoun_lexeme_id_language_code_part_of_speech_key",
+    "label": "Create index \"latin_pronoun_lexeme_id_language_code_part_of_speech_key\" on \"latin_pronoun\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "latin_pronoun_lexeme_id_language_code_part_of_speech_key",
+        "table": "latin_pronoun"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"latin_pronoun_lexeme_id_language_code_part_of_speech_key\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"latin_pronoun_lexeme_id_language_code_part_of_speech_key\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"latin_pronoun_lexeme_id_language_code_part_of_speech_key\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"latin_pronoun_lexeme_id_language_code_part_of_speech_key\"",
+        "sql": "CREATE UNIQUE INDEX \"latin_pronoun_lexeme_id_language_code_part_of_speech_key\" ON \"public\".\"latin_pronoun\" (\"lexeme_id\", \"language_code\", \"part_of_speech\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"latin_pronoun_lexeme_id_language_code_part_of_speech_key\" exists on \"latin_pronoun\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND \"i\".\"indisunique\" AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"latin_pronoun_lexeme_id_language_code_part_of_speech_key\"",
+          "i",
+          "I",
+          "\"public\".\"latin_pronoun\"",
+          "btree",
+          "[\"lexeme_id\",\"language_code\",\"part_of_speech\"]",
+          "[0,0,0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.latin_verb.latin_verb_lexeme_id_language_code_part_of_speech_key",
+    "label": "Create index \"latin_verb_lexeme_id_language_code_part_of_speech_key\" on \"latin_verb\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "latin_verb_lexeme_id_language_code_part_of_speech_key",
+        "table": "latin_verb"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"latin_verb_lexeme_id_language_code_part_of_speech_key\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"latin_verb_lexeme_id_language_code_part_of_speech_key\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"latin_verb_lexeme_id_language_code_part_of_speech_key\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"latin_verb_lexeme_id_language_code_part_of_speech_key\"",
+        "sql": "CREATE UNIQUE INDEX \"latin_verb_lexeme_id_language_code_part_of_speech_key\" ON \"public\".\"latin_verb\" (\"lexeme_id\", \"language_code\", \"part_of_speech\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"latin_verb_lexeme_id_language_code_part_of_speech_key\" exists on \"latin_verb\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND \"i\".\"indisunique\" AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"latin_verb_lexeme_id_language_code_part_of_speech_key\"",
+          "i",
+          "I",
+          "\"public\".\"latin_verb\"",
+          "btree",
+          "[\"lexeme_id\",\"language_code\",\"part_of_speech\"]",
+          "[0,0,0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.lexeme.lexeme_id_language_code_part_of_speech_key",
+    "label": "Create index \"lexeme_id_language_code_part_of_speech_key\" on \"lexeme\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "lexeme_id_language_code_part_of_speech_key",
+        "table": "lexeme"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"lexeme_id_language_code_part_of_speech_key\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"lexeme_id_language_code_part_of_speech_key\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"lexeme_id_language_code_part_of_speech_key\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"lexeme_id_language_code_part_of_speech_key\"",
+        "sql": "CREATE UNIQUE INDEX \"lexeme_id_language_code_part_of_speech_key\" ON \"public\".\"lexeme\" (\"id\", \"language_code\", \"part_of_speech\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"lexeme_id_language_code_part_of_speech_key\" exists on \"lexeme\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND \"i\".\"indisunique\" AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"lexeme_id_language_code_part_of_speech_key\"",
+          "i",
+          "I",
+          "\"public\".\"lexeme\"",
+          "btree",
+          "[\"id\",\"language_code\",\"part_of_speech\"]",
+          "[0,0,0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.lexeme.lexeme_lookup_idx",
+    "label": "Create index \"lexeme_lookup_idx\" on \"lexeme\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "lexeme_lookup_idx",
+        "table": "lexeme"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"lexeme_lookup_idx\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"lexeme_lookup_idx\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"lexeme_lookup_idx\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"lexeme_lookup_idx\"",
+        "sql": "CREATE INDEX \"lexeme_lookup_idx\" ON \"public\".\"lexeme\" (\"language_code\", \"lemma\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"lexeme_lookup_idx\" exists on \"lexeme\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"lexeme_lookup_idx\"",
+          "i",
+          "I",
+          "\"public\".\"lexeme\"",
+          "btree",
+          "[\"language_code\",\"lemma\"]",
+          "[0,0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.lexical_sense.lexical_sense_lexeme_id_id_key",
+    "label": "Create index \"lexical_sense_lexeme_id_id_key\" on \"lexical_sense\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "lexical_sense_lexeme_id_id_key",
+        "table": "lexical_sense"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"lexical_sense_lexeme_id_id_key\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"lexical_sense_lexeme_id_id_key\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"lexical_sense_lexeme_id_id_key\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"lexical_sense_lexeme_id_id_key\"",
+        "sql": "CREATE UNIQUE INDEX \"lexical_sense_lexeme_id_id_key\" ON \"public\".\"lexical_sense\" (\"lexeme_id\", \"id\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"lexical_sense_lexeme_id_id_key\" exists on \"lexical_sense\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND \"i\".\"indisunique\" AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"lexical_sense_lexeme_id_id_key\"",
+          "i",
+          "I",
+          "\"public\".\"lexical_sense\"",
+          "btree",
+          "[\"lexeme_id\",\"id\"]",
+          "[0,0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.principal_part.principal_part_lexeme_id_ordinal_key",
+    "label": "Create index \"principal_part_lexeme_id_ordinal_key\" on \"principal_part\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "principal_part_lexeme_id_ordinal_key",
+        "table": "principal_part"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"principal_part_lexeme_id_ordinal_key\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"principal_part_lexeme_id_ordinal_key\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"principal_part_lexeme_id_ordinal_key\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"principal_part_lexeme_id_ordinal_key\"",
+        "sql": "CREATE UNIQUE INDEX \"principal_part_lexeme_id_ordinal_key\" ON \"public\".\"principal_part\" (\"lexeme_id\", \"ordinal\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"principal_part_lexeme_id_ordinal_key\" exists on \"principal_part\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND \"i\".\"indisunique\" AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"principal_part_lexeme_id_ordinal_key\"",
+          "i",
+          "I",
+          "\"public\".\"principal_part\"",
+          "btree",
+          "[\"lexeme_id\",\"ordinal\"]",
+          "[0,0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.principal_part_role.principal_part_role_id_language_code_part_of_speech_key",
+    "label": "Create index \"principal_part_role_id_language_code_part_of_speech_key\" on \"principal_part_role\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "principal_part_role_id_language_code_part_of_speech_key",
+        "table": "principal_part_role"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"principal_part_role_id_language_code_part_of_speech_key\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"principal_part_role_id_language_code_part_of_speech_key\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"principal_part_role_id_language_code_part_of_speech_key\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"principal_part_role_id_language_code_part_of_speech_key\"",
+        "sql": "CREATE UNIQUE INDEX \"principal_part_role_id_language_code_part_of_speech_key\" ON \"public\".\"principal_part_role\" (\"id\", \"language_code\", \"part_of_speech\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"principal_part_role_id_language_code_part_of_speech_key\" exists on \"principal_part_role\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND \"i\".\"indisunique\" AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"principal_part_role_id_language_code_part_of_speech_key\"",
+          "i",
+          "I",
+          "\"public\".\"principal_part_role\"",
+          "btree",
+          "[\"id\",\"language_code\",\"part_of_speech\"]",
+          "[0,0,0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.principal_part_role.principal_part_role_language_code_part_of_speech_code_key",
+    "label": "Create index \"principal_part_role_language_code_part_of_speech_code_key\" on \"principal_part_role\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "principal_part_role_language_code_part_of_speech_code_key",
+        "table": "principal_part_role"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"principal_part_role_language_code_part_of_speech_code_key\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"principal_part_role_language_code_part_of_speech_code_key\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"principal_part_role_language_code_part_of_speech_code_key\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"principal_part_role_language_code_part_of_speech_code_key\"",
+        "sql": "CREATE UNIQUE INDEX \"principal_part_role_language_code_part_of_speech_code_key\" ON \"public\".\"principal_part_role\" (\"language_code\", \"part_of_speech\", \"code\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"principal_part_role_language_code_part_of_speech_code_key\" exists on \"principal_part_role\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND \"i\".\"indisunique\" AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"principal_part_role_language_code_part_of_speech_code_key\"",
+          "i",
+          "I",
+          "\"public\".\"principal_part_role\"",
+          "btree",
+          "[\"language_code\",\"part_of_speech\",\"code\"]",
+          "[0,0,0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.word_form.word_form_lexeme_id_id_key",
+    "label": "Create index \"word_form_lexeme_id_id_key\" on \"word_form\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "word_form_lexeme_id_id_key",
+        "table": "word_form"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"word_form_lexeme_id_id_key\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"word_form_lexeme_id_id_key\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"word_form_lexeme_id_id_key\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"word_form_lexeme_id_id_key\"",
+        "sql": "CREATE UNIQUE INDEX \"word_form_lexeme_id_id_key\" ON \"public\".\"word_form\" (\"lexeme_id\", \"id\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"word_form_lexeme_id_id_key\" exists on \"word_form\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND \"i\".\"indisunique\" AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"word_form_lexeme_id_id_key\"",
+          "i",
+          "I",
+          "\"public\".\"word_form\"",
+          "btree",
+          "[\"lexeme_id\",\"id\"]",
+          "[0,0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.word_form.word_form_search_form_idx",
+    "label": "Create index \"word_form_search_form_idx\" on \"word_form\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "word_form_search_form_idx",
+        "table": "word_form"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"word_form_search_form_idx\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"word_form_search_form_idx\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"word_form_search_form_idx\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"word_form_search_form_idx\"",
+        "sql": "CREATE INDEX \"word_form_search_form_idx\" ON \"public\".\"word_form\" (\"search_form\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"word_form_search_form_idx\" exists on \"word_form\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"word_form_search_form_idx\"",
+          "i",
+          "I",
+          "\"public\".\"word_form\"",
+          "btree",
+          "[\"search_form\"]",
+          "[0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.latin_adjective.latin_adjective_lexeme_id_language_code_part_of_speech_fkey",
+    "label": "Add foreign key \"latin_adjective_lexeme_id_language_code_part_of_speech_fkey\" on \"latin_adjective\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "latin_adjective_lexeme_id_language_code_part_of_speech_fkey",
+        "table": "latin_adjective"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"latin_adjective_lexeme_id_language_code_part_of_speech_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "latin_adjective_lexeme_id_language_code_part_of_speech_fkey",
+          "public",
+          "\"public\".\"latin_adjective\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"latin_adjective_lexeme_id_language_code_part_of_speech_fkey\" on \"latin_adjective\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"latin_adjective_lexeme_id_language_code_part_of_speech_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"latin_adjective\"\nADD CONSTRAINT \"latin_adjective_lexeme_id_language_code_part_of_speech_fkey\"\nFOREIGN KEY (\"lexeme_id\", \"language_code\", \"part_of_speech\")\nREFERENCES \"public\".\"lexeme\" (\"id\", \"language_code\", \"part_of_speech\")\nON DELETE CASCADE"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"latin_adjective_lexeme_id_language_code_part_of_speech_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "latin_adjective_lexeme_id_language_code_part_of_speech_fkey",
+          "public",
+          "\"public\".\"latin_adjective\"",
+          "f",
+          "[\"lexeme_id\",\"language_code\",\"part_of_speech\"]",
+          "\"public\".\"lexeme\"",
+          "[\"id\",\"language_code\",\"part_of_speech\"]",
+          "c",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.latin_adjective.latin_adjective_language_code_part_of_speech_paradigm_key_fkey",
+    "label": "Add foreign key \"latin_adjective_language_code_part_of_speech_paradigm_key_fkey\" on \"latin_adjective\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "latin_adjective_language_code_part_of_speech_paradigm_key_fkey",
+        "table": "latin_adjective"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"latin_adjective_language_code_part_of_speech_paradigm_key_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "latin_adjective_language_code_part_of_speech_paradigm_key_fkey",
+          "public",
+          "\"public\".\"latin_adjective\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"latin_adjective_language_code_part_of_speech_paradigm_key_fkey\" on \"latin_adjective\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"latin_adjective_language_code_part_of_speech_paradigm_key_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"latin_adjective\"\nADD CONSTRAINT \"latin_adjective_language_code_part_of_speech_paradigm_key_fkey\"\nFOREIGN KEY (\"language_code\", \"part_of_speech\", \"paradigm_key\")\nREFERENCES \"public\".\"paradigm\" (\"language_code\", \"part_of_speech\", \"code\")\nON DELETE RESTRICT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"latin_adjective_language_code_part_of_speech_paradigm_key_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "latin_adjective_language_code_part_of_speech_paradigm_key_fkey",
+          "public",
+          "\"public\".\"latin_adjective\"",
+          "f",
+          "[\"language_code\",\"part_of_speech\",\"paradigm_key\"]",
+          "\"public\".\"paradigm\"",
+          "[\"language_code\",\"part_of_speech\",\"code\"]",
+          "r",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.latin_adverb.latin_adverb_lexeme_id_language_code_part_of_speech_fkey",
+    "label": "Add foreign key \"latin_adverb_lexeme_id_language_code_part_of_speech_fkey\" on \"latin_adverb\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "latin_adverb_lexeme_id_language_code_part_of_speech_fkey",
+        "table": "latin_adverb"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"latin_adverb_lexeme_id_language_code_part_of_speech_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "latin_adverb_lexeme_id_language_code_part_of_speech_fkey",
+          "public",
+          "\"public\".\"latin_adverb\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"latin_adverb_lexeme_id_language_code_part_of_speech_fkey\" on \"latin_adverb\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"latin_adverb_lexeme_id_language_code_part_of_speech_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"latin_adverb\"\nADD CONSTRAINT \"latin_adverb_lexeme_id_language_code_part_of_speech_fkey\"\nFOREIGN KEY (\"lexeme_id\", \"language_code\", \"part_of_speech\")\nREFERENCES \"public\".\"lexeme\" (\"id\", \"language_code\", \"part_of_speech\")\nON DELETE CASCADE"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"latin_adverb_lexeme_id_language_code_part_of_speech_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "latin_adverb_lexeme_id_language_code_part_of_speech_fkey",
+          "public",
+          "\"public\".\"latin_adverb\"",
+          "f",
+          "[\"lexeme_id\",\"language_code\",\"part_of_speech\"]",
+          "\"public\".\"lexeme\"",
+          "[\"id\",\"language_code\",\"part_of_speech\"]",
+          "c",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.latin_adverb.latin_adverb_language_code_part_of_speech_paradigm_key_fkey",
+    "label": "Add foreign key \"latin_adverb_language_code_part_of_speech_paradigm_key_fkey\" on \"latin_adverb\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "latin_adverb_language_code_part_of_speech_paradigm_key_fkey",
+        "table": "latin_adverb"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"latin_adverb_language_code_part_of_speech_paradigm_key_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "latin_adverb_language_code_part_of_speech_paradigm_key_fkey",
+          "public",
+          "\"public\".\"latin_adverb\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"latin_adverb_language_code_part_of_speech_paradigm_key_fkey\" on \"latin_adverb\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"latin_adverb_language_code_part_of_speech_paradigm_key_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"latin_adverb\"\nADD CONSTRAINT \"latin_adverb_language_code_part_of_speech_paradigm_key_fkey\"\nFOREIGN KEY (\"language_code\", \"part_of_speech\", \"paradigm_key\")\nREFERENCES \"public\".\"paradigm\" (\"language_code\", \"part_of_speech\", \"code\")\nON DELETE RESTRICT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"latin_adverb_language_code_part_of_speech_paradigm_key_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "latin_adverb_language_code_part_of_speech_paradigm_key_fkey",
+          "public",
+          "\"public\".\"latin_adverb\"",
+          "f",
+          "[\"language_code\",\"part_of_speech\",\"paradigm_key\"]",
+          "\"public\".\"paradigm\"",
+          "[\"language_code\",\"part_of_speech\",\"code\"]",
+          "r",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.latin_noun.latin_noun_lexeme_id_language_code_part_of_speech_fkey",
+    "label": "Add foreign key \"latin_noun_lexeme_id_language_code_part_of_speech_fkey\" on \"latin_noun\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "latin_noun_lexeme_id_language_code_part_of_speech_fkey",
+        "table": "latin_noun"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"latin_noun_lexeme_id_language_code_part_of_speech_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "latin_noun_lexeme_id_language_code_part_of_speech_fkey",
+          "public",
+          "\"public\".\"latin_noun\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"latin_noun_lexeme_id_language_code_part_of_speech_fkey\" on \"latin_noun\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"latin_noun_lexeme_id_language_code_part_of_speech_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"latin_noun\"\nADD CONSTRAINT \"latin_noun_lexeme_id_language_code_part_of_speech_fkey\"\nFOREIGN KEY (\"lexeme_id\", \"language_code\", \"part_of_speech\")\nREFERENCES \"public\".\"lexeme\" (\"id\", \"language_code\", \"part_of_speech\")\nON DELETE CASCADE"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"latin_noun_lexeme_id_language_code_part_of_speech_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "latin_noun_lexeme_id_language_code_part_of_speech_fkey",
+          "public",
+          "\"public\".\"latin_noun\"",
+          "f",
+          "[\"lexeme_id\",\"language_code\",\"part_of_speech\"]",
+          "\"public\".\"lexeme\"",
+          "[\"id\",\"language_code\",\"part_of_speech\"]",
+          "c",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.latin_noun.latin_noun_language_code_part_of_speech_paradigm_key_fkey",
+    "label": "Add foreign key \"latin_noun_language_code_part_of_speech_paradigm_key_fkey\" on \"latin_noun\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "latin_noun_language_code_part_of_speech_paradigm_key_fkey",
+        "table": "latin_noun"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"latin_noun_language_code_part_of_speech_paradigm_key_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "latin_noun_language_code_part_of_speech_paradigm_key_fkey",
+          "public",
+          "\"public\".\"latin_noun\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"latin_noun_language_code_part_of_speech_paradigm_key_fkey\" on \"latin_noun\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"latin_noun_language_code_part_of_speech_paradigm_key_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"latin_noun\"\nADD CONSTRAINT \"latin_noun_language_code_part_of_speech_paradigm_key_fkey\"\nFOREIGN KEY (\"language_code\", \"part_of_speech\", \"paradigm_key\")\nREFERENCES \"public\".\"paradigm\" (\"language_code\", \"part_of_speech\", \"code\")\nON DELETE RESTRICT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"latin_noun_language_code_part_of_speech_paradigm_key_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "latin_noun_language_code_part_of_speech_paradigm_key_fkey",
+          "public",
+          "\"public\".\"latin_noun\"",
+          "f",
+          "[\"language_code\",\"part_of_speech\",\"paradigm_key\"]",
+          "\"public\".\"paradigm\"",
+          "[\"language_code\",\"part_of_speech\",\"code\"]",
+          "r",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.latin_possessive.latin_possessive_lexeme_id_fkey",
+    "label": "Add foreign key \"latin_possessive_lexeme_id_fkey\" on \"latin_possessive\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "latin_possessive_lexeme_id_fkey",
+        "table": "latin_possessive"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"latin_possessive_lexeme_id_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "latin_possessive_lexeme_id_fkey",
+          "public",
+          "\"public\".\"latin_possessive\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"latin_possessive_lexeme_id_fkey\" on \"latin_possessive\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"latin_possessive_lexeme_id_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"latin_possessive\"\nADD CONSTRAINT \"latin_possessive_lexeme_id_fkey\"\nFOREIGN KEY (\"lexeme_id\")\nREFERENCES \"public\".\"latin_adjective\" (\"lexeme_id\")\nON DELETE CASCADE"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"latin_possessive_lexeme_id_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "latin_possessive_lexeme_id_fkey",
+          "public",
+          "\"public\".\"latin_possessive\"",
+          "f",
+          "[\"lexeme_id\"]",
+          "\"public\".\"latin_adjective\"",
+          "[\"lexeme_id\"]",
+          "c",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.latin_preposition.latin_preposition_lexeme_id_language_code_part_of_speech_fkey",
+    "label": "Add foreign key \"latin_preposition_lexeme_id_language_code_part_of_speech_fkey\" on \"latin_preposition\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "latin_preposition_lexeme_id_language_code_part_of_speech_fkey",
+        "table": "latin_preposition"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"latin_preposition_lexeme_id_language_code_part_of_speech_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "latin_preposition_lexeme_id_language_code_part_of_speech_fkey",
+          "public",
+          "\"public\".\"latin_preposition\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"latin_preposition_lexeme_id_language_code_part_of_speech_fkey\" on \"latin_preposition\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"latin_preposition_lexeme_id_language_code_part_of_speech_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"latin_preposition\"\nADD CONSTRAINT \"latin_preposition_lexeme_id_language_code_part_of_speech_fkey\"\nFOREIGN KEY (\"lexeme_id\", \"language_code\", \"part_of_speech\")\nREFERENCES \"public\".\"lexeme\" (\"id\", \"language_code\", \"part_of_speech\")\nON DELETE CASCADE"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"latin_preposition_lexeme_id_language_code_part_of_speech_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "latin_preposition_lexeme_id_language_code_part_of_speech_fkey",
+          "public",
+          "\"public\".\"latin_preposition\"",
+          "f",
+          "[\"lexeme_id\",\"language_code\",\"part_of_speech\"]",
+          "\"public\".\"lexeme\"",
+          "[\"id\",\"language_code\",\"part_of_speech\"]",
+          "c",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.latin_preposition_government.latin_preposition_government_lexeme_id_fkey",
+    "label": "Add foreign key \"latin_preposition_government_lexeme_id_fkey\" on \"latin_preposition_government\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "latin_preposition_government_lexeme_id_fkey",
+        "table": "latin_preposition_government"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"latin_preposition_government_lexeme_id_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "latin_preposition_government_lexeme_id_fkey",
+          "public",
+          "\"public\".\"latin_preposition_government\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"latin_preposition_government_lexeme_id_fkey\" on \"latin_preposition_government\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"latin_preposition_government_lexeme_id_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"latin_preposition_government\"\nADD CONSTRAINT \"latin_preposition_government_lexeme_id_fkey\"\nFOREIGN KEY (\"lexeme_id\")\nREFERENCES \"public\".\"latin_preposition\" (\"lexeme_id\")\nON DELETE CASCADE"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"latin_preposition_government_lexeme_id_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "latin_preposition_government_lexeme_id_fkey",
+          "public",
+          "\"public\".\"latin_preposition_government\"",
+          "f",
+          "[\"lexeme_id\"]",
+          "\"public\".\"latin_preposition\"",
+          "[\"lexeme_id\"]",
+          "c",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.latin_preposition_government.latin_preposition_government_lexeme_id_sense_id_fkey",
+    "label": "Add foreign key \"latin_preposition_government_lexeme_id_sense_id_fkey\" on \"latin_preposition_government\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "latin_preposition_government_lexeme_id_sense_id_fkey",
+        "table": "latin_preposition_government"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"latin_preposition_government_lexeme_id_sense_id_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "latin_preposition_government_lexeme_id_sense_id_fkey",
+          "public",
+          "\"public\".\"latin_preposition_government\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"latin_preposition_government_lexeme_id_sense_id_fkey\" on \"latin_preposition_government\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"latin_preposition_government_lexeme_id_sense_id_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"latin_preposition_government\"\nADD CONSTRAINT \"latin_preposition_government_lexeme_id_sense_id_fkey\"\nFOREIGN KEY (\"lexeme_id\", \"sense_id\")\nREFERENCES \"public\".\"lexical_sense\" (\"lexeme_id\", \"id\")\nON DELETE RESTRICT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"latin_preposition_government_lexeme_id_sense_id_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "latin_preposition_government_lexeme_id_sense_id_fkey",
+          "public",
+          "\"public\".\"latin_preposition_government\"",
+          "f",
+          "[\"lexeme_id\",\"sense_id\"]",
+          "\"public\".\"lexical_sense\"",
+          "[\"lexeme_id\",\"id\"]",
+          "r",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.latin_pronoun.latin_pronoun_lexeme_id_language_code_part_of_speech_fkey",
+    "label": "Add foreign key \"latin_pronoun_lexeme_id_language_code_part_of_speech_fkey\" on \"latin_pronoun\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "latin_pronoun_lexeme_id_language_code_part_of_speech_fkey",
+        "table": "latin_pronoun"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"latin_pronoun_lexeme_id_language_code_part_of_speech_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "latin_pronoun_lexeme_id_language_code_part_of_speech_fkey",
+          "public",
+          "\"public\".\"latin_pronoun\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"latin_pronoun_lexeme_id_language_code_part_of_speech_fkey\" on \"latin_pronoun\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"latin_pronoun_lexeme_id_language_code_part_of_speech_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"latin_pronoun\"\nADD CONSTRAINT \"latin_pronoun_lexeme_id_language_code_part_of_speech_fkey\"\nFOREIGN KEY (\"lexeme_id\", \"language_code\", \"part_of_speech\")\nREFERENCES \"public\".\"lexeme\" (\"id\", \"language_code\", \"part_of_speech\")\nON DELETE CASCADE"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"latin_pronoun_lexeme_id_language_code_part_of_speech_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "latin_pronoun_lexeme_id_language_code_part_of_speech_fkey",
+          "public",
+          "\"public\".\"latin_pronoun\"",
+          "f",
+          "[\"lexeme_id\",\"language_code\",\"part_of_speech\"]",
+          "\"public\".\"lexeme\"",
+          "[\"id\",\"language_code\",\"part_of_speech\"]",
+          "c",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.latin_pronoun.latin_pronoun_language_code_part_of_speech_paradigm_key_fkey",
+    "label": "Add foreign key \"latin_pronoun_language_code_part_of_speech_paradigm_key_fkey\" on \"latin_pronoun\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "latin_pronoun_language_code_part_of_speech_paradigm_key_fkey",
+        "table": "latin_pronoun"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"latin_pronoun_language_code_part_of_speech_paradigm_key_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "latin_pronoun_language_code_part_of_speech_paradigm_key_fkey",
+          "public",
+          "\"public\".\"latin_pronoun\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"latin_pronoun_language_code_part_of_speech_paradigm_key_fkey\" on \"latin_pronoun\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"latin_pronoun_language_code_part_of_speech_paradigm_key_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"latin_pronoun\"\nADD CONSTRAINT \"latin_pronoun_language_code_part_of_speech_paradigm_key_fkey\"\nFOREIGN KEY (\"language_code\", \"part_of_speech\", \"paradigm_key\")\nREFERENCES \"public\".\"paradigm\" (\"language_code\", \"part_of_speech\", \"code\")\nON DELETE RESTRICT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"latin_pronoun_language_code_part_of_speech_paradigm_key_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "latin_pronoun_language_code_part_of_speech_paradigm_key_fkey",
+          "public",
+          "\"public\".\"latin_pronoun\"",
+          "f",
+          "[\"language_code\",\"part_of_speech\",\"paradigm_key\"]",
+          "\"public\".\"paradigm\"",
+          "[\"language_code\",\"part_of_speech\",\"code\"]",
+          "r",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.latin_verb.latin_verb_lexeme_id_language_code_part_of_speech_fkey",
+    "label": "Add foreign key \"latin_verb_lexeme_id_language_code_part_of_speech_fkey\" on \"latin_verb\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "latin_verb_lexeme_id_language_code_part_of_speech_fkey",
+        "table": "latin_verb"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"latin_verb_lexeme_id_language_code_part_of_speech_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "latin_verb_lexeme_id_language_code_part_of_speech_fkey",
+          "public",
+          "\"public\".\"latin_verb\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"latin_verb_lexeme_id_language_code_part_of_speech_fkey\" on \"latin_verb\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"latin_verb_lexeme_id_language_code_part_of_speech_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"latin_verb\"\nADD CONSTRAINT \"latin_verb_lexeme_id_language_code_part_of_speech_fkey\"\nFOREIGN KEY (\"lexeme_id\", \"language_code\", \"part_of_speech\")\nREFERENCES \"public\".\"lexeme\" (\"id\", \"language_code\", \"part_of_speech\")\nON DELETE CASCADE"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"latin_verb_lexeme_id_language_code_part_of_speech_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "latin_verb_lexeme_id_language_code_part_of_speech_fkey",
+          "public",
+          "\"public\".\"latin_verb\"",
+          "f",
+          "[\"lexeme_id\",\"language_code\",\"part_of_speech\"]",
+          "\"public\".\"lexeme\"",
+          "[\"id\",\"language_code\",\"part_of_speech\"]",
+          "c",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.latin_verb.latin_verb_language_code_part_of_speech_paradigm_key_fkey",
+    "label": "Add foreign key \"latin_verb_language_code_part_of_speech_paradigm_key_fkey\" on \"latin_verb\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "latin_verb_language_code_part_of_speech_paradigm_key_fkey",
+        "table": "latin_verb"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"latin_verb_language_code_part_of_speech_paradigm_key_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "latin_verb_language_code_part_of_speech_paradigm_key_fkey",
+          "public",
+          "\"public\".\"latin_verb\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"latin_verb_language_code_part_of_speech_paradigm_key_fkey\" on \"latin_verb\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"latin_verb_language_code_part_of_speech_paradigm_key_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"latin_verb\"\nADD CONSTRAINT \"latin_verb_language_code_part_of_speech_paradigm_key_fkey\"\nFOREIGN KEY (\"language_code\", \"part_of_speech\", \"paradigm_key\")\nREFERENCES \"public\".\"paradigm\" (\"language_code\", \"part_of_speech\", \"code\")\nON DELETE RESTRICT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"latin_verb_language_code_part_of_speech_paradigm_key_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "latin_verb_language_code_part_of_speech_paradigm_key_fkey",
+          "public",
+          "\"public\".\"latin_verb\"",
+          "f",
+          "[\"language_code\",\"part_of_speech\",\"paradigm_key\"]",
+          "\"public\".\"paradigm\"",
+          "[\"language_code\",\"part_of_speech\",\"code\"]",
+          "r",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.lexical_sense.lexical_sense_lexeme_id_fkey",
+    "label": "Add foreign key \"lexical_sense_lexeme_id_fkey\" on \"lexical_sense\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "lexical_sense_lexeme_id_fkey",
+        "table": "lexical_sense"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"lexical_sense_lexeme_id_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "lexical_sense_lexeme_id_fkey",
+          "public",
+          "\"public\".\"lexical_sense\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"lexical_sense_lexeme_id_fkey\" on \"lexical_sense\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"lexical_sense_lexeme_id_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"lexical_sense\"\nADD CONSTRAINT \"lexical_sense_lexeme_id_fkey\"\nFOREIGN KEY (\"lexeme_id\")\nREFERENCES \"public\".\"lexeme\" (\"id\")\nON DELETE RESTRICT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"lexical_sense_lexeme_id_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "lexical_sense_lexeme_id_fkey",
+          "public",
+          "\"public\".\"lexical_sense\"",
+          "f",
+          "[\"lexeme_id\"]",
+          "\"public\".\"lexeme\"",
+          "[\"id\"]",
+          "r",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.principal_part.principal_part_lexeme_id_language_code_part_of_speech_fkey",
+    "label": "Add foreign key \"principal_part_lexeme_id_language_code_part_of_speech_fkey\" on \"principal_part\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "principal_part_lexeme_id_language_code_part_of_speech_fkey",
+        "table": "principal_part"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"principal_part_lexeme_id_language_code_part_of_speech_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "principal_part_lexeme_id_language_code_part_of_speech_fkey",
+          "public",
+          "\"public\".\"principal_part\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"principal_part_lexeme_id_language_code_part_of_speech_fkey\" on \"principal_part\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"principal_part_lexeme_id_language_code_part_of_speech_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"principal_part\"\nADD CONSTRAINT \"principal_part_lexeme_id_language_code_part_of_speech_fkey\"\nFOREIGN KEY (\"lexeme_id\", \"language_code\", \"part_of_speech\")\nREFERENCES \"public\".\"lexeme\" (\"id\", \"language_code\", \"part_of_speech\")\nON DELETE CASCADE"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"principal_part_lexeme_id_language_code_part_of_speech_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "principal_part_lexeme_id_language_code_part_of_speech_fkey",
+          "public",
+          "\"public\".\"principal_part\"",
+          "f",
+          "[\"lexeme_id\",\"language_code\",\"part_of_speech\"]",
+          "\"public\".\"lexeme\"",
+          "[\"id\",\"language_code\",\"part_of_speech\"]",
+          "c",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.principal_part.principal_part_lexeme_id_word_form_id_fkey",
+    "label": "Add foreign key \"principal_part_lexeme_id_word_form_id_fkey\" on \"principal_part\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "principal_part_lexeme_id_word_form_id_fkey",
+        "table": "principal_part"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"principal_part_lexeme_id_word_form_id_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "principal_part_lexeme_id_word_form_id_fkey",
+          "public",
+          "\"public\".\"principal_part\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"principal_part_lexeme_id_word_form_id_fkey\" on \"principal_part\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"principal_part_lexeme_id_word_form_id_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"principal_part\"\nADD CONSTRAINT \"principal_part_lexeme_id_word_form_id_fkey\"\nFOREIGN KEY (\"lexeme_id\", \"word_form_id\")\nREFERENCES \"public\".\"word_form\" (\"lexeme_id\", \"id\")\nON DELETE RESTRICT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"principal_part_lexeme_id_word_form_id_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "principal_part_lexeme_id_word_form_id_fkey",
+          "public",
+          "\"public\".\"principal_part\"",
+          "f",
+          "[\"lexeme_id\",\"word_form_id\"]",
+          "\"public\".\"word_form\"",
+          "[\"lexeme_id\",\"id\"]",
+          "r",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.principal_part.principal_part_role_id_language_code_part_of_speech_fkey",
+    "label": "Add foreign key \"principal_part_role_id_language_code_part_of_speech_fkey\" on \"principal_part\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "principal_part_role_id_language_code_part_of_speech_fkey",
+        "table": "principal_part"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"principal_part_role_id_language_code_part_of_speech_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "principal_part_role_id_language_code_part_of_speech_fkey",
+          "public",
+          "\"public\".\"principal_part\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"principal_part_role_id_language_code_part_of_speech_fkey\" on \"principal_part\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"principal_part_role_id_language_code_part_of_speech_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"principal_part\"\nADD CONSTRAINT \"principal_part_role_id_language_code_part_of_speech_fkey\"\nFOREIGN KEY (\"role_id\", \"language_code\", \"part_of_speech\")\nREFERENCES \"public\".\"principal_part_role\" (\"id\", \"language_code\", \"part_of_speech\")\nON DELETE RESTRICT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"principal_part_role_id_language_code_part_of_speech_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "principal_part_role_id_language_code_part_of_speech_fkey",
+          "public",
+          "\"public\".\"principal_part\"",
+          "f",
+          "[\"role_id\",\"language_code\",\"part_of_speech\"]",
+          "\"public\".\"principal_part_role\"",
+          "[\"id\",\"language_code\",\"part_of_speech\"]",
+          "r",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.word_form.word_form_lexeme_id_fkey",
+    "label": "Add foreign key \"word_form_lexeme_id_fkey\" on \"word_form\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "word_form_lexeme_id_fkey",
+        "table": "word_form"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"word_form_lexeme_id_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "word_form_lexeme_id_fkey",
+          "public",
+          "\"public\".\"word_form\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"word_form_lexeme_id_fkey\" on \"word_form\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"word_form_lexeme_id_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"word_form\"\nADD CONSTRAINT \"word_form_lexeme_id_fkey\"\nFOREIGN KEY (\"lexeme_id\")\nREFERENCES \"public\".\"lexeme\" (\"id\")\nON DELETE RESTRICT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"word_form_lexeme_id_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "word_form_lexeme_id_fkey",
+          "public",
+          "\"public\".\"word_form\"",
+          "f",
+          "[\"lexeme_id\"]",
+          "\"public\".\"lexeme\"",
+          "[\"id\"]",
+          "r",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lexical.integrity.v1",
+    "label": "Validate Latin subtypes and grammatical features",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres"
+    },
+    "precheck": [
+      {
+        "description": "pg_jsonschema is available on PostgreSQL",
+        "sql": "SELECT EXISTS (SELECT FROM pg_available_extensions WHERE name = 'pg_jsonschema') AS result"
+      }
+    ],
+    "execute": [
+      {
+        "description": "CREATE EXTENSION IF NOT EXISTS pg_jsonschema WITH SCHEMA public",
+        "sql": "CREATE EXTENSION IF NOT EXISTS pg_jsonschema WITH SCHEMA public"
+      },
+      {
+        "description": "ALTER TABLE public.lexeme ADD CONSTRAINT lexeme_inherent_features_schema_chk",
+        "sql": "ALTER TABLE public.lexeme ADD CONSTRAINT lexeme_inherent_features_schema_chk CHECK (\n  public.jsonb_matches_schema('{\"type\":\"object\"}'::json, inherent_features)\n  AND NOT (inherent_features ?| ARRAY['Gender','Number','Person','PronType','Reflex','Poss','Irregular',\n    'gender','number','irregular','indeclinable','defective','declension','conjugation','usage',\n    'declension_subtype','conjugation_subtype','declension_pattern','termination_count','number_restriction',\n    'grammatical_person','person_behavior','voice_behavior','reflexive_behavior','pronoun_type',\n    'comparison_availability','comparison_irregular','possessor_person','possessor_number',\n    'reflexive','placement','paradigm_key','governed_case'])\n)"
+      },
+      {
+        "description": "Check word form features v1",
+        "sql": "ALTER TABLE public.word_form\n    ADD CONSTRAINT word_form_features_schema_chk CHECK (\n        public.jsonb_matches_schema(\n            '{\n                \"type\": \"object\",\n                \"additionalProperties\": false,\n                \"properties\": {\n                    \"Case\": {\"enum\": [\"Nom\", \"Gen\", \"Dat\", \"Acc\", \"Abl\", \"Voc\", \"Loc\"]},\n                    \"Gender\": {\"enum\": [\"Masc\", \"Fem\", \"Neut\", \"Com\"]},\n                    \"Number\": {\"enum\": [\"Sing\", \"Plur\", \"Dual\"]},\n                    \"Person\": {\"enum\": [\"1\", \"2\", \"3\"]},\n                    \"Mood\": {\"enum\": [\"Ind\", \"Sub\", \"Imp\"]},\n                    \"Tense\": {\"enum\": [\"Pres\", \"Imp\", \"Past\", \"Pqp\", \"Fut\"]},\n                    \"Aspect\": {\"enum\": [\"Imp\", \"Perf\", \"Prog\", \"Prosp\"]},\n                    \"TraditionalTense\": {\"enum\": [\"Pres\", \"Imp\", \"Fut\", \"Perf\", \"Pqp\", \"FutPerf\"]},\n                    \"Voice\": {\"enum\": [\"Act\", \"Pass\"]},\n                    \"VerbForm\": {\"enum\": [\"Fin\", \"Inf\", \"Part\", \"Ger\", \"Gdv\", \"Sup\"]},\n                    \"Degree\": {\"enum\": [\"Pos\", \"Cmp\", \"Sup\"]},\n                    \"PronType\": {\"enum\": [\"Prs\", \"Dem\", \"Int\", \"Rel\", \"Ind\", \"Tot\", \"Neg\"]},\n                    \"Reflex\": {\"enum\": [\"Yes\"]},\n                    \"Poss\": {\"enum\": [\"Yes\"]},\n                    \"NumType\": {\"enum\": [\"Card\", \"Ord\"]}\n                }\n            }'::json,\n            features\n        )\n    )"
+      },
+      {
+        "description": "ALTER TABLE public.word_form ADD CONSTRAINT word_form_lexeme_surface_features_key",
+        "sql": "ALTER TABLE public.word_form ADD CONSTRAINT word_form_lexeme_surface_features_key UNIQUE (lexeme_id, surface_form, features)"
+      },
+      {
+        "description": "CREATE INDEX word_form_features_idx",
+        "sql": "CREATE INDEX word_form_features_idx ON public.word_form USING gin (features jsonb_path_ops)"
+      },
+      {
+        "description": "ALTER TABLE public.principal_part ADD CONSTRAINT principal_part_ordinal_positive_chk",
+        "sql": "ALTER TABLE public.principal_part ADD CONSTRAINT principal_part_ordinal_positive_chk CHECK (ordinal > 0)"
+      },
+      {
+        "description": "ALTER TABLE public.latin_possessive ADD CONSTRAINT latin_possessor_person_chk",
+        "sql": "ALTER TABLE public.latin_possessive ADD CONSTRAINT latin_possessor_person_chk CHECK (possessor_person BETWEEN 1 AND 3)"
+      },
+      {
+        "description": "ALTER TABLE public.latin_noun ADD CONSTRAINT latin_noun_scope_chk",
+        "sql": "ALTER TABLE public.latin_noun ADD CONSTRAINT latin_noun_scope_chk CHECK (language_code = 'la' AND part_of_speech = 'NOUN' AND (declension BETWEEN 1 AND 5) AND (NOT indeclinable OR declension IS NULL))"
+      },
+      {
+        "description": "ALTER TABLE public.latin_verb ADD CONSTRAINT latin_verb_scope_chk",
+        "sql": "ALTER TABLE public.latin_verb ADD CONSTRAINT latin_verb_scope_chk CHECK (language_code = 'la' AND part_of_speech = 'VERB' AND (conjugation BETWEEN 1 AND 4) AND (conjugation_subtype IS DISTINCT FROM 'THIRD_IO' OR conjugation IS NOT DISTINCT FROM 3))"
+      },
+      {
+        "description": "ALTER TABLE public.latin_adjective ADD CONSTRAINT latin_adjective_scope_chk",
+        "sql": "ALTER TABLE public.latin_adjective ADD CONSTRAINT latin_adjective_scope_chk CHECK (language_code = 'la' AND part_of_speech = 'ADJECTIVE' AND (termination_count BETWEEN 1 AND 3) AND (NOT indeclinable OR declension_pattern IS NULL))"
+      },
+      {
+        "description": "ALTER TABLE public.latin_pronoun ADD CONSTRAINT latin_pronoun_scope_chk",
+        "sql": "ALTER TABLE public.latin_pronoun ADD CONSTRAINT latin_pronoun_scope_chk CHECK (language_code = 'la' AND part_of_speech = 'PRONOUN' AND (grammatical_person BETWEEN 1 AND 3) AND (pronoun_type <> 'REFLEXIVE' OR reflexive_behavior = 'REFLEXIVE') AND (NOT indeclinable OR paradigm_key IS NULL))"
+      },
+      {
+        "description": "ALTER TABLE public.latin_adverb ADD CONSTRAINT latin_adverb_scope_chk",
+        "sql": "ALTER TABLE public.latin_adverb ADD CONSTRAINT latin_adverb_scope_chk CHECK (language_code = 'la' AND part_of_speech = 'ADVERB')"
+      },
+      {
+        "description": "ALTER TABLE public.latin_preposition ADD CONSTRAINT latin_preposition_scope_chk",
+        "sql": "ALTER TABLE public.latin_preposition ADD CONSTRAINT latin_preposition_scope_chk CHECK (language_code = 'la' AND part_of_speech = 'PREPOSITION')"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "All lexical constraints and the GIN index exist",
+        "sql": "SELECT count(*) = 11 AND to_regclass('public.word_form_features_idx') IS NOT NULL AS result\n            FROM pg_constraint WHERE connamespace = 'public'::regnamespace AND convalidated\n              AND conname IN ('lexeme_inherent_features_schema_chk', 'word_form_features_schema_chk', 'word_form_lexeme_surface_features_key', 'principal_part_ordinal_positive_chk', 'latin_possessor_person_chk', 'latin_noun_scope_chk', 'latin_verb_scope_chk', 'latin_adjective_scope_chk', 'latin_pronoun_scope_chk', 'latin_adverb_scope_chk', 'latin_preposition_scope_chk')"
+      }
+    ]
+  }
+]

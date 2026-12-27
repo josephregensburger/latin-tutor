@@ -4,10 +4,11 @@ import { prisma } from "@/lib/database/prisma";
 export const dynamic = "force-dynamic";
 
 export default async function VocabularyPage() {
-  const quizzes = await prisma.vocabularyQuiz.findMany({
-    orderBy: [{ createdAt: "desc" }, { id: "asc" }],
-    select: { id: true, title: true, _count: { select: { questions: true } } },
-  });
+  const quizzes = await prisma.orm.public.VocabularyQuiz
+    .orderBy((quiz) => quiz.createdAt.desc())
+    .select("id", "title")
+    .include("questions", (questions) => questions.count())
+    .all();
 
   return (
     <main className="admin-page vocabulary-page">
@@ -18,7 +19,7 @@ export default async function VocabularyPage() {
           {quizzes.map((quiz) => (
             <li key={quiz.id}>
               <Link href={`/student/vocabulary/${quiz.id}`}>{quiz.title}</Link>
-              <span>{quiz._count.questions} {quiz._count.questions === 1 ? "question" : "questions"}</span>
+              <span>{quiz.questions} {quiz.questions === 1 ? "question" : "questions"}</span>
             </li>
           ))}
         </ul>
