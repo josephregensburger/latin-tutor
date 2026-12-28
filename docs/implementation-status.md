@@ -132,3 +132,449 @@ From the repository root, `npx prisma contract emit --config prisma/drafts/prism
 The active Prisma schema and lexical_core migration now include the approved Latin subtypes and shared lexical tables. Sense and form details remain provisional. The lab override provides pg_jsonschema on a fresh PG17 volume. The base Alpine cluster is unchanged. README covers startup and rollback.
 
 Local checks passed for lint, typecheck, nine unit tests, production build, fresh migration, Prisma verification, DB and NLP health and scripts/check-lexical.sql (synthetic ambiguity, JSON, uniqueness and FK checks). Subsequent restricted-login runs passed all 10 Vitest tests locally and in the isolated lab. Lab commit e1e1125 passed dev and test migrations, synthetic SQL checks and test login isolation. Before and after Compose restart, both health routes and student vocabulary returned HTTP 200, LatinCy reported ready and Prisma verified the contract. Only web joins both networks. Web and PostgreSQL bind to loopback. No shared LAN release or shadow database verification. No content imported. Next M1.3 work includes owner-scoped assessment and curriculum review.
+
+## Dec 27 · M1.3 WordForm review
+
+Compared the handoff Prisma and companion SQL with the active lexical migration. [WordForm review](design/word-form.md) records current guarantees and proposed approval and provenance rules. Added lib/latin/word-form.ts and synthetic tests. Extracted the existing spelling transform from lib/vocabulary/fields.ts without changing gender or answer behavior.
+
+npm test passed 16 tests and skipped the optional database test. npm run typecheck, npm run lint and git diff --check passed. No build, migration, database check, school import or linguistic review in this increment. Search-key creation is available to future imports. Review gating is proposed only.
+
+Next M1.3 step is Parent review of the three statuses and provenance representation before database enforcement. LexicalSense, curriculum and owned assessments remain open.
+
+## Dec 27 · M1.3 WordForm review states approved
+
+Parent approved PENDING (default), APPROVED and REJECTED. Updated both Prisma schemas, generated the word_form_review migration, snapshot and db ref, and extended scripts/check-lexical.sql. See [WordForm](design/word-form.md) for conversion and rollout notes.
+
+Prisma 8.0.1 contract emission, planning, migration and db verify passed on disposable PG17 with pg_jsonschema. Verified three lowercase synthetic rows converted correctly, default and valid states worked and an invalid state failed. Lexical SQL checks passed. Container removed. No persistent databases touched. Lint, typecheck and 16 unit tests passed. Optional quiz integration skipped. Build and shadow database unverified.
+
+Next M1.3 decision is origin and sourceReference. Generation filtering and review invalidation remain unimplemented.
+
+## Dec 27 · M1.3 WordForm provenance approved
+
+Updated both Prisma schemas, word_form_provenance migration, snapshot, db ref, scripts/check-lexical.sql and [WordForm design](design/word-form.md). Required IMPORTED, GENERATED or MANUAL and nonblank sourceReference. Legacy conversion assumes explicit KIND:reference. Inspect and reconcile existing values before rollout.
+
+Prisma 8.0.1 generation, planning, migration and verification passed on disposable PG17. Missing provenance stopped migration without changing the row. Retrying with a synthetic reference preserved embedded colons and APPROVED status. SQL checks passed including invalid origin, null and blank references. Container removed. No persistent migrations or content imports. Build and shadow database unverified.
+
+Next M1.3 review is LexicalSense. Source verification, review invalidation and generation filtering remain application work.
+
+## Dec 27 · M1.3 LexicalSense review
+
+Compared the handoff with the active schema in [LexicalSense](design/lexical-sense.md). Extended scripts/check-lexical.sql with synthetic equal glosses, distinct government, cross-lexeme rejection and duplicate case rejection.
+
+Fresh migration exposed a skipped WordForm blank-reference check on empty tables. Corrected the uncommitted word_form_provenance migration postcheck to require the validated constraint and regenerated its package. Replayed all four migrations on fresh disposable PG17. Prisma db verify and the full lexical SQL script passed. Containers removed. No persistent data changed. No linguistic validation or UI work.
+
+Next M1.3 decision is whether to require nonblank gloss and sourceReference and independent review for senses. No sense schema changes yet. Semantic classes and verb frames remain pending.
+
+## Dec 27 · M1.3 LexicalSense storage approved
+
+Updated both Prisma schemas, lexical_sense_review migration, snapshot, db ref, scripts/check-lexical.sql and [sense design](design/lexical-sense.md). Gloss and sourceReference must be nonblank. Definition remains optional. Independent review defaults to PENDING.
+
+Prisma 8.0.1 generation and planning passed. Disposable PG17 upgrade blocked a synthetic missing reference, then preserved the corrected row and defaulted its status. Prisma db verify passed. Fresh and upgraded databases passed lexical SQL checks including blank text, missing provenance and invalid status. Container removed. Lint, typecheck and 16 unit tests passed. Optional quiz integration skipped. No persistent database changes, content review, build or shadow check.
+
+Next M1.3 review covers SemanticClass and SenseSemanticClass. Source verification and exercise eligibility remain application work.
+
+## Dec 27 · M1.3 SemanticClass review
+
+[Proposal](design/semantic-class.md) reconciles the handoff's single-parent hierarchy and many-to-many direct sense memberships. Added standalone snapshot validation and eight synthetic cases in lib/lexicon/semantic-class{,.test}.ts. Typecheck initially rejected bigint literals. Switched fixture construction to BigInt(). Typecheck, lint, git diff --check and 24 unit tests passed. Optional database test skipped. No schema edits, migration, build or school classifications in this step.
+
+Next M1.3 decision is Parent approval of the two tables and ancestor matching. Database integrity, concurrent cycle prevention and role matching remain unimplemented.
+
+## Dec 27 · M1.3 semantic classes approved
+
+Updated both Prisma schemas, semantic_classes migration, snapshot, db ref, scripts/check-lexical.sql, lib/lexicon/semantic-class.ts and tests. [Design](design/semantic-class.md) covers direct memberships, upward matching and cycle prevention.
+
+Both Prisma contract emissions, migration planning, fresh PG17 migration, db verify and lexical SQL checks passed. A separate two-client test observed a conflicting reparent blocked until commit and then rejected with 23514. Container removed. Lint, typecheck and 27 unit tests passed. Optional quiz integration skipped. Build and shadow checks not run. No persistent database changes or school classifications.
+
+Next M1.3 review covers VerbFrame, FrameRole and FrameRoleClass. The matcher is standalone pending role and generation integration.
+
+## Dec 27 · M1.3 verb frame review
+
+[Verb frame proposal](design/verb-frame.md) compares the handoff with ADR 004. Added lib/lexicon/verb-frame.ts and synthetic tests for participant checks using the semantic matcher. Assumes one participant per role and externally resolved reference. No schema edits, database checks, build, linguistic review or generation in this step.
+
+npm test passed 31 tests with optional quiz integration skipped. Typecheck and lint passed. Next M1.3 decision is approval of the three shared tables, construction uniqueness per sense and separate Latin realization rules. Verb-only integrity and mapping rules remain pending.
+
+## Dec 27 · M1.3 verb frame storage approved
+
+Added VerbFrame, FrameRole and FrameRoleClass to both schemas, verb_frames migration, snapshot and db ref. [Design](design/verb-frame.md) records composite scope keys and separate Latin realization. Extended scripts/check-lexical.sql with synthetic defaults, reuse across senses, duplicate, blank, nonverb, language, ownership and deletion checks.
+
+Both Prisma contract emissions, planning, fresh PostgreSQL 17 migration, db verify, lexical SQL checks, lint, typecheck, git diff --check and 31 unit tests passed. Optional quiz integration skipped. Container removed. No persistent migrations, school frames, build or shadow verification. Realization rules and review of actual constructions remain pending.
+
+Next M1.3 task is reconciliation of the curriculum draft with the shared lexical schema. Person and owned practice models remain open.
+
+## Dec 27 · M1.3 curriculum reconciliation
+
+Extracted only curriculum additions into prisma/drafts/curriculum.prisma. [Review](design/curriculum.md) separates course and source identity from lists, activities and competencies. scripts/check-curriculum-draft.sh assembles the offline review schema with the active lexicon. Shell syntax and Prisma 8.0.1 emission passed. Verified 11 tables, ordered membership key and optional same-lexeme sense FK. No active schema changes, migration, build, database tests or school data import in this step.
+
+Next M1.3 decision is approval of CourseRun, CourseDay and SourceDocument including revision identity. Positive and nonblank checks remain proposed. Actual schedule dates are unknown.
+
+## Dec 27 · M1.3 shared learning activities
+
+Parent approved [ADR 005](decisions/005-learning-activities.md). Updated the plan, curriculum design, Prisma review fragment and scripts/check-curriculum-draft.sh. Proposed per-step mode, activity-level purpose and format, shared competency links and optional school alignment.
+
+Offline Prisma 8 emission and contract assertions passed for all 15 draft tables, unchanged school kinds, mode values and activity links. No active schema, migration, build or runtime changes. Step content, publishing checks, recommendations and person-owned evidence remain pending.
+
+Next M1.3 review remains CourseRun, CourseDay and SourceDocument. The learning activity decision does not approve those fields or the proposed revision policy.
+
+## Dec 27 · M1.3 course and source identity review
+
+Verified the local PDF headers for 3-2-1, 3-3-2 and 3-4-3 using PDFKit. [Curriculum design](design/curriculum.md) distinguishes full packet locators from the archived extract analysis. No content imported. Extended scripts/check-curriculum-draft.sh with unique key, optional date and source metadata checks and deletion restriction. Shell syntax, offline Prisma emission, assertions and git diff --check passed. No database or application changes.
+
+Next M1.3 decision is approval of CourseRun, CourseDay and SourceDocument with distinct keys for separately referenced revisions and extracts. Calendar dates remain unverified.
+
+## Dec 27 · M1.3 activity provenance approved
+
+[ADR 006](decisions/006-activity-provenance.md), curriculum design, draft and offline assertions updated. Added lib/curriculum/activity-source.ts and five synthetic tests. Draft emission and assertions, lint, typecheck and 36 unit tests passed. Optional quiz integration skipped. No active schema change, build or database tests. Validator remains standalone. Native checks and import integration are pending.
+
+Next M1.3 step is course and source storage review. Activity provenance approval leaves the course fields and source revision key policy open.
+
+## Dec 27 · M1.3 curriculum identity
+
+Implemented CourseRun, CourseDay and SourceDocument in prisma/schema.prisma and the curriculum_identity migration, snapshot and db ref. Updated the curriculum review fragment, draft checker and [design](design/curriculum.md). Independently referenced revisions and extracts receive distinct keys. The database blocks key changes. Importers still need to detect different material supplied under an existing key.
+
+Prisma generation, planning, draft assertions, fresh disposable PG17 migration, db verify, scripts/check-lexical.sql and new scripts/check-curriculum.sql passed. Tested same-title sources, metadata correction, immutable and unique keys, positive instructional days and quarters, unknown dates and restricted course deletion. Container removed. Lint, typecheck, git diff --check and 36 unit tests passed. Optional quiz integration skipped. No build, shadow check, persistent migration or content import.
+
+Next M1.3 review covers CurriculumList and CurriculumListMember, including same-language membership and stable source order.
+
+## Dec 27 · M1.3 curriculum list review
+
+Updated prisma/drafts/curriculum.prisma, scripts/check-curriculum-draft.sh and the [list design](design/curriculum.md). The handoff identifies repeated page 147 scope. No school entries imported. Offline emission and assertions passed for scoped list keys, ordered members, required lexemes, optional same-lexeme senses and three composite language references. No active schema, database migration, build or runtime changes.
+
+Next M1.3 decision is approval of list and member identity, optional sense scope and language constraints. Single-position multi-sense entries remain an import design question.
+
+## Dec 27 · M1.3 curriculum list storage approved
+
+Promoted CurriculumList, CurriculumListMember and CurriculumListMemberSense to prisma/schema.prisma. Updated the draft, offline checker, curriculum_lists migration, snapshot, db ref, scripts/check-curriculum.sql and [design](design/curriculum.md). Multiple sense links share one source position. No links leave scope unspecified.
+
+Prisma generation, planning, draft assertions, fresh disposable PG17 migration, db verify, lexical and curriculum SQL checks passed. Verified two meanings at one position, repeated lexemes, gaps, duplicate rejection, unrelated sense and member rejection, language enforcement and locator checks. Container removed. Lint, typecheck, git diff --check and 36 unit tests passed. Optional quiz integration skipped. No persistent migrations, build, shadow verification or school imports.
+
+Next M1.3 review covers SchoolActivity, ActivitySection, SectionCurriculumList and SchoolItem under ADR 006. Import reconciliation and grading remain pending.
+
+## Dec 27 · M1.3 school activity review
+
+Updated curriculum draft, [design](design/curriculum.md), offline contract checks and lib/curriculum/activity-source.ts with synthetic coverage tests. Proposed required course, optional day and composite same-course links. Offline Prisma emission and assertions, lint, typecheck, git diff --check and 41 unit tests passed. Optional quiz integration skipped. No active schema edits, database checks or build. Prompt validation remains standalone.
+
+Next M1.3 decision is approval of the four school activity models including unscheduled activities. Native coverage, source and numeric constraints remain pending.
+
+## Dec 27 · M1.3 school activity storage approved
+
+Promoted SchoolActivity, ActivitySection, SectionCurriculumList and SchoolItem to prisma/schema.prisma. Updated curriculum draft, offline checker, school_activities migration, snapshot, db ref, scripts/check-curriculum.sql and [design](design/curriculum.md). Course is mandatory and day optional. Composite keys protect course scope. Native checks and triggers protect provenance, prompt coverage and numeric bounds.
+
+Prisma generation, planning, draft assertions, fresh disposable PG17 migration, db verify and both SQL suites passed. Verified unscheduled and uncoded activities, same-course list reuse, rejected foreign links, missing documents, invalid prompts, coverage downgrades and section moves. Two read committed clients confirmed a concurrent downgrade waited for a prompt insertion and then failed with 23514. Container removed. Lint, typecheck, git diff --check and 41 unit tests passed. Optional quiz integration skipped. No build, shadow verification, persistent migration or school import. Database checks cannot verify source authenticity.
+
+Next M1.3 review covers Competency and SectionCompetency, followed by shared learning activities and person-owned practice.
+
+## Dec 27 · M1.3 competency review
+
+Updated [curriculum design](design/curriculum.md), prisma/drafts/curriculum.prisma and scripts/check-curriculum-draft.sh. Proposed shared skills and section-specific cognitive and knowledge dimensions with same-language constraints. Shell syntax, Prisma offline emission, composite key and relationship assertions and git diff --check passed. No active schema changes, database tests, build or school tagging.
+
+Next M1.3 decision is approval of Competency and SectionCompetency. Shared learning activity fields and person-scoped evidence remain pending.
+
+## Dec 27 · M1.3 competency storage approved
+
+Promoted Competency, SectionCompetency, CognitiveLevel and KnowledgeType to the active Prisma schema. Updated the curriculum draft, checker, competencies migration, snapshot, db ref, scripts/check-curriculum.sql and [design](design/curriculum.md). Same-language skills can serve multiple course runs. Section demands remain independent of difficulty and learner evidence.
+
+Prisma generation, planning, draft assertions, fresh isolated PG17 migration, db verify and both SQL suites passed. Synthetic tests varied one educational dimension at a time and rejected duplicate tags, language and course mismatches, blank titles, duplicate keys and deletion of a referenced skill. Container removed. Lint, typecheck, git diff --check and 41 unit tests passed. Optional quiz integration skipped. No build, shadow check, persistent migration or school tagging.
+
+Next M1.3 decision is the proposed shared prerequisite relation. Learning activities and person-scoped evidence remain pending.
+
+## Dec 27 · M1.3 prerequisite and competency state storage
+
+[ADR 007](decisions/007-competency-state.md) records the approved separation. Updated curriculum design, active schema, competency_state migration, snapshot and db ref. Added scripts/check-competency-state.sql. Minimal Person requires an explicit test designation. Decision sources are categories only. No evaluator, automatic promotion, propagation or credential fields.
+
+Prisma generation, planning, draft assertions, fresh disposable PG17 migration, db verify and all three SQL suites passed. Verified both directions of non-propagation, isolated test history, owner reassignment rejection, history protection, same-language dependencies and cycle rejection. Two read committed clients confirmed conflicting graph writes serialized and a cycle failed with 23514. Container removed. Lint, typecheck, git diff --check and 41 unit tests passed. Optional quiz integration skipped. No build, shadow check, real identities or persistent migration.
+
+Next M1.3 review covers shared learning activities and steps. Assessment ownership, authorized server routes and cross-person request tests remain open. Storage isolation checks do not establish authorization.
+
+## Dec 27 · M1.3 learning activity field review
+
+Updated curriculum draft, [design](design/curriculum.md) and offline assertions. Added lib/curriculum/learning-steps.ts and synthetic tests for ordering and content eligibility. Proposed versioned definitions, instructional text or pinned template references, and step-specific competency demands. Prisma offline emission and relationship assertions, shell syntax, lint, typecheck, git diff --check and 45 unit tests passed. Optional quiz integration skipped. No active schema changes, build or database tests. Template lookup is a test fixture. No delivery, grading or state updates.
+
+Next M1.3 decision is review of these learning activity fields and content rules before migration.
+
+## Dec 27 · M1.3 learning activity storage approved
+
+Promoted all five shared learning activity models to prisma/schema.prisma, leaving the draft as a pointer. Updated ADR 005, curriculum design, contract checker, learning_activities migration, snapshot, db ref and scripts/check-curriculum.sql. Pending revisions allow edits. Approval requires every step and target to participate in a demand. Reviewed content is frozen and an approved revision may be withdrawn.
+
+Prisma generation, contract assertions, migration planning, fresh disposable PG17 migration, db verify, all three SQL suites, lint, typecheck, git diff --check and 45 unit tests passed. Checked revision uniqueness, optional school alignment, template references, demand scope, approval and withdrawal. Container removed. Optional quiz integration skipped. No build, shadow check, persistent migration or real content. Exact template resolution, language compatibility and delivery checks remain pending.
+
+Next M1.3 review covers person-owned assessments, served item snapshots and response evidence. No learner-facing publication or automatic achievement updates.
+
+## Dec 27 · M1.3 person-owned assessment proposal
+
+Added [practice assessment design](design/practice-assessment.md), prisma/drafts/assessment.prisma and scripts/check-assessment-draft.sh. Proposed a single resumable run, immutable served content and one response per item. Hint counts persist on items to survive unfinished attempts. Learn uses acknowledgment without scoring. No automatic competency changes.
+
+Shell syntax, offline Prisma contract emission, ownership path, item ordering and response identity assertions and git diff --check passed. No active schema changes, migration, runtime or authorization tests. Next M1.3 decision is approval of the five models and retry semantics before implementation.
+
+## Dec 27 · M1.3 storage complete · M1 remains open
+
+Promoted the five [practice assessment models](design/practice-assessment.md) to prisma/schema.prisma. Added practice_assessments migration, snapshot, db ref, active contract assertions, scripts/check-assessments.sql, lib/database/practice-response.ts and a restricted-login integration test. Updated draft pointer, README and plan. Required assessment owner, immutable served snapshots, final submissions, optional confidence, independent unsure and deferred feedback timestamps. No competency decisions or UX changes.
+
+Prisma 8.0.1 contract generation, plan, clean disposable PG17 migration, db verify and repeat migration (no operations) passed. Lexical, curriculum, competency state and assessment SQL suites passed. Two concurrent clients obtained identical receipts for one stored response. Restricted login rejected cross-person submissions and conflicting retries. All 47 tests passed with TEST_DATABASE_URL. Lint, typecheck, production build and git diff --check passed. Removed disposable container. No persistent migrations, real identities or school imports.
+
+Next M1.4 covers remaining environment verification, especially pg_jsonschema in the shadow database. M1.5 still requires identity fixtures and the full authorized assessment read/write service, including Parent review and protected feedback reads. The submission helper expects a trusted server identity. Browser restart and resume remain M3 work.
+
+## Dec 27 · M1.4 complete · isolated migration verification
+
+Reviewed the archived companion SQL against lexical_core and ADR 004. WordForm retains the closed v1 schema, native analysis uniqueness and JSONB path GIN index. Lexeme intentionally allows unforeseen inherent properties and excludes relational keys. Positive principal-part ordinals and the semantic hierarchy cycle guard cover the companion integrity rules.
+
+Added npm run db:check in package.json, scripts/check-migrations.sh, README instructions and expanded scripts/check-lexical.sql. Direct inserts now check exact constraint names for malformed JSON, reserved fields and reordered duplicate analyses. Also checked cross-lexeme principal parts, positive ordinals and GIN eligibility with sequential scans disabled for the tiny fixture. This is not a performance benchmark.
+
+Prisma 8.0.1 migration graph check, contract emission and all 14 migrations passed on three fresh databases in an isolated lab-image PostgreSQL 17 container. Verified public.pg_jsonschema 0.3.4 in development, independent shadow replay and restricted-owner test with administrative extension provisioning. All four SQL suites passed on each. Public schema dumps matched excluding owners and privileges. Repeat migration had no operations. All 47 Vitest tests including both integrations, lint, typecheck, shell syntax and git diff --check passed. Container removed. No persistent database, migration ref or school content changed. Build last passed at M1.3.
+
+Prisma 8 plans offline. The shadow check is a separate clean replay. Stock Alpine lacks the extension. The lab image was verified locally, with earlier home lab extension evidence at the lexical checkpoint. No live deployment recheck or deployment upgrade this step.
+
+Next M1.5 covers isolated development identities, synthetic seed and owner-scoped practice services including Parent read-only review. M1 gate remains open.
+
+## Dec 27 · M1.5 complete · M1 local foundation gate passed
+
+[ADR 008](decisions/008-development-practice.md) documents the local-only credential boundary. Added scripts/seed-practice.mjs, npm run db:seed:practice, lib/database/development-identity.ts, development-practice.ts, typed response conflict handling and app/api/dev/practice handlers. README documents local use. Updated practice design, roadmap and plan.
+
+The idempotent seed creates two synthetic people and one fixture competency on an explicitly selected loopback test database. Parent is a test user. Student starts without practice or competency records. A single synthetic copy exercise exercises owner-scoped transactions. The review endpoint is Parent-only and read-only. No caller chooses an owner or sets a grade or achievement. No school material, real identities, persistent seed or deployment changes.
+
+npm run db:check passed on a fresh disposable PG17 container including three matching schemas, all four SQL suites per database, repeat migration, two seed runs and 50 tests. The new handler tests use synthetic Request objects and real PostgreSQL connections. Verified invalid credentials, forged owner rejection, cross-person reads and writes, concurrent identical submissions, conflicting retries, populated review history, test isolation and production disablement. npm run lint, npm run typecheck, npm run build and git diff --check passed. Startup evidence is in M1.2. No live browser workflow or production authentication was tested. Temporary database removed.
+
+M1 gate ready for Parent review. Stop here before M2.1. Next define lexical service contracts and verify school vocabulary sources, glosses and the fourth principal-part convention. Learner UI, general grading, production authentication and shared LAN safeguards remain pending.
+
+## Dec 27 · M2.1 in progress · vocabulary validation
+
+[ADR 009](decisions/009-zod-vocabulary-contracts.md) records the decision. Pinned Zod 4.6.7 in package.json and the lockfile. Added lib/contracts/latin and lib/contracts/vocabulary, tests, explicit TypeScript import support in tsconfig.json and an ignored local dry run in ingestion/validate-vocabulary.mjs. Back up that script separately. No database migration or vocabulary writes.
+
+npm run db:check passed all 70 tests on disposable PostgreSQL, including migrated feature constraints and Zod JSON Schema checks. Offline npm test passed 66 with four database tests skipped. npm run typecheck, npm run lint, npm run build and git diff --check passed. Manually checked valid synthetic input and rejection of an empty object through the CLI.
+
+M2.1 remains open for lexical repository/service integration and source verification. Homework packet PDF pages 137, 348 and 362 reference page 147. The references do not verify the textbook list, approved glosses or fourth principal-part convention. Obtain an authorized list and instructor examples before school-aligned import. Synthetic tests establish structural behavior only. M2.2 still needs stable persistent identity resolution, idempotent re-import tests and independently reviewed golden examples.
+
+## Dec 27 · M2.1.2 · lemma
+
+[ADR 010](decisions/010-latin-lemmas.md) records Latin WordNet citation conventions and verified API examples. Added lemmaV1 to the vocabulary contract, normalizeLatinLemma, indexed Lexeme.searchLemma and migration 20261227T2009_lemma_search with backfill and synchronization trigger. Added validator and database parity tests. No persistent database changes or school vocabulary imports.
+
+npm run db:check passed on three fresh PG17 databases with 78 tests. Lint, formatting, typecheck, build and git diff --check passed. Existing populated database backfill was not independently exercised. WordNet identity mapping remains pending, especially for missing URIs. Next review inherentFeatures within M2.1.2.
+
+## Dec 27 · M2.1.2 · inherent features review
+
+Deferred to M2.1.3 for design review. Consider preserving Latin WordNet's original morpho tag alongside source identity, decoding verified positions as partial evidence and using that evidence to distinguish candidate lexemes. Account for missing URIs, overlapping tags and unknown codes. No source mapping table or decoder approved or implemented here. The later ADR 004 clarification allows the original lwnMorphology tag in inherentFeatures.
+
+Parent confirmed that class accepts both jus and ius. Retain this as a specific accepted variant pair for the future answer policy. Broader spelling equivalence in search alone does not determine grading.
+
+## Dec 27 · M2.1.2 · scalar inherent features implemented
+
+Updated ADR 004, lib/contracts/latin, SQL fixtures, migration 20261227T2020_scalar_inherent_features and README. The npm migration target requires lexeme:inherent-v2 through app-target. Preserve lwnMorphology as an optional nonblank source tag. No decoding or grading behavior added.
+
+All 105 tests passed with npm run db:check across three disposable PostgreSQL schemas. Offline 101 passed and four skipped. Typecheck, lint, formatting, build and git diff --check passed. No persistent migration or populated database upgrade performed. Next review Lexeme composition and incomplete classifications.
+
+## Dec 27 · M2.1.2 · Lexeme domain contracts
+
+Added lib/contracts/lexical/lexeme.ts and five tests. LexemeIdentity permits incomplete classification. Lexeme requires a nested Latin classification with the sole partOfSpeech discriminator. Both exclude searchLemma. The persisted classification in lib/contracts/latin/lexical.ts uses bigint senseId for preposition government while imports retain senseKey. No database changes.
+
+npm test passed 106 tests with four database tests skipped. Typecheck, lint, Prettier and git diff --check passed. Next define LexicalSense, then PrincipalPart, WordForm and LexicalEntry. Repository mapping and source identity resolution remain pending.
+
+## M2.1.2 · LexicalSense authority decision
+
+Parent designated the course packet as authoritative for course meanings when other approved sources disagree. Approval alone does not select a course meaning. Keep sourceReference for traceability. Use explicit curriculum sense selections for assigned meanings and preserve verified instructor keys for specific assessments per ADR 001. A reference to a textbook page alone does not establish its glosses. Flag missing or disputed course evidence before strict grading. Selection logic remains to be implemented.
+
+## Dec 27 · M2.1.2 · LexicalSense and LexicalGloss
+
+[ADR 011](decisions/011-senses-and-glosses.md) records independent review and multiple attestations, named language codes and curriculum gloss selection. Updated Prisma schema, app-target and migration 20261228T0058_lexical_gloss. Preserved old columns read-only and copied legacy glosses as und/PENDING with source references. Added lib/contracts/lexical/lexical-sense.ts, vocabulary import v2 with v1 compatibility, private dry-run support and lib/lexical/eligibility.ts. The recall filter requires approved and sourced senses and glosses. School wording requires explicit gloss selections.
+
+npm run db:check passed including synthetic populated upgrade, clean installs, matching disposable schemas, duplicate citation and mismatched selection checks and 125 tests. Offline 121 passed, four skipped. Lint, formatting, typecheck, production build, git diff --check and v2 dry run passed. No persistent migration, school imports or live exercise integration. Trusted sources, source identity reconciliation and ontology mappings remain deferred. Next M2.1.2 PrincipalPart, then WordForm and LexicalEntry.
+
+## M2.1.2 · PrincipalPart course conventions confirmed by Parent
+
+Nouns use nominative singular followed by genitive singular. Verbs use first-person singular present active indicative, present active infinitive, first-person singular perfect active indicative, then perfect passive participle. This resolves the open fourth-role question. Exact participle citation format, abbreviated citations and exceptional paradigms remain source-dependent. Pronouns begin in Q3 and their citation convention is unconfirmed. Apply ADR 004 role and ordinal rules. No principal-part role rows seeded yet.
+
+## M2.1.2 · PrincipalPart implemented
+
+[ADR 012](decisions/012-principal-parts.md) records six course roles, independent review and source attestations, optional form links and explicit missing states. Added principal-part contracts, shared review fields, vocabulary v2 validation and the school citation eligibility filter. Updated Prisma, app-target, migration 20261228T0118_principal_part_review and SQL checks.
+
+npm run db:check passed all 137 tests, including a populated synthetic upgrade and fresh disposable PostgreSQL schemas. Offline 133 passed, four skipped. Typecheck, lint, formatting, production build and git diff --check passed. No persistent migration, live exercise integration or school content import. The citation format for participles and Q3 pronouns remains unverified. Next M2.1.2 WordForm, then LexicalEntry.
+
+## M2.1.2 · WordForm domain contract
+
+Added lib/contracts/lexical/word-form.ts and 13 synthetic tests. Both ingestion versions share wordFormEvidenceV1. Kept searchForm in persistence and preserved exact source spelling. lib/lexical/eligibility.ts now filters by lexeme and approval without choosing among ambiguous analyses. See docs/design/word-form.md. No schema changes or answer policy changes.
+
+npm test passed 146 offline tests with four database tests skipped. Typecheck, lint, formatting and production build passed. git diff --check reported existing whitespace on vitest.config.ts line 5, left untouched. Next M2.1.2 LexicalEntry. Morphology realization and grading remain pending.
+
+## M2.1.2 complete · LexicalEntry
+
+lib/contracts/lexical/lexical-entry.ts composes a classified lexeme, senses with glosses, citations paired with their roles and word forms. It checks identity, uniqueness, language and part-of-speech scope, form links and preposition government. Empty collections and mixed review states are preserved. Unclassified rows use LexemeIdentity. Exercise eligibility remains separate.
+
+Added 15 synthetic tests. npm test passed 161 offline tests with four database tests skipped. Typecheck, lint, formatting and production build passed. The existing trailing whitespace in vitest.config.ts line 5 remains untouched. No migration. M2.1 remains open. Next M2.1.3 review persistent source identities, ambiguous matches, conflict reporting and idempotent re-import before repository implementation.
+
+## M2.1.3 in progress · lexical identity resolution
+
+Added the read-only resolver and 11 synthetic tests in lib/lexical/identity-resolution.ts and its test file. Updated the roadmap and [identity design](design/lexical-identity.md). Verified source mappings are supplied by the caller. Candidate matches require review even for a unique spelling and matching tag. Retain homographs and report conflicting evidence.
+
+Offline npm test passed 172 tests, four database tests skipped. Typecheck, lint, format and build passed. Existing vitest.config.ts whitespace remains. No migration or persistent re-import implemented. Next Parent decision under AGENTS.md section 7 is whether to add LexemeSourceIdentity with source-scoped keys and both reviewed spellings. Child identities and transactional re-import verification remain open.
+
+## M2.1.3 · Verified lexeme mappings implemented
+
+Parent approved LexemeSourceIdentity. Updated prisma/schema.prisma, migration 20261228T0128_lexeme_source_identity, app-target, lib/database/lexeme-source-identity.ts, resolver types, [identity design](design/lexical-identity.md) and integration tests. The source document and local key identify a single reviewed mapping. Store both spellings. Retries are idempotent and concurrent conflicting decisions cannot replace a link.
+
+npm run db:check passed all 178 tests on disposable PostgreSQL. Offline 172 passed, six skipped. Typecheck, lint, formatting and production build passed. git diff --check still reports pre-existing whitespace in vitest.config.ts line 5. No persistent database changes, review UI or full batch ingestion. M2.1.3 remains open for source-local sense, gloss and form identity design.
+
+## M2.1.3 · Sense resolution rules
+
+Added lib/lexical/sense-resolution.ts and 15 synthetic tests. Require a resolved lexeme. Scope mappings to the source, entry and sense keys. Flag changes to reviewed wording. Show all same-lexeme candidates for review, even with identical translations. No automatic merges or approval changes. [Proposed mapping storage](design/lexical-identity.md) awaits Parent review under AGENTS.md section 7. No persistent changes.
+
+Offline npm test passed 187 tests with six database tests skipped. Typecheck, lint, formatting and build passed. Existing vitest.config.ts whitespace remains. Next decide on LexicalSenseSourceIdentity, then verify persistent retries and conflicts before gloss and form identities.
+
+## M2.1.3 · Verified sense mappings implemented
+
+Parent approved LexicalSenseSourceIdentity and the v1 reviewed-evidence fingerprint. Added migration 20261228T0135_sense_source_identity, updated Prisma and app-target, shared incoming sense validation, repository and integration tests. See [identity design](design/lexical-identity.md). Verified correct parent and sense ownership, stale evidence detection, retry behavior, independent sources, unchanged approval status and concurrent conflicts.
+
+npm run db:check passed 195 tests in disposable PostgreSQL. Offline 187 passed, eight skipped. Typecheck, lint, formatting and production build passed. git diff --check still reports pre-existing whitespace at vitest.config.ts line 5. No persistent migration or automatic mappings. Next M2.1.3 gloss identity, followed by word-form identity. Full batch re-import remains M2.2.
+
+## M2.1.3 · Gloss lookup and resolution
+
+Added lib/lexical/gloss-resolution.ts and 13 tests, plus read-only lookup and integration checks in lib/database/sense-source-identity*.ts. [Identity design](design/lexical-identity.md) describes exact sense/language/text reuse, review hints and blocking conditions. No database migration, automatic approvals or answer policy changes. Durable gloss edit history remains deferred.
+
+npm run db:check passed 208 tests on disposable PostgreSQL. Offline 200 passed and eight skipped. Typecheck, lint, formatting and build passed. Existing whitespace at vitest.config.ts line 5 remains. Next M2.1.3 word-form identity. Batch persistence and re-import tests remain M2.2.
+
+## M2.1.3 complete · Word-form identity resolution
+
+Added lib/lexical/word-form-resolution.ts, lib/database/word-form-resolution.ts, 12 synthetic unit tests and database coverage for both import formats. See [identity design](design/lexical-identity.md). Form lookup is read-only. It preserves alternative analyses and review states and flags conflicting provenance and spelling collisions. No migration or grading changes.
+
+npm run db:check passed all 221 tests on disposable PostgreSQL. Offline 212 passed and nine skipped. Typecheck, lint, formatting and build passed. Existing whitespace in vitest.config.ts line 5 remains untouched. Next M2.1.4 define repository interfaces around the implemented identity operations and remaining lookup needs. Durable tracking of form-key edits, transactional writes and end-to-end re-import remain outside this increment.
+
+## M2.1.4.1 complete · Lexeme retrieval and search
+
+Added [LexemeReader](design/lexeme-reader.md), validated criteria in lib/contracts/lexical/lexeme-reader.ts and PostgreSQL implementation in lib/database/lexeme-reader.ts. The three read operations preserve missing versus unclassified identities and all six classifications. Latin-only search defaults to exact spelling with 50 rows (maximum 200), offset zero and stable lemma, part of speech and ID order. No source precedence or curriculum filtering. No migration.
+
+npm run db:check passed 234 tests on disposable PostgreSQL including synthetic homographs, normalized lookup, pagination and bigint sense IDs. Offline 224 passed, ten skipped. Typecheck, lint, formatting and production build passed. Existing whitespace at vitest.config.ts line 5 remains untouched. Next M2.1.4.2 sense and gloss retrieval.
+
+## M2.1.4.2 complete · Sense and gloss retrieval
+
+Added [SenseReader](design/sense-reader.md) in lib/contracts/lexical/sense-reader.ts and its PostgreSQL implementation in lib/database/sense-reader.ts. ID and parent lookups retain independent review states and citations. Exact gloss search preserves multiple matching senses. No ranking, eligibility changes or migrations.
+
+Synthetic contract and database tests passed. npm run db:check passed all 242 tests on disposable PostgreSQL. Offline 231 passed and 11 skipped. Typecheck, lint, formatting and production build passed. Next M2.1.4.3 principal-part retrieval.
+
+## M2.1.4.3 complete · Principal-part retrieval
+
+Added [PrincipalPartReader](design/principal-part-reader.md) in lib/contracts/lexical/principal-part-reader.ts and lib/database/principal-part-reader.ts. Synthetic PostgreSQL coverage verifies ordinal order, role lookup, citations and explicit missing states. No migration or source precedence changes.
+
+npm run db:check passed 243 tests on disposable PostgreSQL. Offline 231 passed and 12 skipped. Typecheck, lint, formatting and build passed. Next M2.1.4.4 word-form retrieval.
+
+## M2.1.4.4 complete · Word-form retrieval
+
+Added [WordFormReader](design/word-form-reader.md) in lib/contracts/lexical/word-form-reader.ts and lib/database/word-form-reader.ts. Exact and normalized searches retain alternative analyses. Both list methods support partial feature filters and review status. Normalized search depends on stored search keys. Prisma refactoring remains deferred until repository test coverage is established.
+
+Synthetic contract and integration tests passed. npm run db:check passed all 252 tests on disposable PostgreSQL. Offline 239 passed and 13 skipped. Typecheck, lint, formatting and production build passed. Next M2.1.4.5 complete lexical-entry retrieval.
+
+## Dec 27 · M2.1.4.5 complete · Lexical-entry retrieval
+
+Added [LexicalEntryReader](design/lexical-entry-reader.md) in lib/contracts/lexical/lexical-entry-reader.ts and lib/database/lexical-entry-reader.ts with a batch gloss query in lib/database/sense-reader.ts. The pool reader uses a read-only repeatable-read snapshot and validates the assembled entry. Synthetic integration tests cover missing and unclassified identities, transaction isolation, rollback recovery, role and form links, mixed reviews and incomplete senses. Corrected the roadmap M1 summary to match its completed checklist.
+
+npm run db:check passed 253 tests on disposable PostgreSQL. Offline 239 passed and 14 skipped. Typecheck, lint, formatting and production build passed. No school content imported. Next M2.1.4.6 curriculum vocabulary retrieval, followed by source identity and provenance retrieval. The December 29 M2 target is tight given remaining import, morphology, independent review and grading work. No new Parent decision needed tonight.
+
+## Dec 27 · Pinned HW 3-2-1 exercise
+
+[Bidirectional pronoun exercise](design/hw-3-2-1-pronouns.md) records 18 Latin prompts and the English-to-Latin example. Pending course review, including the number mismatch in ante nos and ambiguous cases. No production content or grading changes.
+
+## Dec 27 · Release scope agreed
+
+R1 covers bidirectional vocabulary quizzes and declension/translation drills. R2 covers sentence translation. Updated the roadmap and M3.6 checks. Next engineering step remains M2.1.4.6.
+
+## Dec 28 · R2 sentence translation scope
+
+Aligned the charter, roadmap and M4.5 with the R1 word and phrase limit for translation. R2 planning will evaluate a dedicated service after reviewing Parent's sentence-tree work. No architecture decision is needed for R1. Documentation only. Cross-checked release scope and passed git diff --check. Next remains M2.1.4.6 curriculum vocabulary retrieval.
+
+## Dec 28 · Monorepo restructuring verified locally
+
+Parent requested four services. [ADR 013](decisions/013-service-boundaries.md) records the split. Moved pages and the static lesson to apps/web, HTTP handlers and database code to apps/api, schema and PostgreSQL image to services/db, and Python FastAPI to services/translator. Shared TypeScript lives in lib. Updated workspace tooling, Docker builds, Compose, Prisma paths and [startup instructions](../README.md). The active migration graph, storage contract, data volumes and grading policy are unchanged.
+
+Both Next.js builds, npm run typecheck, npm run lint and git diff --check passed. Offline Vitest passed 241 with 15 database tests skipped. After correcting the shared alias in Vitest, npm run db:check passed all 256 tests and the three isolated PostgreSQL migration checks. The new API tests cover validation, synthetic quiz creation, key exclusion and grading.
+
+Built the app images and exercised the lab Compose stack on isolated networks with temporary PostgreSQL storage. Verified both health endpoints, student and admin pages, the static prototype, private quiz routes, a synthetic quiz through retrieval and grading, and LatinCy health and analysis. Verified the local production launcher forwards health and disables development practice. Stopped the test stack. No existing database was migrated. Browser interaction and shared-host release checks remain outstanding.
+
+The optional translator profile provides analysis only. Sentence translation remains R2. No new school content or Parent decision. Resume M2.1.4.6 curriculum vocabulary retrieval in apps/api/database.
+
+## Dec 28 · R2 Lessons
+
+Added [Lessons](design/lessons.md) to the charter, roadmap and implementation plan as R2.L1–R2.L5. Parent specified Instructional, Guided and Independent phases in sequence. Checked the existing Lesson sentence collection and versioned LearningActivity steps against ADR 005. Reuse of those steps is proposed for R2.L1 review. No schema, runtime or LLM changes. Documentation links and git diff --check passed. R1 continues with M2.1.4.6.
+
+## Dec 28 · M2.1.4.6 complete · Curriculum vocabulary retrieval
+
+Added the [curriculum reader](design/curriculum-reader.md) in lib/contracts/vocabulary/curriculum-reader.ts and apps/api/database/curriculum-reader.ts with contract and PostgreSQL tests. Exact course and list keys retrieve Latin lists in one read. Repeated lexemes retain separate sense and gloss selections. Empty lists, missing lists and unspecified selections stay distinct. No school content imported, schema changes or grading changes.
+
+npm run db:check passed all 264 tests on disposable PostgreSQL. Offline npm test passed 248 and skipped 16. Lint, targeted Prettier, typecheck, both application builds and git diff --check passed. No Parent decision needed. Next M2.1.4.7 source identity and provenance retrieval.
+
+## Dec 28 · M2.1.4.7 complete · Source identity and provenance retrieval
+
+Added [SourceReader](design/source-reader.md) in lib/contracts/vocabulary/source-reader.ts and apps/api/database/source-reader.ts with adjacent synthetic tests. Look up source documents by key or ID, resolve citation IDs in batches and retrieve verified Latin lexeme and sense mappings in either entry or lexeme scope. Preserved unknown metadata, exact spellings and entry-local review evidence. No migration, school content import or change to source authority or grading.
+
+npm run db:check passed all 272 tests on disposable PostgreSQL. Offline npm test passed 255 and skipped 17. Lint, targeted Prettier, typecheck, both application builds and git diff --check passed. No Parent decision needed for this reader.
+
+Next incomplete task M2.1. Verify the readers together with a synthetic curriculum-to-entry-to-citation lookup and check the authorized starter list and approved glosses before M2.2. School source coverage remains unverified.
+
+## Dec 28 · M2.1 retrieval integration verified · source review open
+
+Added apps/api/database/curriculum-provenance.integration.test.ts. The rollback-only synthetic check traces repeated list positions through lexical entry retrieval, separate source documents, verified mappings and the existing curriculum recall filter. npm run db:check passed all 273 tests. Offline npm test passed 255 with 18 skipped. Lint, targeted Prettier, typecheck, both builds and git diff --check passed.
+
+Correction to the Dec 27 source assessment. Visual inspection and text comparison of the local homework packet on PDF page 348 confirm two identical 14-entry lists for Quizzes 3-2 and 3-3, labeled textbook page 147. Updated the roadmap and curriculum design. See [starter list review](design/quiz-3-2-vocabulary.md). No school records imported and no schema or grading changes.
+
+Next incomplete task M2.1. Review the two number-specific entries, dual part of speech and acceptable English responses with Parent before school-aligned M2.2 import.
+
+## Dec 28 · M2.1 vocabulary answer policy
+
+Recorded Parent's packet-based single-definition rule and the specific finis and fines alternatives in the [starter list review](design/quiz-3-2-vocabulary.md). Checked the printed wording against packet page 348 and kept Parent guidance separate. Documentation only. No import, schema or runtime grading changes. M2.1 remains open for lexical mapping, including praeter. git diff --check passed.
+
+## Dec 28 · M2.1 multiple lexemes per curriculum position verified
+
+Parent approved [ADR 014](decisions/014-curriculum-member-lexemes.md). Updated services/db/prisma/schema.prisma, migration 20261228T1529_curriculum_member_lexemes, application target and snapshot, curriculum checks, reader v2, import contract v3, tests and design notes. The original member lexeme ID guarantees one required link at commit and conveys no ranking. V1 and v2 import files still validate. The new reader returns each link's own selections.
+
+The first disposable upgrade used an intermediate hash that skipped the scalar-feature invariant. The pre-member-links test ref now requires the same invariant as app-target. npm run db:check passed all 283 tests, preserved populated positions and selections and matched all three isolated schemas. Offline npm test passed 265 and skipped 18. Curriculum contract checks, Prisma migration check, lint, Prettier, typecheck, both builds and git diff --check passed.
+
+No persistent database migrated or school content imported. Next M2.1 review the finis and fines lexical identities and citation roles. Keep praeter at one position and verify contextual sense assignments before use. M2.2 persistence and idempotent import remain outstanding.
+
+## Dec 28 · M2.1 noun number proposal
+
+Recorded Parent's preference for BOTH on finis and PLURAL_ONLY on fines in the [starter list review](design/quiz-3-2-vocabulary.md). The current schema supports both. Confirm whether “ends” and “limits” apply to the plural of finis alongside the separate geographic entry before changing grading. Documentation only. git diff --check passed.
+
+## Dec 28 · M2.1 noun number and answer policy confirmed
+
+Parent confirmed both identities and all four alternatives for uncued fines. The [starter list review](design/quiz-3-2-vocabulary.md) separates learner-visible cues from internal selection. Documentation only. No runtime grading or import changes. Next M2.1 review plural citation roles for fines, finium. git diff --check passed.
+
+## Dec 28 · Plural-only citations approved and M2.2 staging begun
+
+Updated [ADR 012](decisions/012-principal-parts.md), lib/latin/principal-part.ts, vocabulary import validation, tests, SQL verification and migration 20261228T1550_plural_noun_citations. app-target retains the scalar feature invariant and now requires the plural roles. Verified the new local cluster before migration. No existing database changed.
+
+[Packet staging report](design/quiz-3-2-vocabulary.md) records 14 positions, 15 identities, 26 citations, 13 candidate senses, 17 glosses, zero rejected rows and zero published items. Both printed copies matched. The private ingestion/packet.py, packet-import.mjs, run-packet.sh and check-packet.py remain Git-ignored. Rehearsal rolled back. Apply, replay and read-only check preserved the same IDs after the first commit. Direct SQL verified citation order, links and counts. Six malformed input checks passed. The new isolated ingestion database is running locally.
+
+Added [ADR 015](decisions/015-ingestion-openapi.md), generated docs/openapi/ingestion.json and the opt-in development validation endpoint. Independent OpenAPI validation passed. npm run db:check passed all 297 tests and offline npm test passed 279 with 18 skipped. Lint, typecheck, both builds and git diff --check passed.
+
+M2.2 remains open. Next review subtype evidence and candidate sense groups, including praeter, before promotion. Additional foundational vocabulary, broader re-import handling and independent golden review remain outstanding. No learner history or authorization changes.
+
+## Dec 28 · M2.2 private importer preserved
+
+Split the packet-specific adapter from ingestion/review-import.mjs. Added import-source.mjs, a JSON adapter, synthetic example, validation checks, a disposable database test, guide and allowlisted backup utility. The working scripts stay Git-ignored per ADR 001. Saved the reusable kit, checksum and original packet scripts in a private sibling backup directory. No new school content was loaded.
+
+Verified a clean ZIP restore with npm ci, synthetic examples, packet extraction and the archive checksum. Existing packet readback retained the original identity digest. Six malformed packet cases, five synthetic rejection cases, two target guards and disposable PostgreSQL rollback, replay, stable-ID and collision checks passed. The generic adapter stages one list per source key and stops on existing lexical candidates. No automatic merges or practice publication. Next M2.2 review pending lexical subtypes and sense assignments.
+
+## Dec 28 · M2.2 lexical classification and sense review
+
+[Editorial findings](design/quiz-3-2-vocabulary.md#m22--editorial-review-accepted-for-pending-staging) and the private ingestion/packet-review.mjs and packet-review.json cover 14 positions, 15 classifications, 26 citation forms, 18 proposed senses and 20 gloss links. The offline report validates against the pinned packet and Latin classification contract. The private README includes replay instructions.
+
+Read-only packet verification passed at the original staging digest. Automatic approval review rejected the database rehearsal because it would write unapproved content even inside a rollback transaction. No database changes, approvals or publication. The importer remains unchanged. npm run lint passed. npm test passed 279 with 18 skipped. No application or schema changes. Database application and integration checks remain unverified.
+
+Next M2.2 obtain Parent acceptance of the proposed school readings and authorization to stage them as pending. Then verify transactional replay, provenance and answer handling before considering promotion. Independent golden review remains open.
+
+## Dec 28 · M2.2 approved review staged privately
+
+Parent approved pending staging only. The private packet importer now invokes ingestion/stage-review.mjs to apply or check the pinned report inside the import transaction. The private README and archive allowlist were updated. The report stays outside the portable archive. The review covers 15 classified identities across 14 positions, 26 principal parts, 18 senses and 20 English gloss links. Both preposition senses govern the accusative. No publication or learner writes.
+
+After correcting verification order during sense splitting, rollback rehearsal passed. Apply, repeat apply and read-only check agreed on identity digest 9cde7ba7c9b06692041aea5755143fa347b3ffe1da37bcfa0ee6423d6d45eaca. Replay and readback returned UNCHANGED. Pending status and citations checked. Synthetic adapter checks, npm run lint and npm test passed (279 passed, 18 skipped).
+
+Next M2.2 independently review golden examples and test the Parent answer policy, including uncued plurals and ambiguous reverse prompts. Student publication remains a separate decision.
+
+## M2.4 · Parent answer worksheet prepared
+
+The working copy is golden-answers-r1.md in the private sibling folder latin-tutor-private. The ignored ingestion copy is a blank template. Checked 68 unique row IDs, table widths, blank answer fields and identical initial copies. The prompts cover Quiz 3-1, both directions of the shared Quiz 3-2/3-3 list and edge cases. Parent will supply and review expected answers. M2.4 remains open. Next validate completed rows and keep uncertain cases on hold.
+
+## M2.3 · Morphology engine handoff
+
+Parent will implement [MorphologyEngine](../lib/latin/morphology-engine.ts) independently. Eight documented async stubs share existing word-form features and accept injected WordFormReader and LexicalEntryReader dependencies. No application wiring or linguistic behavior yet. Direct Node smoke checks verified all eight method-specific rejections. Prettier, npm run typecheck, npm run lint and npm test passed (279 passed, 18 skipped). M2.3 remains open. Suggested first implementation is lookupForms with a fake reader, then analyze with ambiguous fixtures. M2.4 expected answers remain independent.
+
+## M2.5 · Quiz generation and scoring handoff
+
+[QuizGenerator](../lib/exercises/quiz-generator.ts) accepts a source of reviewed candidates. [QuizScorer](../lib/grading/quiz-scorer.ts) accepts a versioned policy registry. The [shared item types](../lib/exercises/quiz.ts) separate server snapshots from public prompts. These are specifications for independent implementation. No sampling, grading, persistence, routes or release behavior changed. M2.5 remains open. Suggested first checks are seeded selection against reordered fixtures and frozen-answer evaluation with an unavailable policy.
+
+Direct Node checks verified ten method-specific unimplemented errors. Typecheck, lint, edited-file Prettier and npm test passed (279 passed, 18 skipped).

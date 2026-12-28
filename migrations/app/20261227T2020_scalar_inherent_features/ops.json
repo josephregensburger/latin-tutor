@@ -1,0 +1,33 @@
+[
+  {
+    "id": "lexeme.inherent.v2",
+    "invariantId": "lexeme:inherent-v2",
+    "label": "Restrict inherent features to scalar linguistic properties",
+    "operationClass": "data",
+    "target": {
+      "id": "postgres"
+    },
+    "precheck": [
+      {
+        "description": "Existing features must be scalar camelCase properties. Review incompatible lexemes before retrying.",
+        "sql": "SELECT NOT EXISTS (SELECT FROM public.lexeme\n            WHERE NOT public.jsonb_matches_schema('{\"type\":\"object\",\"properties\":{\"lwnMorphology\":{\"type\":\"string\",\"pattern\":\"\\\\S\"}},\"propertyNames\":{\"pattern\":\"^[a-z][A-Za-z0-9]*$\"},\"additionalProperties\":{\"type\":[\"boolean\",\"number\",\"string\"]}}'::json, inherent_features)) AS result"
+      }
+    ],
+    "execute": [
+      {
+        "description": "Reject case variants of reserved properties",
+        "sql": "CREATE FUNCTION public.lexeme_feature_names_v2(bundle jsonb)\n              RETURNS boolean LANGUAGE sql IMMUTABLE STRICT AS $$\n              SELECT NOT EXISTS (\n                SELECT FROM jsonb_object_keys(CASE WHEN jsonb_typeof(bundle) = 'object'\n                  THEN bundle ELSE '{}'::jsonb END) AS names(key)\n                WHERE key <> 'lwnMorphology' AND lower(key COLLATE \"C\") = ANY(ARRAY['id','lemma','searchlemma','languagecode','partofspeech','classification','inherentfeatures','lexemeid','gloss','definition','reviewstatus','origin','source','sourcekey','sourcereference','sourcedocumentid','sourcelemma','sourcelexemekey','sourcepos','sourcemorphology','externaluri','uri','morpho','morphology','lwnmorphology','lwnuri','pos','government','case','mood','tense','aspect','traditionaltense','voice','verbform','degree','numtype','surfaceform','searchform','wordforms','senses','principalparts','verbframes','lexemekey','gender','number','person','prontype','reflex','poss','irregular','indeclinable','defective','declension','conjugation','usage','declensionsubtype','conjugationsubtype','declensionpattern','terminationcount','numberrestriction','grammaticalperson','personbehavior','voicebehavior','reflexivebehavior','pronountype','comparisonavailability','comparisonirregular','possessorperson','possessornumber','reflexive','placement','paradigmkey','governedcase','possessive'])\n              )\n            $$"
+      },
+      {
+        "description": "Validate existing rows and enforce the scalar contract",
+        "sql": "ALTER TABLE public.lexeme ADD CONSTRAINT lexeme_inherent_scalar_v2_chk CHECK (public.jsonb_matches_schema('{\"type\":\"object\",\"properties\":{\"lwnMorphology\":{\"type\":\"string\",\"pattern\":\"\\\\S\"}},\"propertyNames\":{\"pattern\":\"^[a-z][A-Za-z0-9]*$\"},\"additionalProperties\":{\"type\":[\"boolean\",\"number\",\"string\"]}}'::json, inherent_features)\n  AND public.lexeme_feature_names_v2(inherent_features))"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "Validated scalar constraint installed",
+        "sql": "SELECT EXISTS (SELECT FROM pg_constraint WHERE conname = 'lexeme_inherent_scalar_v2_chk'\n            AND conrelid = 'public.lexeme'::regclass AND convalidated) AS result"
+      }
+    ]
+  }
+]

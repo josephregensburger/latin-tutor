@@ -1,0 +1,635 @@
+[
+  {
+    "id": "table.frame_role",
+    "label": "Create table \"frame_role\"",
+    "summary": "Creates table \"frame_role\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "frame_role"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"frame_role\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"frame_role\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"frame_role\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"frame_role\"",
+        "sql": "CREATE TABLE \"public\".\"frame_role\" (\n  \"frame_id\" int8 NOT NULL,\n  \"id\" BIGSERIAL NOT NULL,\n  \"is_required\" bool DEFAULT true NOT NULL,\n  \"role_name\" text NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"frame_role\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"frame_role\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"frame_role\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.frame_role_class",
+    "label": "Create table \"frame_role_class\"",
+    "summary": "Creates table \"frame_role_class\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "frame_role_class"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"frame_role_class\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"frame_role_class\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"frame_role_class\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"frame_role_class\"",
+        "sql": "CREATE TABLE \"public\".\"frame_role_class\" (\n  \"class_id\" int8 NOT NULL,\n  \"role_id\" int8 NOT NULL,\n  PRIMARY KEY (\"role_id\", \"class_id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"frame_role_class\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"frame_role_class\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"frame_role_class\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.verb_frame",
+    "label": "Create table \"verb_frame\"",
+    "summary": "Creates table \"verb_frame\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "verb_frame"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"verb_frame\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"verb_frame\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"verb_frame\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"verb_frame\"",
+        "sql": "CREATE TABLE \"public\".\"verb_frame\" (\n  \"construction_key\" text NOT NULL,\n  \"id\" BIGSERIAL NOT NULL,\n  \"language_code\" text NOT NULL,\n  \"lexeme_id\" int8 NOT NULL,\n  \"part_of_speech\" text DEFAULT 'VERB' NOT NULL,\n  \"reflexive_allowed\" bool,\n  \"sense_id\" int8 NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"verb_frame\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"verb_frame\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"verb_frame\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "index.frame_role.frame_role_frame_id_role_name_key",
+    "label": "Create index \"frame_role_frame_id_role_name_key\" on \"frame_role\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "frame_role_frame_id_role_name_key",
+        "table": "frame_role"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"frame_role_frame_id_role_name_key\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"frame_role_frame_id_role_name_key\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"frame_role_frame_id_role_name_key\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"frame_role_frame_id_role_name_key\"",
+        "sql": "CREATE UNIQUE INDEX \"frame_role_frame_id_role_name_key\" ON \"public\".\"frame_role\" (\"frame_id\", \"role_name\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"frame_role_frame_id_role_name_key\" exists on \"frame_role\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND \"i\".\"indisunique\" AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"frame_role_frame_id_role_name_key\"",
+          "i",
+          "I",
+          "\"public\".\"frame_role\"",
+          "btree",
+          "[\"frame_id\",\"role_name\"]",
+          "[0,0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.frame_role_class.frame_role_class_class_id_idx",
+    "label": "Create index \"frame_role_class_class_id_idx\" on \"frame_role_class\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "frame_role_class_class_id_idx",
+        "table": "frame_role_class"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"frame_role_class_class_id_idx\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"frame_role_class_class_id_idx\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"frame_role_class_class_id_idx\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"frame_role_class_class_id_idx\"",
+        "sql": "CREATE INDEX \"frame_role_class_class_id_idx\" ON \"public\".\"frame_role_class\" (\"class_id\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"frame_role_class_class_id_idx\" exists on \"frame_role_class\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"frame_role_class_class_id_idx\"",
+          "i",
+          "I",
+          "\"public\".\"frame_role_class\"",
+          "btree",
+          "[\"class_id\"]",
+          "[0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.verb_frame.verb_frame_lexeme_id_idx",
+    "label": "Create index \"verb_frame_lexeme_id_idx\" on \"verb_frame\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "verb_frame_lexeme_id_idx",
+        "table": "verb_frame"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"verb_frame_lexeme_id_idx\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"verb_frame_lexeme_id_idx\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"verb_frame_lexeme_id_idx\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"verb_frame_lexeme_id_idx\"",
+        "sql": "CREATE INDEX \"verb_frame_lexeme_id_idx\" ON \"public\".\"verb_frame\" (\"lexeme_id\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"verb_frame_lexeme_id_idx\" exists on \"verb_frame\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"verb_frame_lexeme_id_idx\"",
+          "i",
+          "I",
+          "\"public\".\"verb_frame\"",
+          "btree",
+          "[\"lexeme_id\"]",
+          "[0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.verb_frame.verb_frame_sense_id_construction_key_key",
+    "label": "Create index \"verb_frame_sense_id_construction_key_key\" on \"verb_frame\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "verb_frame_sense_id_construction_key_key",
+        "table": "verb_frame"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"verb_frame_sense_id_construction_key_key\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"verb_frame_sense_id_construction_key_key\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"verb_frame_sense_id_construction_key_key\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"verb_frame_sense_id_construction_key_key\"",
+        "sql": "CREATE UNIQUE INDEX \"verb_frame_sense_id_construction_key_key\" ON \"public\".\"verb_frame\" (\"sense_id\", \"construction_key\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"verb_frame_sense_id_construction_key_key\" exists on \"verb_frame\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND \"i\".\"indisunique\" AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"verb_frame_sense_id_construction_key_key\"",
+          "i",
+          "I",
+          "\"public\".\"verb_frame\"",
+          "btree",
+          "[\"sense_id\",\"construction_key\"]",
+          "[0,0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.frame_role.frame_role_frame_id_fkey",
+    "label": "Add foreign key \"frame_role_frame_id_fkey\" on \"frame_role\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "frame_role_frame_id_fkey",
+        "table": "frame_role"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"frame_role_frame_id_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "frame_role_frame_id_fkey",
+          "public",
+          "\"public\".\"frame_role\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"frame_role_frame_id_fkey\" on \"frame_role\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"frame_role_frame_id_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"frame_role\"\nADD CONSTRAINT \"frame_role_frame_id_fkey\"\nFOREIGN KEY (\"frame_id\")\nREFERENCES \"public\".\"verb_frame\" (\"id\")\nON DELETE RESTRICT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"frame_role_frame_id_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "frame_role_frame_id_fkey",
+          "public",
+          "\"public\".\"frame_role\"",
+          "f",
+          "[\"frame_id\"]",
+          "\"public\".\"verb_frame\"",
+          "[\"id\"]",
+          "r",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.frame_role_class.frame_role_class_class_id_fkey",
+    "label": "Add foreign key \"frame_role_class_class_id_fkey\" on \"frame_role_class\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "frame_role_class_class_id_fkey",
+        "table": "frame_role_class"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"frame_role_class_class_id_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "frame_role_class_class_id_fkey",
+          "public",
+          "\"public\".\"frame_role_class\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"frame_role_class_class_id_fkey\" on \"frame_role_class\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"frame_role_class_class_id_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"frame_role_class\"\nADD CONSTRAINT \"frame_role_class_class_id_fkey\"\nFOREIGN KEY (\"class_id\")\nREFERENCES \"public\".\"semantic_class\" (\"id\")\nON DELETE RESTRICT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"frame_role_class_class_id_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "frame_role_class_class_id_fkey",
+          "public",
+          "\"public\".\"frame_role_class\"",
+          "f",
+          "[\"class_id\"]",
+          "\"public\".\"semantic_class\"",
+          "[\"id\"]",
+          "r",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.frame_role_class.frame_role_class_role_id_fkey",
+    "label": "Add foreign key \"frame_role_class_role_id_fkey\" on \"frame_role_class\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "frame_role_class_role_id_fkey",
+        "table": "frame_role_class"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"frame_role_class_role_id_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "frame_role_class_role_id_fkey",
+          "public",
+          "\"public\".\"frame_role_class\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"frame_role_class_role_id_fkey\" on \"frame_role_class\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"frame_role_class_role_id_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"frame_role_class\"\nADD CONSTRAINT \"frame_role_class_role_id_fkey\"\nFOREIGN KEY (\"role_id\")\nREFERENCES \"public\".\"frame_role\" (\"id\")\nON DELETE RESTRICT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"frame_role_class_role_id_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "frame_role_class_role_id_fkey",
+          "public",
+          "\"public\".\"frame_role_class\"",
+          "f",
+          "[\"role_id\"]",
+          "\"public\".\"frame_role\"",
+          "[\"id\"]",
+          "r",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.verb_frame.verb_frame_lexeme_id_language_code_part_of_speech_fkey",
+    "label": "Add foreign key \"verb_frame_lexeme_id_language_code_part_of_speech_fkey\" on \"verb_frame\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "verb_frame_lexeme_id_language_code_part_of_speech_fkey",
+        "table": "verb_frame"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"verb_frame_lexeme_id_language_code_part_of_speech_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "verb_frame_lexeme_id_language_code_part_of_speech_fkey",
+          "public",
+          "\"public\".\"verb_frame\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"verb_frame_lexeme_id_language_code_part_of_speech_fkey\" on \"verb_frame\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"verb_frame_lexeme_id_language_code_part_of_speech_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"verb_frame\"\nADD CONSTRAINT \"verb_frame_lexeme_id_language_code_part_of_speech_fkey\"\nFOREIGN KEY (\"lexeme_id\", \"language_code\", \"part_of_speech\")\nREFERENCES \"public\".\"lexeme\" (\"id\", \"language_code\", \"part_of_speech\")\nON DELETE RESTRICT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"verb_frame_lexeme_id_language_code_part_of_speech_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "verb_frame_lexeme_id_language_code_part_of_speech_fkey",
+          "public",
+          "\"public\".\"verb_frame\"",
+          "f",
+          "[\"lexeme_id\",\"language_code\",\"part_of_speech\"]",
+          "\"public\".\"lexeme\"",
+          "[\"id\",\"language_code\",\"part_of_speech\"]",
+          "r",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.verb_frame.verb_frame_lexeme_id_sense_id_fkey",
+    "label": "Add foreign key \"verb_frame_lexeme_id_sense_id_fkey\" on \"verb_frame\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "verb_frame_lexeme_id_sense_id_fkey",
+        "table": "verb_frame"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"verb_frame_lexeme_id_sense_id_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "verb_frame_lexeme_id_sense_id_fkey",
+          "public",
+          "\"public\".\"verb_frame\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"verb_frame_lexeme_id_sense_id_fkey\" on \"verb_frame\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"verb_frame_lexeme_id_sense_id_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"verb_frame\"\nADD CONSTRAINT \"verb_frame_lexeme_id_sense_id_fkey\"\nFOREIGN KEY (\"lexeme_id\", \"sense_id\")\nREFERENCES \"public\".\"lexical_sense\" (\"lexeme_id\", \"id\")\nON DELETE RESTRICT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"verb_frame_lexeme_id_sense_id_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "verb_frame_lexeme_id_sense_id_fkey",
+          "public",
+          "\"public\".\"verb_frame\"",
+          "f",
+          "[\"lexeme_id\",\"sense_id\"]",
+          "\"public\".\"lexical_sense\"",
+          "[\"lexeme_id\",\"id\"]",
+          "r",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "verb_frame.integrity.v1",
+    "label": "Restrict frames to verbs and require construction and role names",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres"
+    },
+    "precheck": [
+      {
+        "description": "Frame and role tables exist",
+        "sql": "SELECT to_regclass('public.verb_frame') IS NOT NULL\n            AND to_regclass('public.frame_role') IS NOT NULL AS result"
+      }
+    ],
+    "execute": [
+      {
+        "description": "Require a verb and a nonblank construction key",
+        "sql": "ALTER TABLE public.verb_frame ADD CONSTRAINT verb_frame_scope_chk\n            CHECK (part_of_speech = 'VERB' AND construction_key ~ '[^[:space:]]')"
+      },
+      {
+        "description": "Reject blank role names",
+        "sql": "ALTER TABLE public.frame_role ADD CONSTRAINT frame_role_name_chk\n            CHECK (role_name ~ '[^[:space:]]')"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "Both frame constraints are validated",
+        "sql": "SELECT count(*) = 2 AS result FROM pg_constraint WHERE convalidated AND\n            (conrelid, conname) IN (('public.verb_frame'::regclass, 'verb_frame_scope_chk'),\n              ('public.frame_role'::regclass, 'frame_role_name_chk'))"
+      }
+    ]
+  }
+]

@@ -1,3 +1,5 @@
+import { normalizeLatinSpelling } from "../latin/word-form";
+
 export const vocabularyFields = {
   NOUN: {
     label: "Noun",
@@ -52,8 +54,7 @@ export const maxQuestions = 100;
 export const maxAnswerLength = 120;
 
 export function normalizeAnswer(value: string, isGender: boolean) {
-  const normalized = value.normalize("NFD").replace(/\u0304/g, "").normalize("NFC")
-    .trim().toLowerCase().replace(/\s+/g, " ");
+  const normalized = normalizeLatinSpelling(value);
   if (!isGender) return normalized;
   switch (normalized) {
     case "m":

@@ -11,8 +11,47 @@ coverage/
 __pycache__/
 .venv/
 .pytest_cache/
-services/latin-nlp/.model-cache/
+services/translator/.model-cache/
 docs/Latin+I+Homework+2026-2027.pdf
 postman
 
 /ingestion/
+
+# Private working drafts and scratch output
+/prisma/drafts/
+/services/db/prisma/drafts/
+/docs/drafts/
+/drafts/
+/scratch/
+/artifacts/
+/tmp/
+
+# Incremental builds and tool caches
+*.tsbuildinfo
+/apps/*/next-env.d.ts
+/cache/
+.cache/
+.eslintcache
+.turbo/
+.vite/
+.vitest/
+*.py[cod]
+.mypy_cache/
+.ruff_cache/
+
+# Local test and browser reports
+playwright-report/
+test-results/
+.nyc_output/
+.coverage
+htmlcov/
+
+# Editor and operating system leftovers
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+*.bak
+*.orig
+*.rej

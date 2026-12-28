@@ -1,0 +1,437 @@
+[
+  {
+    "id": "table.semantic_class",
+    "label": "Create table \"semantic_class\"",
+    "summary": "Creates table \"semantic_class\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "semantic_class"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"semantic_class\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"semantic_class\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"semantic_class\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"semantic_class\"",
+        "sql": "CREATE TABLE \"public\".\"semantic_class\" (\n  \"class_key\" text NOT NULL,\n  \"id\" BIGSERIAL NOT NULL,\n  \"label\" text NOT NULL,\n  \"parent_id\" int8,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"semantic_class\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"semantic_class\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"semantic_class\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.sense_semantic_class",
+    "label": "Create table \"sense_semantic_class\"",
+    "summary": "Creates table \"sense_semantic_class\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "sense_semantic_class"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"sense_semantic_class\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"sense_semantic_class\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"sense_semantic_class\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"sense_semantic_class\"",
+        "sql": "CREATE TABLE \"public\".\"sense_semantic_class\" (\n  \"class_id\" int8 NOT NULL,\n  \"sense_id\" int8 NOT NULL,\n  PRIMARY KEY (\"sense_id\", \"class_id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"sense_semantic_class\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"sense_semantic_class\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"sense_semantic_class\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "index.semantic_class.semantic_class_class_key_key",
+    "label": "Create index \"semantic_class_class_key_key\" on \"semantic_class\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "semantic_class_class_key_key",
+        "table": "semantic_class"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"semantic_class_class_key_key\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"semantic_class_class_key_key\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"semantic_class_class_key_key\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"semantic_class_class_key_key\"",
+        "sql": "CREATE UNIQUE INDEX \"semantic_class_class_key_key\" ON \"public\".\"semantic_class\" (\"class_key\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"semantic_class_class_key_key\" exists on \"semantic_class\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND \"i\".\"indisunique\" AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"semantic_class_class_key_key\"",
+          "i",
+          "I",
+          "\"public\".\"semantic_class\"",
+          "btree",
+          "[\"class_key\"]",
+          "[0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.semantic_class.semantic_class_parent_id_idx",
+    "label": "Create index \"semantic_class_parent_id_idx\" on \"semantic_class\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "semantic_class_parent_id_idx",
+        "table": "semantic_class"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"semantic_class_parent_id_idx\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"semantic_class_parent_id_idx\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"semantic_class_parent_id_idx\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"semantic_class_parent_id_idx\"",
+        "sql": "CREATE INDEX \"semantic_class_parent_id_idx\" ON \"public\".\"semantic_class\" (\"parent_id\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"semantic_class_parent_id_idx\" exists on \"semantic_class\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"semantic_class_parent_id_idx\"",
+          "i",
+          "I",
+          "\"public\".\"semantic_class\"",
+          "btree",
+          "[\"parent_id\"]",
+          "[0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.sense_semantic_class.sense_semantic_class_class_id_idx",
+    "label": "Create index \"sense_semantic_class_class_id_idx\" on \"sense_semantic_class\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "sense_semantic_class_class_id_idx",
+        "table": "sense_semantic_class"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"sense_semantic_class_class_id_idx\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"sense_semantic_class_class_id_idx\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"sense_semantic_class_class_id_idx\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"sense_semantic_class_class_id_idx\"",
+        "sql": "CREATE INDEX \"sense_semantic_class_class_id_idx\" ON \"public\".\"sense_semantic_class\" (\"class_id\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"sense_semantic_class_class_id_idx\" exists on \"sense_semantic_class\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"sense_semantic_class_class_id_idx\"",
+          "i",
+          "I",
+          "\"public\".\"sense_semantic_class\"",
+          "btree",
+          "[\"class_id\"]",
+          "[0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.semantic_class.semantic_class_parent_id_fkey",
+    "label": "Add foreign key \"semantic_class_parent_id_fkey\" on \"semantic_class\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "semantic_class_parent_id_fkey",
+        "table": "semantic_class"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"semantic_class_parent_id_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "semantic_class_parent_id_fkey",
+          "public",
+          "\"public\".\"semantic_class\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"semantic_class_parent_id_fkey\" on \"semantic_class\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"semantic_class_parent_id_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"semantic_class\"\nADD CONSTRAINT \"semantic_class_parent_id_fkey\"\nFOREIGN KEY (\"parent_id\")\nREFERENCES \"public\".\"semantic_class\" (\"id\")\nON DELETE RESTRICT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"semantic_class_parent_id_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "semantic_class_parent_id_fkey",
+          "public",
+          "\"public\".\"semantic_class\"",
+          "f",
+          "[\"parent_id\"]",
+          "\"public\".\"semantic_class\"",
+          "[\"id\"]",
+          "r",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.sense_semantic_class.sense_semantic_class_class_id_fkey",
+    "label": "Add foreign key \"sense_semantic_class_class_id_fkey\" on \"sense_semantic_class\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "sense_semantic_class_class_id_fkey",
+        "table": "sense_semantic_class"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"sense_semantic_class_class_id_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "sense_semantic_class_class_id_fkey",
+          "public",
+          "\"public\".\"sense_semantic_class\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"sense_semantic_class_class_id_fkey\" on \"sense_semantic_class\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"sense_semantic_class_class_id_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"sense_semantic_class\"\nADD CONSTRAINT \"sense_semantic_class_class_id_fkey\"\nFOREIGN KEY (\"class_id\")\nREFERENCES \"public\".\"semantic_class\" (\"id\")\nON DELETE RESTRICT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"sense_semantic_class_class_id_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "sense_semantic_class_class_id_fkey",
+          "public",
+          "\"public\".\"sense_semantic_class\"",
+          "f",
+          "[\"class_id\"]",
+          "\"public\".\"semantic_class\"",
+          "[\"id\"]",
+          "r",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.sense_semantic_class.sense_semantic_class_sense_id_fkey",
+    "label": "Add foreign key \"sense_semantic_class_sense_id_fkey\" on \"sense_semantic_class\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "sense_semantic_class_sense_id_fkey",
+        "table": "sense_semantic_class"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"sense_semantic_class_sense_id_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "sense_semantic_class_sense_id_fkey",
+          "public",
+          "\"public\".\"sense_semantic_class\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"sense_semantic_class_sense_id_fkey\" on \"sense_semantic_class\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"sense_semantic_class_sense_id_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"sense_semantic_class\"\nADD CONSTRAINT \"sense_semantic_class_sense_id_fkey\"\nFOREIGN KEY (\"sense_id\")\nREFERENCES \"public\".\"lexical_sense\" (\"id\")\nON DELETE RESTRICT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"sense_semantic_class_sense_id_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "sense_semantic_class_sense_id_fkey",
+          "public",
+          "\"public\".\"sense_semantic_class\"",
+          "f",
+          "[\"sense_id\"]",
+          "\"public\".\"lexical_sense\"",
+          "[\"id\"]",
+          "r",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "semantic_class.integrity.v1",
+    "label": "Validate semantic class names and ancestry",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres"
+    },
+    "precheck": [
+      {
+        "description": "Semantic class table exists",
+        "sql": "SELECT to_regclass('public.semantic_class') IS NOT NULL AS result"
+      }
+    ],
+    "execute": [
+      {
+        "description": "Require meaningful keys and labels",
+        "sql": "ALTER TABLE public.semantic_class ADD CONSTRAINT semantic_class_nonblank\n            CHECK (class_key ~ '[^[:space:]]' AND label ~ '[^[:space:]]')"
+      },
+      {
+        "description": "Lock ancestors against concurrent reparenting while checking for cycles",
+        "sql": "CREATE FUNCTION public.check_semantic_ancestry() RETURNS trigger\n            LANGUAGE plpgsql AS $$\n            DECLARE ancestor bigint := NEW.parent_id;\n                    visited bigint[] := ARRAY[NEW.id];\n            BEGIN\n              WHILE ancestor IS NOT NULL LOOP\n                IF ancestor = ANY(visited) THEN\n                  RAISE EXCEPTION 'Semantic class cycle at %', NEW.id USING ERRCODE = '23514';\n                END IF;\n                visited := array_append(visited, ancestor);\n                SELECT parent_id INTO STRICT ancestor FROM public.semantic_class\n                  WHERE id = ancestor FOR SHARE;\n              END LOOP;\n              RETURN NEW;\n            EXCEPTION WHEN no_data_found THEN\n              RAISE EXCEPTION 'Missing semantic class parent' USING ERRCODE = '23503';\n            END $$"
+      },
+      {
+        "description": "Check the final hierarchy after each statement",
+        "sql": "CREATE TRIGGER semantic_class_acyclic\n            AFTER INSERT OR UPDATE OF parent_id, id ON public.semantic_class\n            FOR EACH ROW WHEN (NEW.parent_id IS NOT NULL)\n            EXECUTE FUNCTION public.check_semantic_ancestry()"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "Semantic class constraint and trigger are installed",
+        "sql": "SELECT EXISTS (SELECT FROM pg_constraint WHERE conrelid = 'public.semantic_class'::regclass\n              AND conname = 'semantic_class_nonblank' AND convalidated)\n            AND EXISTS (SELECT FROM pg_trigger WHERE tgrelid = 'public.semantic_class'::regclass\n              AND tgname = 'semantic_class_acyclic' AND tgenabled = 'O') AS result"
+      }
+    ]
+  }
+]

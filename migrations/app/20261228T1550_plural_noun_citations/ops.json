@@ -1,0 +1,29 @@
+[
+  {
+    "id": "latin.plural-noun-citations.v1",
+    "invariantId": "latin:plural-noun-citations-v1",
+    "label": "Register nominative and genitive plural citation roles for Latin nouns",
+    "operationClass": "data",
+    "target": {
+      "id": "postgres"
+    },
+    "precheck": [
+      {
+        "description": "Latin role storage exists",
+        "sql": "SELECT to_regclass('public.principal_part_role') IS NOT NULL AS result"
+      }
+    ],
+    "execute": [
+      {
+        "description": "Keep existing role IDs and descriptions",
+        "sql": "INSERT INTO public.principal_part_role(language_code,part_of_speech,code,description)\n VALUES ('la','NOUN','NOMINATIVE_PLURAL','Nominative plural'),\n        ('la','NOUN','GENITIVE_PLURAL','Genitive plural')\n ON CONFLICT (language_code,part_of_speech,code) DO NOTHING"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "Both plural roles are available",
+        "sql": "SELECT count(*)=2 AS result FROM public.principal_part_role\n WHERE language_code='la' AND part_of_speech='NOUN'\n AND code IN ('NOMINATIVE_PLURAL','GENITIVE_PLURAL')"
+      }
+    ]
+  }
+]

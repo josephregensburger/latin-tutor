@@ -1,0 +1,178 @@
+[
+  {
+    "id": "lexical_sense.integrity.v1",
+    "label": "Require a nonblank gloss and sense source",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres"
+    },
+    "precheck": [
+      {
+        "description": "Reconcile missing sense glosses and sources before migrating",
+        "sql": "SELECT NOT EXISTS (SELECT FROM public.lexical_sense\n            WHERE source_reference IS NULL OR source_reference !~ '[^[:space:]]'\n              OR gloss !~ '[^[:space:]]') AS result"
+      }
+    ],
+    "execute": [
+      {
+        "description": "Reject whitespace-only glosses and source references",
+        "sql": "ALTER TABLE public.lexical_sense\n            ADD CONSTRAINT lexical_sense_gloss_nonblank CHECK (gloss ~ '[^[:space:]]'),\n            ADD CONSTRAINT lexical_sense_source_nonblank CHECK (source_reference ~ '[^[:space:]]')"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "Both sense checks are validated",
+        "sql": "SELECT count(*) = 2 AS result FROM pg_constraint\n            WHERE conrelid = 'public.lexical_sense'::regclass AND convalidated\n              AND conname IN ('lexical_sense_gloss_nonblank','lexical_sense_source_nonblank')"
+      }
+    ]
+  },
+  {
+    "id": "createNativeEnumType.LexicalSenseReviewStatus",
+    "label": "Create enum type \"LexicalSenseReviewStatus\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "type",
+        "name": "LexicalSenseReviewStatus"
+      }
+    },
+    "precheck": [],
+    "execute": [
+      {
+        "description": "create enum type \"LexicalSenseReviewStatus\"",
+        "sql": "CREATE TYPE \"public\".\"LexicalSenseReviewStatus\" AS ENUM ('PENDING', 'APPROVED', 'REJECTED')",
+        "params": []
+      }
+    ],
+    "postcheck": []
+  },
+  {
+    "id": "column.public.lexical_sense.review_status",
+    "label": "Add column \"review_status\" to \"lexical_sense\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "review_status",
+        "table": "lexical_sense"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"review_status\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "lexical_sense",
+          "review_status"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"review_status\" on \"lexical_sense\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"review_status\"",
+        "sql": "ALTER TABLE \"public\".\"lexical_sense\" ADD COLUMN \"review_status\" \"LexicalSenseReviewStatus\" DEFAULT 'PENDING'::\"LexicalSenseReviewStatus\" NOT NULL"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"review_status\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "lexical_sense",
+          "review_status"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"review_status\" on \"lexical_sense\""
+        }
+      },
+      {
+        "description": "verify column \"review_status\" has type \"LexicalSenseReviewStatus\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" WHERE (\"a\".\"attrelid\" = to_regclass($1) AND \"a\".\"attname\" = $2 AND \"a\".\"atttypid\" = to_regtype($3) AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "\"public\".\"lexical_sense\"",
+          "review_status",
+          "\"LexicalSenseReviewStatus\""
+        ]
+      },
+      {
+        "description": "verify column \"review_status\" is NOT NULL",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3 AND \"is_nullable\" = $4)) AS \"result\"",
+        "params": [
+          "public",
+          "lexical_sense",
+          "review_status",
+          "NO"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "alterNullability.setNotNull.lexical_sense.source_reference",
+    "label": "Set NOT NULL on \"lexical_sense\".\"source_reference\"",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "source_reference",
+        "table": "lexical_sense"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"source_reference\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "lexical_sense",
+          "source_reference"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"source_reference\" on \"lexical_sense\""
+        }
+      },
+      {
+        "description": "ensure no NULL values in \"source_reference\"",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"public\".\"lexical_sense\" WHERE \"source_reference\" IS NULL) AS \"result\"",
+        "params": [],
+        "meta": {
+          "requiredColumn": {
+            "table": "lexical_sense",
+            "column": "source_reference",
+            "reason": "nullValues"
+          }
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "set NOT NULL on \"source_reference\"",
+        "sql": "ALTER TABLE \"public\".\"lexical_sense\" ALTER COLUMN \"source_reference\" SET NOT NULL"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"source_reference\" is NOT NULL",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3 AND \"is_nullable\" = $4)) AS \"result\"",
+        "params": [
+          "public",
+          "lexical_sense",
+          "source_reference",
+          "NO"
+        ]
+      }
+    ]
+  }
+]

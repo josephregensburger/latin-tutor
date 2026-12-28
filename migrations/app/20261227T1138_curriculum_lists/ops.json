@@ -1,0 +1,856 @@
+[
+  {
+    "id": "createNativeEnumType.CurriculumListKind",
+    "label": "Create enum type \"CurriculumListKind\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "type",
+        "name": "CurriculumListKind"
+      }
+    },
+    "precheck": [],
+    "execute": [
+      {
+        "description": "create enum type \"CurriculumListKind\"",
+        "sql": "CREATE TYPE \"public\".\"CurriculumListKind\" AS ENUM ('VOCABULARY', 'PRONOUNS', 'VERB_POOL', 'ADJECTIVES', 'IDIOMS', 'NUMERALS', 'OTHER')",
+        "params": []
+      }
+    ],
+    "postcheck": []
+  },
+  {
+    "id": "table.curriculum_list",
+    "label": "Create table \"curriculum_list\"",
+    "summary": "Creates table \"curriculum_list\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "curriculum_list"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"curriculum_list\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"curriculum_list\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"curriculum_list\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"curriculum_list\"",
+        "sql": "CREATE TABLE \"public\".\"curriculum_list\" (\n  \"course_run_id\" int8 NOT NULL,\n  \"id\" BIGSERIAL NOT NULL,\n  \"kind\" \"CurriculumListKind\" NOT NULL,\n  \"language_code\" text NOT NULL,\n  \"list_key\" text NOT NULL,\n  \"source_document_id\" int8,\n  \"source_locator\" text,\n  \"textbook_page\" text,\n  \"title\" text NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"curriculum_list\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"curriculum_list\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"curriculum_list\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.curriculum_list_member",
+    "label": "Create table \"curriculum_list_member\"",
+    "summary": "Creates table \"curriculum_list_member\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "curriculum_list_member"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"curriculum_list_member\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"curriculum_list_member\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"curriculum_list_member\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"curriculum_list_member\"",
+        "sql": "CREATE TABLE \"public\".\"curriculum_list_member\" (\n  \"language_code\" text NOT NULL,\n  \"lexeme_id\" int8 NOT NULL,\n  \"list_id\" int8 NOT NULL,\n  \"ordinal\" int4 NOT NULL,\n  \"source_text\" text,\n  PRIMARY KEY (\"list_id\", \"ordinal\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"curriculum_list_member\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"curriculum_list_member\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"curriculum_list_member\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.curriculum_list_member_sense",
+    "label": "Create table \"curriculum_list_member_sense\"",
+    "summary": "Creates table \"curriculum_list_member_sense\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "curriculum_list_member_sense"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"curriculum_list_member_sense\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"curriculum_list_member_sense\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"curriculum_list_member_sense\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"curriculum_list_member_sense\"",
+        "sql": "CREATE TABLE \"public\".\"curriculum_list_member_sense\" (\n  \"lexeme_id\" int8 NOT NULL,\n  \"list_id\" int8 NOT NULL,\n  \"ordinal\" int4 NOT NULL,\n  \"sense_id\" int8 NOT NULL,\n  PRIMARY KEY (\"list_id\", \"ordinal\", \"sense_id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"curriculum_list_member_sense\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"curriculum_list_member_sense\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"curriculum_list_member_sense\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "index.course_run.course_run_id_language_code_key",
+    "label": "Create index \"course_run_id_language_code_key\" on \"course_run\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "course_run_id_language_code_key",
+        "table": "course_run"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"course_run_id_language_code_key\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"course_run_id_language_code_key\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"course_run_id_language_code_key\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"course_run_id_language_code_key\"",
+        "sql": "CREATE UNIQUE INDEX \"course_run_id_language_code_key\" ON \"public\".\"course_run\" (\"id\", \"language_code\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"course_run_id_language_code_key\" exists on \"course_run\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND \"i\".\"indisunique\" AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"course_run_id_language_code_key\"",
+          "i",
+          "I",
+          "\"public\".\"course_run\"",
+          "btree",
+          "[\"id\",\"language_code\"]",
+          "[0,0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.curriculum_list.curriculum_list_course_run_id_list_key_key",
+    "label": "Create index \"curriculum_list_course_run_id_list_key_key\" on \"curriculum_list\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "curriculum_list_course_run_id_list_key_key",
+        "table": "curriculum_list"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"curriculum_list_course_run_id_list_key_key\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"curriculum_list_course_run_id_list_key_key\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"curriculum_list_course_run_id_list_key_key\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"curriculum_list_course_run_id_list_key_key\"",
+        "sql": "CREATE UNIQUE INDEX \"curriculum_list_course_run_id_list_key_key\" ON \"public\".\"curriculum_list\" (\"course_run_id\", \"list_key\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"curriculum_list_course_run_id_list_key_key\" exists on \"curriculum_list\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND \"i\".\"indisunique\" AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"curriculum_list_course_run_id_list_key_key\"",
+          "i",
+          "I",
+          "\"public\".\"curriculum_list\"",
+          "btree",
+          "[\"course_run_id\",\"list_key\"]",
+          "[0,0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.curriculum_list.curriculum_list_id_language_code_key",
+    "label": "Create index \"curriculum_list_id_language_code_key\" on \"curriculum_list\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "curriculum_list_id_language_code_key",
+        "table": "curriculum_list"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"curriculum_list_id_language_code_key\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"curriculum_list_id_language_code_key\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"curriculum_list_id_language_code_key\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"curriculum_list_id_language_code_key\"",
+        "sql": "CREATE UNIQUE INDEX \"curriculum_list_id_language_code_key\" ON \"public\".\"curriculum_list\" (\"id\", \"language_code\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"curriculum_list_id_language_code_key\" exists on \"curriculum_list\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND \"i\".\"indisunique\" AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"curriculum_list_id_language_code_key\"",
+          "i",
+          "I",
+          "\"public\".\"curriculum_list\"",
+          "btree",
+          "[\"id\",\"language_code\"]",
+          "[0,0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.curriculum_list_member.curriculum_list_member_lexeme_id_idx",
+    "label": "Create index \"curriculum_list_member_lexeme_id_idx\" on \"curriculum_list_member\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "curriculum_list_member_lexeme_id_idx",
+        "table": "curriculum_list_member"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"curriculum_list_member_lexeme_id_idx\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"curriculum_list_member_lexeme_id_idx\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"curriculum_list_member_lexeme_id_idx\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"curriculum_list_member_lexeme_id_idx\"",
+        "sql": "CREATE INDEX \"curriculum_list_member_lexeme_id_idx\" ON \"public\".\"curriculum_list_member\" (\"lexeme_id\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"curriculum_list_member_lexeme_id_idx\" exists on \"curriculum_list_member\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"curriculum_list_member_lexeme_id_idx\"",
+          "i",
+          "I",
+          "\"public\".\"curriculum_list_member\"",
+          "btree",
+          "[\"lexeme_id\"]",
+          "[0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.curriculum_list_member.curriculum_list_member_list_id_ordinal_lexeme_id_key",
+    "label": "Create index \"curriculum_list_member_list_id_ordinal_lexeme_id_key\" on \"curriculum_list_member\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "curriculum_list_member_list_id_ordinal_lexeme_id_key",
+        "table": "curriculum_list_member"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"curriculum_list_member_list_id_ordinal_lexeme_id_key\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"curriculum_list_member_list_id_ordinal_lexeme_id_key\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"curriculum_list_member_list_id_ordinal_lexeme_id_key\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"curriculum_list_member_list_id_ordinal_lexeme_id_key\"",
+        "sql": "CREATE UNIQUE INDEX \"curriculum_list_member_list_id_ordinal_lexeme_id_key\" ON \"public\".\"curriculum_list_member\" (\"list_id\", \"ordinal\", \"lexeme_id\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"curriculum_list_member_list_id_ordinal_lexeme_id_key\" exists on \"curriculum_list_member\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND \"i\".\"indisunique\" AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"curriculum_list_member_list_id_ordinal_lexeme_id_key\"",
+          "i",
+          "I",
+          "\"public\".\"curriculum_list_member\"",
+          "btree",
+          "[\"list_id\",\"ordinal\",\"lexeme_id\"]",
+          "[0,0,0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.curriculum_list_member_sense.curriculum_list_member_sense_lexeme_id_sense_id_idx",
+    "label": "Create index \"curriculum_list_member_sense_lexeme_id_sense_id_idx\" on \"curriculum_list_member_sense\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "curriculum_list_member_sense_lexeme_id_sense_id_idx",
+        "table": "curriculum_list_member_sense"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"curriculum_list_member_sense_lexeme_id_sense_id_idx\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"curriculum_list_member_sense_lexeme_id_sense_id_idx\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"curriculum_list_member_sense_lexeme_id_sense_id_idx\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"curriculum_list_member_sense_lexeme_id_sense_id_idx\"",
+        "sql": "CREATE INDEX \"curriculum_list_member_sense_lexeme_id_sense_id_idx\" ON \"public\".\"curriculum_list_member_sense\" (\"lexeme_id\", \"sense_id\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"curriculum_list_member_sense_lexeme_id_sense_id_idx\" exists on \"curriculum_list_member_sense\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"curriculum_list_member_sense_lexeme_id_sense_id_idx\"",
+          "i",
+          "I",
+          "\"public\".\"curriculum_list_member_sense\"",
+          "btree",
+          "[\"lexeme_id\",\"sense_id\"]",
+          "[0,0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.lexeme.lexeme_id_language_code_key",
+    "label": "Create index \"lexeme_id_language_code_key\" on \"lexeme\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "lexeme_id_language_code_key",
+        "table": "lexeme"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"lexeme_id_language_code_key\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"lexeme_id_language_code_key\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"lexeme_id_language_code_key\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"lexeme_id_language_code_key\"",
+        "sql": "CREATE UNIQUE INDEX \"lexeme_id_language_code_key\" ON \"public\".\"lexeme\" (\"id\", \"language_code\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"lexeme_id_language_code_key\" exists on \"lexeme\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND \"i\".\"indisunique\" AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"lexeme_id_language_code_key\"",
+          "i",
+          "I",
+          "\"public\".\"lexeme\"",
+          "btree",
+          "[\"id\",\"language_code\"]",
+          "[0,0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.curriculum_list.curriculum_list_course_run_id_language_code_fkey",
+    "label": "Add foreign key \"curriculum_list_course_run_id_language_code_fkey\" on \"curriculum_list\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "curriculum_list_course_run_id_language_code_fkey",
+        "table": "curriculum_list"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"curriculum_list_course_run_id_language_code_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "curriculum_list_course_run_id_language_code_fkey",
+          "public",
+          "\"public\".\"curriculum_list\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"curriculum_list_course_run_id_language_code_fkey\" on \"curriculum_list\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"curriculum_list_course_run_id_language_code_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"curriculum_list\"\nADD CONSTRAINT \"curriculum_list_course_run_id_language_code_fkey\"\nFOREIGN KEY (\"course_run_id\", \"language_code\")\nREFERENCES \"public\".\"course_run\" (\"id\", \"language_code\")\nON DELETE RESTRICT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"curriculum_list_course_run_id_language_code_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "curriculum_list_course_run_id_language_code_fkey",
+          "public",
+          "\"public\".\"curriculum_list\"",
+          "f",
+          "[\"course_run_id\",\"language_code\"]",
+          "\"public\".\"course_run\"",
+          "[\"id\",\"language_code\"]",
+          "r",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.curriculum_list.curriculum_list_source_document_id_fkey",
+    "label": "Add foreign key \"curriculum_list_source_document_id_fkey\" on \"curriculum_list\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "curriculum_list_source_document_id_fkey",
+        "table": "curriculum_list"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"curriculum_list_source_document_id_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "curriculum_list_source_document_id_fkey",
+          "public",
+          "\"public\".\"curriculum_list\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"curriculum_list_source_document_id_fkey\" on \"curriculum_list\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"curriculum_list_source_document_id_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"curriculum_list\"\nADD CONSTRAINT \"curriculum_list_source_document_id_fkey\"\nFOREIGN KEY (\"source_document_id\")\nREFERENCES \"public\".\"source_document\" (\"id\")\nON DELETE RESTRICT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"curriculum_list_source_document_id_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "curriculum_list_source_document_id_fkey",
+          "public",
+          "\"public\".\"curriculum_list\"",
+          "f",
+          "[\"source_document_id\"]",
+          "\"public\".\"source_document\"",
+          "[\"id\"]",
+          "r",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.curriculum_list_member.curriculum_list_member_lexeme_id_language_code_fkey",
+    "label": "Add foreign key \"curriculum_list_member_lexeme_id_language_code_fkey\" on \"curriculum_list_member\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "curriculum_list_member_lexeme_id_language_code_fkey",
+        "table": "curriculum_list_member"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"curriculum_list_member_lexeme_id_language_code_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "curriculum_list_member_lexeme_id_language_code_fkey",
+          "public",
+          "\"public\".\"curriculum_list_member\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"curriculum_list_member_lexeme_id_language_code_fkey\" on \"curriculum_list_member\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"curriculum_list_member_lexeme_id_language_code_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"curriculum_list_member\"\nADD CONSTRAINT \"curriculum_list_member_lexeme_id_language_code_fkey\"\nFOREIGN KEY (\"lexeme_id\", \"language_code\")\nREFERENCES \"public\".\"lexeme\" (\"id\", \"language_code\")\nON DELETE RESTRICT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"curriculum_list_member_lexeme_id_language_code_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "curriculum_list_member_lexeme_id_language_code_fkey",
+          "public",
+          "\"public\".\"curriculum_list_member\"",
+          "f",
+          "[\"lexeme_id\",\"language_code\"]",
+          "\"public\".\"lexeme\"",
+          "[\"id\",\"language_code\"]",
+          "r",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.curriculum_list_member.curriculum_list_member_list_id_language_code_fkey",
+    "label": "Add foreign key \"curriculum_list_member_list_id_language_code_fkey\" on \"curriculum_list_member\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "curriculum_list_member_list_id_language_code_fkey",
+        "table": "curriculum_list_member"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"curriculum_list_member_list_id_language_code_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "curriculum_list_member_list_id_language_code_fkey",
+          "public",
+          "\"public\".\"curriculum_list_member\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"curriculum_list_member_list_id_language_code_fkey\" on \"curriculum_list_member\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"curriculum_list_member_list_id_language_code_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"curriculum_list_member\"\nADD CONSTRAINT \"curriculum_list_member_list_id_language_code_fkey\"\nFOREIGN KEY (\"list_id\", \"language_code\")\nREFERENCES \"public\".\"curriculum_list\" (\"id\", \"language_code\")\nON DELETE RESTRICT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"curriculum_list_member_list_id_language_code_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "curriculum_list_member_list_id_language_code_fkey",
+          "public",
+          "\"public\".\"curriculum_list_member\"",
+          "f",
+          "[\"list_id\",\"language_code\"]",
+          "\"public\".\"curriculum_list\"",
+          "[\"id\",\"language_code\"]",
+          "r",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.curriculum_list_member_sense.curriculum_list_member_sense_lexeme_id_sense_id_fkey",
+    "label": "Add foreign key \"curriculum_list_member_sense_lexeme_id_sense_id_fkey\" on \"curriculum_list_member_sense\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "curriculum_list_member_sense_lexeme_id_sense_id_fkey",
+        "table": "curriculum_list_member_sense"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"curriculum_list_member_sense_lexeme_id_sense_id_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "curriculum_list_member_sense_lexeme_id_sense_id_fkey",
+          "public",
+          "\"public\".\"curriculum_list_member_sense\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"curriculum_list_member_sense_lexeme_id_sense_id_fkey\" on \"curriculum_list_member_sense\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"curriculum_list_member_sense_lexeme_id_sense_id_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"curriculum_list_member_sense\"\nADD CONSTRAINT \"curriculum_list_member_sense_lexeme_id_sense_id_fkey\"\nFOREIGN KEY (\"lexeme_id\", \"sense_id\")\nREFERENCES \"public\".\"lexical_sense\" (\"lexeme_id\", \"id\")\nON DELETE RESTRICT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"curriculum_list_member_sense_lexeme_id_sense_id_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "curriculum_list_member_sense_lexeme_id_sense_id_fkey",
+          "public",
+          "\"public\".\"curriculum_list_member_sense\"",
+          "f",
+          "[\"lexeme_id\",\"sense_id\"]",
+          "\"public\".\"lexical_sense\"",
+          "[\"lexeme_id\",\"id\"]",
+          "r",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.curriculum_list_member_sense.curriculum_list_member_sense_list_id_ordinal_lexeme_id_fkey",
+    "label": "Add foreign key \"curriculum_list_member_sense_list_id_ordinal_lexeme_id_fkey\" on \"curriculum_list_member_sense\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "curriculum_list_member_sense_list_id_ordinal_lexeme_id_fkey",
+        "table": "curriculum_list_member_sense"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"curriculum_list_member_sense_list_id_ordinal_lexeme_id_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "curriculum_list_member_sense_list_id_ordinal_lexeme_id_fkey",
+          "public",
+          "\"public\".\"curriculum_list_member_sense\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"curriculum_list_member_sense_list_id_ordinal_lexeme_id_fkey\" on \"curriculum_list_member_sense\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"curriculum_list_member_sense_list_id_ordinal_lexeme_id_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"curriculum_list_member_sense\"\nADD CONSTRAINT \"curriculum_list_member_sense_list_id_ordinal_lexeme_id_fkey\"\nFOREIGN KEY (\"list_id\", \"ordinal\", \"lexeme_id\")\nREFERENCES \"public\".\"curriculum_list_member\" (\"list_id\", \"ordinal\", \"lexeme_id\")\nON DELETE RESTRICT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"curriculum_list_member_sense_list_id_ordinal_lexeme_id_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "curriculum_list_member_sense_list_id_ordinal_lexeme_id_fkey",
+          "public",
+          "\"public\".\"curriculum_list_member_sense\"",
+          "f",
+          "[\"list_id\",\"ordinal\",\"lexeme_id\"]",
+          "\"public\".\"curriculum_list_member\"",
+          "[\"list_id\",\"ordinal\",\"lexeme_id\"]",
+          "r",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "curriculum.lists.v1",
+    "label": "Validate curriculum list metadata and source positions",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres"
+    },
+    "precheck": [
+      {
+        "description": "List and membership tables exist",
+        "sql": "SELECT to_regclass('public.curriculum_list') IS NOT NULL\n            AND to_regclass('public.curriculum_list_member') IS NOT NULL AS result"
+      }
+    ],
+    "execute": [
+      {
+        "description": "Require list identity and a document for any locator",
+        "sql": "ALTER TABLE public.curriculum_list ADD CONSTRAINT curriculum_list_metadata_chk\n            CHECK (list_key ~ '[^[:space:]]' AND title ~ '[^[:space:]]'\n              AND (textbook_page IS NULL OR textbook_page ~ '[^[:space:]]')\n              AND (source_locator IS NULL OR\n                (source_document_id IS NOT NULL AND source_locator ~ '[^[:space:]]')))"
+      },
+      {
+        "description": "Require positive source positions",
+        "sql": "ALTER TABLE public.curriculum_list_member ADD CONSTRAINT curriculum_list_ordinal_chk\n            CHECK (ordinal > 0)"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "List constraints are validated",
+        "sql": "SELECT count(*) = 2 AS result FROM pg_constraint WHERE convalidated AND\n            (conrelid, conname) IN (('public.curriculum_list'::regclass, 'curriculum_list_metadata_chk'),\n              ('public.curriculum_list_member'::regclass, 'curriculum_list_ordinal_chk'))"
+      }
+    ]
+  }
+]

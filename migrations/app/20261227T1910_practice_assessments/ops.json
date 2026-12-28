@@ -1,0 +1,1010 @@
+[
+  {
+    "id": "createNativeEnumType.ResponseConfidence",
+    "label": "Create enum type \"ResponseConfidence\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "type",
+        "name": "ResponseConfidence"
+      }
+    },
+    "precheck": [],
+    "execute": [
+      {
+        "description": "create enum type \"ResponseConfidence\"",
+        "sql": "CREATE TYPE \"public\".\"ResponseConfidence\" AS ENUM ('CONFIDENT', 'UNCERTAIN')",
+        "params": []
+      }
+    ],
+    "postcheck": []
+  },
+  {
+    "id": "table.practice_accepted_answer",
+    "label": "Create table \"practice_accepted_answer\"",
+    "summary": "Creates table \"practice_accepted_answer\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "practice_accepted_answer"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"practice_accepted_answer\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"practice_accepted_answer\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"practice_accepted_answer\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"practice_accepted_answer\"",
+        "sql": "CREATE TABLE \"public\".\"practice_accepted_answer\" (\n  \"answer\" text NOT NULL,\n  \"item_id\" int8 NOT NULL,\n  \"ordinal\" int4 NOT NULL,\n  PRIMARY KEY (\"item_id\", \"ordinal\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"practice_accepted_answer\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"practice_accepted_answer\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"practice_accepted_answer\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.practice_assessment",
+    "label": "Create table \"practice_assessment\"",
+    "summary": "Creates table \"practice_assessment\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "practice_assessment"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"practice_assessment\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"practice_assessment\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"practice_assessment\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"practice_assessment\"",
+        "sql": "CREATE TABLE \"public\".\"practice_assessment\" (\n  \"completed_at\" timestamptz(3),\n  \"id\" BIGSERIAL NOT NULL,\n  \"learning_activity_id\" int8,\n  \"person_id\" int8 NOT NULL,\n  \"started_at\" timestamptz(3) DEFAULT (now()) NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"practice_assessment\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"practice_assessment\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"practice_assessment\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.practice_item",
+    "label": "Create table \"practice_item\"",
+    "summary": "Creates table \"practice_item\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "practice_item"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"practice_item\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"practice_item\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"practice_item\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"practice_item\"",
+        "sql": "CREATE TABLE \"public\".\"practice_item\" (\n  \"acknowledged_at\" timestamptz(3),\n  \"answer_policy_key\" text,\n  \"answer_policy_version\" int4,\n  \"assessment_id\" int8 NOT NULL,\n  \"explanation\" text,\n  \"generator_version\" text,\n  \"hints_used\" int4 DEFAULT 0 NOT NULL,\n  \"id\" BIGSERIAL NOT NULL,\n  \"lexeme_id\" int8,\n  \"mode\" \"LearningMode\" NOT NULL,\n  \"ordinal\" int4 NOT NULL,\n  \"prompt\" text NOT NULL,\n  \"school_item_id\" int8,\n  \"seed\" text,\n  \"served_at\" timestamptz(3),\n  \"template_key\" text NOT NULL,\n  \"template_version\" int4 NOT NULL,\n  \"word_form_id\" int8,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"practice_item\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"practice_item\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"practice_item\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.practice_item_competency",
+    "label": "Create table \"practice_item_competency\"",
+    "summary": "Creates table \"practice_item_competency\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "practice_item_competency"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"practice_item_competency\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"practice_item_competency\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"practice_item_competency\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"practice_item_competency\"",
+        "sql": "CREATE TABLE \"public\".\"practice_item_competency\" (\n  \"cognitive_level\" \"CognitiveLevel\" NOT NULL,\n  \"competency_id\" int8 NOT NULL,\n  \"item_id\" int8 NOT NULL,\n  \"knowledge_type\" \"KnowledgeType\" NOT NULL,\n  PRIMARY KEY (\"item_id\", \"competency_id\", \"cognitive_level\", \"knowledge_type\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"practice_item_competency\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"practice_item_competency\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"practice_item_competency\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.practice_response",
+    "label": "Create table \"practice_response\"",
+    "summary": "Creates table \"practice_response\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "practice_response"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"practice_response\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"practice_response\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"practice_response\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"practice_response\"",
+        "sql": "CREATE TABLE \"public\".\"practice_response\" (\n  \"answer\" text,\n  \"confidence\" \"ResponseConfidence\",\n  \"correct\" bool,\n  \"feedback\" text,\n  \"feedback_shown_at\" timestamptz(3),\n  \"item_id\" int8 NOT NULL,\n  \"submitted_at\" timestamptz(3) DEFAULT (now()) NOT NULL,\n  \"unsure\" bool NOT NULL,\n  PRIMARY KEY (\"item_id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"practice_response\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"practice_response\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"practice_response\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "index.practice_assessment.practice_assessment_person_id_started_at_idx",
+    "label": "Create index \"practice_assessment_person_id_started_at_idx\" on \"practice_assessment\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "practice_assessment_person_id_started_at_idx",
+        "table": "practice_assessment"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"practice_assessment_person_id_started_at_idx\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"practice_assessment_person_id_started_at_idx\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"practice_assessment_person_id_started_at_idx\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"practice_assessment_person_id_started_at_idx\"",
+        "sql": "CREATE INDEX \"practice_assessment_person_id_started_at_idx\" ON \"public\".\"practice_assessment\" (\"person_id\", \"started_at\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"practice_assessment_person_id_started_at_idx\" exists on \"practice_assessment\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"practice_assessment_person_id_started_at_idx\"",
+          "i",
+          "I",
+          "\"public\".\"practice_assessment\"",
+          "btree",
+          "[\"person_id\",\"started_at\"]",
+          "[0,0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.practice_item.practice_item_assessment_id_ordinal_key",
+    "label": "Create index \"practice_item_assessment_id_ordinal_key\" on \"practice_item\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "practice_item_assessment_id_ordinal_key",
+        "table": "practice_item"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"practice_item_assessment_id_ordinal_key\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"practice_item_assessment_id_ordinal_key\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"practice_item_assessment_id_ordinal_key\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"practice_item_assessment_id_ordinal_key\"",
+        "sql": "CREATE UNIQUE INDEX \"practice_item_assessment_id_ordinal_key\" ON \"public\".\"practice_item\" (\"assessment_id\", \"ordinal\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"practice_item_assessment_id_ordinal_key\" exists on \"practice_item\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND \"i\".\"indisunique\" AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"practice_item_assessment_id_ordinal_key\"",
+          "i",
+          "I",
+          "\"public\".\"practice_item\"",
+          "btree",
+          "[\"assessment_id\",\"ordinal\"]",
+          "[0,0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.practice_item_competency.practice_item_competency_competency_id_idx",
+    "label": "Create index \"practice_item_competency_competency_id_idx\" on \"practice_item_competency\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "practice_item_competency_competency_id_idx",
+        "table": "practice_item_competency"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"practice_item_competency_competency_id_idx\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"practice_item_competency_competency_id_idx\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"practice_item_competency_competency_id_idx\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"practice_item_competency_competency_id_idx\"",
+        "sql": "CREATE INDEX \"practice_item_competency_competency_id_idx\" ON \"public\".\"practice_item_competency\" (\"competency_id\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"practice_item_competency_competency_id_idx\" exists on \"practice_item_competency\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"practice_item_competency_competency_id_idx\"",
+          "i",
+          "I",
+          "\"public\".\"practice_item_competency\"",
+          "btree",
+          "[\"competency_id\"]",
+          "[0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.practice_accepted_answer.practice_accepted_answer_item_id_fkey",
+    "label": "Add foreign key \"practice_accepted_answer_item_id_fkey\" on \"practice_accepted_answer\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "practice_accepted_answer_item_id_fkey",
+        "table": "practice_accepted_answer"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"practice_accepted_answer_item_id_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "practice_accepted_answer_item_id_fkey",
+          "public",
+          "\"public\".\"practice_accepted_answer\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"practice_accepted_answer_item_id_fkey\" on \"practice_accepted_answer\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"practice_accepted_answer_item_id_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"practice_accepted_answer\"\nADD CONSTRAINT \"practice_accepted_answer_item_id_fkey\"\nFOREIGN KEY (\"item_id\")\nREFERENCES \"public\".\"practice_item\" (\"id\")\nON DELETE RESTRICT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"practice_accepted_answer_item_id_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "practice_accepted_answer_item_id_fkey",
+          "public",
+          "\"public\".\"practice_accepted_answer\"",
+          "f",
+          "[\"item_id\"]",
+          "\"public\".\"practice_item\"",
+          "[\"id\"]",
+          "r",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.practice_assessment.practice_assessment_person_id_fkey",
+    "label": "Add foreign key \"practice_assessment_person_id_fkey\" on \"practice_assessment\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "practice_assessment_person_id_fkey",
+        "table": "practice_assessment"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"practice_assessment_person_id_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "practice_assessment_person_id_fkey",
+          "public",
+          "\"public\".\"practice_assessment\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"practice_assessment_person_id_fkey\" on \"practice_assessment\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"practice_assessment_person_id_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"practice_assessment\"\nADD CONSTRAINT \"practice_assessment_person_id_fkey\"\nFOREIGN KEY (\"person_id\")\nREFERENCES \"public\".\"person\" (\"id\")\nON DELETE RESTRICT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"practice_assessment_person_id_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "practice_assessment_person_id_fkey",
+          "public",
+          "\"public\".\"practice_assessment\"",
+          "f",
+          "[\"person_id\"]",
+          "\"public\".\"person\"",
+          "[\"id\"]",
+          "r",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.practice_assessment.practice_assessment_learning_activity_id_fkey",
+    "label": "Add foreign key \"practice_assessment_learning_activity_id_fkey\" on \"practice_assessment\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "practice_assessment_learning_activity_id_fkey",
+        "table": "practice_assessment"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"practice_assessment_learning_activity_id_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "practice_assessment_learning_activity_id_fkey",
+          "public",
+          "\"public\".\"practice_assessment\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"practice_assessment_learning_activity_id_fkey\" on \"practice_assessment\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"practice_assessment_learning_activity_id_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"practice_assessment\"\nADD CONSTRAINT \"practice_assessment_learning_activity_id_fkey\"\nFOREIGN KEY (\"learning_activity_id\")\nREFERENCES \"public\".\"learning_activity\" (\"id\")\nON DELETE RESTRICT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"practice_assessment_learning_activity_id_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "practice_assessment_learning_activity_id_fkey",
+          "public",
+          "\"public\".\"practice_assessment\"",
+          "f",
+          "[\"learning_activity_id\"]",
+          "\"public\".\"learning_activity\"",
+          "[\"id\"]",
+          "r",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.practice_item.practice_item_assessment_id_fkey",
+    "label": "Add foreign key \"practice_item_assessment_id_fkey\" on \"practice_item\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "practice_item_assessment_id_fkey",
+        "table": "practice_item"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"practice_item_assessment_id_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "practice_item_assessment_id_fkey",
+          "public",
+          "\"public\".\"practice_item\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"practice_item_assessment_id_fkey\" on \"practice_item\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"practice_item_assessment_id_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"practice_item\"\nADD CONSTRAINT \"practice_item_assessment_id_fkey\"\nFOREIGN KEY (\"assessment_id\")\nREFERENCES \"public\".\"practice_assessment\" (\"id\")\nON DELETE RESTRICT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"practice_item_assessment_id_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "practice_item_assessment_id_fkey",
+          "public",
+          "\"public\".\"practice_item\"",
+          "f",
+          "[\"assessment_id\"]",
+          "\"public\".\"practice_assessment\"",
+          "[\"id\"]",
+          "r",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.practice_item.practice_item_lexeme_id_word_form_id_fkey",
+    "label": "Add foreign key \"practice_item_lexeme_id_word_form_id_fkey\" on \"practice_item\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "practice_item_lexeme_id_word_form_id_fkey",
+        "table": "practice_item"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"practice_item_lexeme_id_word_form_id_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "practice_item_lexeme_id_word_form_id_fkey",
+          "public",
+          "\"public\".\"practice_item\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"practice_item_lexeme_id_word_form_id_fkey\" on \"practice_item\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"practice_item_lexeme_id_word_form_id_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"practice_item\"\nADD CONSTRAINT \"practice_item_lexeme_id_word_form_id_fkey\"\nFOREIGN KEY (\"lexeme_id\", \"word_form_id\")\nREFERENCES \"public\".\"word_form\" (\"lexeme_id\", \"id\")\nON DELETE RESTRICT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"practice_item_lexeme_id_word_form_id_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "practice_item_lexeme_id_word_form_id_fkey",
+          "public",
+          "\"public\".\"practice_item\"",
+          "f",
+          "[\"lexeme_id\",\"word_form_id\"]",
+          "\"public\".\"word_form\"",
+          "[\"lexeme_id\",\"id\"]",
+          "r",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.practice_item.practice_item_lexeme_id_fkey",
+    "label": "Add foreign key \"practice_item_lexeme_id_fkey\" on \"practice_item\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "practice_item_lexeme_id_fkey",
+        "table": "practice_item"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"practice_item_lexeme_id_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "practice_item_lexeme_id_fkey",
+          "public",
+          "\"public\".\"practice_item\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"practice_item_lexeme_id_fkey\" on \"practice_item\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"practice_item_lexeme_id_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"practice_item\"\nADD CONSTRAINT \"practice_item_lexeme_id_fkey\"\nFOREIGN KEY (\"lexeme_id\")\nREFERENCES \"public\".\"lexeme\" (\"id\")\nON DELETE RESTRICT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"practice_item_lexeme_id_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "practice_item_lexeme_id_fkey",
+          "public",
+          "\"public\".\"practice_item\"",
+          "f",
+          "[\"lexeme_id\"]",
+          "\"public\".\"lexeme\"",
+          "[\"id\"]",
+          "r",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.practice_item.practice_item_school_item_id_fkey",
+    "label": "Add foreign key \"practice_item_school_item_id_fkey\" on \"practice_item\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "practice_item_school_item_id_fkey",
+        "table": "practice_item"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"practice_item_school_item_id_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "practice_item_school_item_id_fkey",
+          "public",
+          "\"public\".\"practice_item\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"practice_item_school_item_id_fkey\" on \"practice_item\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"practice_item_school_item_id_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"practice_item\"\nADD CONSTRAINT \"practice_item_school_item_id_fkey\"\nFOREIGN KEY (\"school_item_id\")\nREFERENCES \"public\".\"school_item\" (\"id\")\nON DELETE RESTRICT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"practice_item_school_item_id_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "practice_item_school_item_id_fkey",
+          "public",
+          "\"public\".\"practice_item\"",
+          "f",
+          "[\"school_item_id\"]",
+          "\"public\".\"school_item\"",
+          "[\"id\"]",
+          "r",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.practice_item_competency.practice_item_competency_competency_id_fkey",
+    "label": "Add foreign key \"practice_item_competency_competency_id_fkey\" on \"practice_item_competency\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "practice_item_competency_competency_id_fkey",
+        "table": "practice_item_competency"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"practice_item_competency_competency_id_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "practice_item_competency_competency_id_fkey",
+          "public",
+          "\"public\".\"practice_item_competency\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"practice_item_competency_competency_id_fkey\" on \"practice_item_competency\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"practice_item_competency_competency_id_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"practice_item_competency\"\nADD CONSTRAINT \"practice_item_competency_competency_id_fkey\"\nFOREIGN KEY (\"competency_id\")\nREFERENCES \"public\".\"competency\" (\"id\")\nON DELETE RESTRICT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"practice_item_competency_competency_id_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "practice_item_competency_competency_id_fkey",
+          "public",
+          "\"public\".\"practice_item_competency\"",
+          "f",
+          "[\"competency_id\"]",
+          "\"public\".\"competency\"",
+          "[\"id\"]",
+          "r",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.practice_item_competency.practice_item_competency_item_id_fkey",
+    "label": "Add foreign key \"practice_item_competency_item_id_fkey\" on \"practice_item_competency\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "practice_item_competency_item_id_fkey",
+        "table": "practice_item_competency"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"practice_item_competency_item_id_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "practice_item_competency_item_id_fkey",
+          "public",
+          "\"public\".\"practice_item_competency\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"practice_item_competency_item_id_fkey\" on \"practice_item_competency\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"practice_item_competency_item_id_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"practice_item_competency\"\nADD CONSTRAINT \"practice_item_competency_item_id_fkey\"\nFOREIGN KEY (\"item_id\")\nREFERENCES \"public\".\"practice_item\" (\"id\")\nON DELETE RESTRICT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"practice_item_competency_item_id_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "practice_item_competency_item_id_fkey",
+          "public",
+          "\"public\".\"practice_item_competency\"",
+          "f",
+          "[\"item_id\"]",
+          "\"public\".\"practice_item\"",
+          "[\"id\"]",
+          "r",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.practice_response.practice_response_item_id_fkey",
+    "label": "Add foreign key \"practice_response_item_id_fkey\" on \"practice_response\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "practice_response_item_id_fkey",
+        "table": "practice_response"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"practice_response_item_id_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "practice_response_item_id_fkey",
+          "public",
+          "\"public\".\"practice_response\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"practice_response_item_id_fkey\" on \"practice_response\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"practice_response_item_id_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"practice_response\"\nADD CONSTRAINT \"practice_response_item_id_fkey\"\nFOREIGN KEY (\"item_id\")\nREFERENCES \"public\".\"practice_item\" (\"id\")\nON DELETE RESTRICT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"practice_response_item_id_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "practice_response_item_id_fkey",
+          "public",
+          "\"public\".\"practice_response\"",
+          "f",
+          "[\"item_id\"]",
+          "\"public\".\"practice_item\"",
+          "[\"id\"]",
+          "r",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "practice.integrity.v1",
+    "label": "Protect person-owned practice snapshots and evidence",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres"
+    },
+    "precheck": [
+      {
+        "description": "Practice tables exist",
+        "sql": "SELECT to_regclass('public.practice_response') IS NOT NULL AS result"
+      }
+    ],
+    "execute": [
+      {
+        "description": "Validate assessment timestamps",
+        "sql": "ALTER TABLE public.practice_assessment\n            ADD CONSTRAINT practice_dates_chk CHECK (completed_at >= started_at)"
+      },
+      {
+        "description": "Require complete snapshot provenance and mode-specific fields",
+        "sql": "ALTER TABLE public.practice_item\n            ADD CONSTRAINT practice_item_chk CHECK (\n              ordinal > 0 AND prompt ~ '[^[:space:]]' AND template_key ~ '[^[:space:]]' AND template_version > 0\n              AND (word_form_id IS NULL OR lexeme_id IS NOT NULL)\n              AND ((generator_version IS NULL AND seed IS NULL) OR\n                (generator_version IS NOT NULL AND generator_version ~ '[^[:space:]]'\n                 AND seed IS NOT NULL AND seed ~ '[^[:space:]]'))\n              AND ((mode = 'LEARN' AND answer_policy_key IS NULL AND answer_policy_version IS NULL)\n                OR (mode <> 'LEARN' AND answer_policy_key IS NOT NULL AND answer_policy_key ~ '[^[:space:]]'\n                    AND answer_policy_version IS NOT NULL AND answer_policy_version > 0))\n              AND (hints_used = 0 OR (mode = 'GUIDED' AND served_at IS NOT NULL AND hints_used > 0))\n              AND (acknowledged_at IS NULL OR (mode = 'LEARN' AND served_at IS NOT NULL\n                   AND acknowledged_at >= served_at)))"
+      },
+      {
+        "description": "Require ordered nonblank answer variants",
+        "sql": "ALTER TABLE public.practice_accepted_answer\n            ADD CONSTRAINT practice_variant_chk CHECK (ordinal > 0 AND answer ~ '[^[:space:]]')"
+      },
+      {
+        "description": "Keep explicit uncertainty separate from confidence and grading",
+        "sql": "ALTER TABLE public.practice_response\n            ADD CONSTRAINT practice_response_chk CHECK (\n              ((unsure AND answer IS NULL AND correct IS NULL)\n              OR (NOT unsure AND answer IS NOT NULL AND answer ~ '[^[:space:]]'))\n              AND feedback_shown_at >= submitted_at)"
+      },
+      {
+        "description": "Validate practice_assessment",
+        "sql": "CREATE FUNCTION public.guard_practice_assessment() RETURNS trigger\n            LANGUAGE plpgsql AS $$\n            \n            BEGIN\n              IF TG_OP = 'UPDATE' AND ((NEW.id, NEW.person_id, NEW.learning_activity_id, NEW.started_at)\n                  IS DISTINCT FROM (OLD.id, OLD.person_id, OLD.learning_activity_id, OLD.started_at)\n                  OR OLD.completed_at IS NOT NULL) THEN\n                RAISE EXCEPTION 'Assessment identity and completion are final' USING ERRCODE='23514';\n              END IF;\n              IF NEW.completed_at IS NOT NULL AND (TG_OP = 'INSERT'\n                OR NOT EXISTS (SELECT FROM public.practice_item WHERE assessment_id=NEW.id)\n                OR EXISTS (SELECT FROM public.practice_item i\n                  LEFT JOIN public.practice_response r ON r.item_id=i.id\n                  WHERE i.assessment_id=NEW.id AND (i.served_at IS NULL\n                    OR coalesce(i.acknowledged_at,r.submitted_at) IS NULL\n                    OR coalesce(i.acknowledged_at,r.submitted_at) > NEW.completed_at))) THEN\n                RAISE EXCEPTION 'Assessment has unfinished items' USING ERRCODE='23514';\n              END IF;\n              RETURN NEW;\n            END $$"
+      },
+      {
+        "description": "Protect practice_assessment",
+        "sql": "CREATE TRIGGER guard_practice_assessment BEFORE INSERT OR UPDATE\n            ON public.practice_assessment FOR EACH ROW EXECUTE FUNCTION public.guard_practice_assessment()"
+      },
+      {
+        "description": "Validate practice_item",
+        "sql": "CREATE FUNCTION public.guard_practice_item() RETURNS trigger\n            LANGUAGE plpgsql AS $$\n            DECLARE run public.practice_assessment%ROWTYPE;\n            BEGIN\n              IF TG_OP='DELETE' THEN\n                IF OLD.served_at IS NOT NULL THEN\n                  RAISE EXCEPTION 'Cannot delete a served item' USING ERRCODE='23514';\n                END IF;\n                RETURN OLD;\n              END IF;\n              IF TG_OP='UPDATE' AND (NEW.id,NEW.assessment_id) IS DISTINCT FROM (OLD.id,OLD.assessment_id) THEN\n                RAISE EXCEPTION 'Cannot transfer a practice item' USING ERRCODE='23514';\n              END IF;\n              SELECT * INTO run FROM public.practice_assessment WHERE id=NEW.assessment_id FOR SHARE;\n              IF run.completed_at IS NOT NULL OR NEW.served_at < run.started_at THEN\n                RAISE EXCEPTION 'Outside assessment window' USING ERRCODE='23514';\n              END IF;\n              IF TG_OP='UPDATE' AND OLD.served_at IS NOT NULL THEN\n                IF NEW.hints_used < OLD.hints_used OR OLD.acknowledged_at IS NOT NULL\n                   OR EXISTS (SELECT FROM public.practice_response WHERE item_id=NEW.id) THEN\n                  RAISE EXCEPTION 'Assistance or completion is final' USING ERRCODE='23514';\n                END IF;\n                OLD.hints_used := NEW.hints_used;\n                OLD.acknowledged_at := NEW.acknowledged_at;\n                IF OLD IS DISTINCT FROM NEW THEN\n                  RAISE EXCEPTION 'Served item is immutable' USING ERRCODE='23514';\n                END IF;\n              ELSIF NEW.served_at IS NOT NULL THEN\n                IF NOT EXISTS (SELECT FROM public.practice_item_competency WHERE item_id=NEW.id)\n                  OR (NEW.mode <> 'LEARN') IS DISTINCT FROM\n                    EXISTS (SELECT FROM public.practice_accepted_answer WHERE item_id=NEW.id) THEN\n                  RAISE EXCEPTION 'Check item demands and answer variants before serving' USING ERRCODE='23514';\n                END IF;\n              END IF;\n              RETURN NEW;\n            END $$"
+      },
+      {
+        "description": "Protect practice_item",
+        "sql": "CREATE TRIGGER guard_practice_item BEFORE INSERT OR UPDATE OR DELETE\n            ON public.practice_item FOR EACH ROW EXECUTE FUNCTION public.guard_practice_item()"
+      },
+      {
+        "description": "Freeze variant and demand rows when served",
+        "sql": "CREATE FUNCTION public.guard_practice_snapshot() RETURNS trigger\n            LANGUAGE plpgsql AS $$\n            DECLARE stamp timestamptz;\n            BEGIN\n              FOR stamp IN SELECT served_at FROM public.practice_item\n                WHERE id IN (OLD.item_id, NEW.item_id) ORDER BY id FOR SHARE\n              LOOP\n                IF stamp IS NOT NULL THEN\n                  RAISE EXCEPTION 'Served snapshot is immutable' USING ERRCODE='23514';\n                END IF;\n              END LOOP;\n              IF TG_OP='DELETE' THEN RETURN OLD; END IF;\n              RETURN NEW;\n            END $$"
+      },
+      {
+        "description": "Freeze practice_accepted_answer",
+        "sql": "CREATE TRIGGER guard_practice_accepted_answer BEFORE INSERT OR UPDATE OR DELETE\n            ON public.practice_accepted_answer FOR EACH ROW EXECUTE FUNCTION public.guard_practice_snapshot()"
+      },
+      {
+        "description": "Freeze practice_item_competency",
+        "sql": "CREATE TRIGGER guard_practice_item_competency BEFORE INSERT OR UPDATE OR DELETE\n            ON public.practice_item_competency FOR EACH ROW EXECUTE FUNCTION public.guard_practice_snapshot()"
+      },
+      {
+        "description": "Validate practice_response",
+        "sql": "CREATE FUNCTION public.guard_practice_response() RETURNS trigger\n            LANGUAGE plpgsql AS $$\n            DECLARE item public.practice_item%ROWTYPE; finished timestamptz;\n            BEGIN\n              IF TG_OP='DELETE' THEN\n                RAISE EXCEPTION 'Responses are final' USING ERRCODE='23514';\n              END IF;\n              IF TG_OP='UPDATE' THEN\n                -- Permit deferred grading and first feedback display, never a replacement submission.\n                IF OLD.correct IS NULL THEN OLD.correct := NEW.correct; END IF;\n                IF OLD.feedback IS NULL THEN OLD.feedback := NEW.feedback; END IF;\n                IF OLD.feedback_shown_at IS NULL THEN OLD.feedback_shown_at := NEW.feedback_shown_at; END IF;\n                IF OLD IS DISTINCT FROM NEW THEN\n                  RAISE EXCEPTION 'Cannot replace recorded evidence' USING ERRCODE='23514';\n                END IF;\n              END IF;\n              SELECT * INTO item FROM public.practice_item WHERE id=NEW.item_id FOR UPDATE;\n              IF NOT FOUND THEN RAISE EXCEPTION 'Missing item' USING ERRCODE='23503'; END IF;\n              SELECT completed_at INTO finished FROM public.practice_assessment WHERE id=item.assessment_id FOR SHARE;\n              IF item.mode='LEARN' OR item.served_at IS NULL OR NEW.submitted_at < item.served_at\n                 OR (TG_OP='INSERT' AND finished IS NOT NULL) THEN\n                RAISE EXCEPTION 'Item cannot receive a response' USING ERRCODE='23514';\n              END IF;\n              IF item.mode='EXAM' AND NEW.feedback_shown_at IS NOT NULL\n                AND (finished IS NULL OR NEW.feedback_shown_at < finished) THEN\n                RAISE EXCEPTION 'Exam feedback is deferred' USING ERRCODE='23514';\n              END IF;\n              RETURN NEW;\n            END $$"
+      },
+      {
+        "description": "Protect practice_response",
+        "sql": "CREATE TRIGGER guard_practice_response BEFORE INSERT OR UPDATE OR DELETE\n            ON public.practice_response FOR EACH ROW EXECUTE FUNCTION public.guard_practice_response()"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "Practice constraints and guards are installed",
+        "sql": "SELECT count(*) = 4 AND (SELECT count(*) = 5 FROM pg_trigger\n            WHERE tgenabled='O' AND tgrelid IN ('public.practice_assessment'::regclass,\n              'public.practice_item'::regclass,'public.practice_response'::regclass,\n              'public.practice_accepted_answer'::regclass,'public.practice_item_competency'::regclass)\n              AND tgname LIKE 'guard_practice_%') AS result FROM pg_constraint\n            WHERE convalidated AND connamespace='public'::regnamespace\n              AND conname IN ('practice_dates_chk','practice_item_chk','practice_variant_chk','practice_response_chk')"
+      }
+    ]
+  }
+]

@@ -1,0 +1,10 @@
+{
+  "formatVersion": 1,
+  "from": "48950ed2a766d1506391e5ebc33c8f1b15df6cf33a4cc7bd5a40971a94ab057c",
+  "to": "48950ed2a766d1506391e5ebc33c8f1b15df6cf33a4cc7bd5a40971a94ab057c",
+  "providedInvariants": [
+    "latin:plural-noun-citations-v1"
+  ],
+  "createdAt": "2026-12-28T15:50:15.806Z",
+  "migrationHash": "bd41b4fbc9f6bf6fe5e8c04ccd43afe8301bfb762760daae4f54a4bb33ee4a63"
+}

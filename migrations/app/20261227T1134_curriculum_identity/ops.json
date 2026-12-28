@@ -1,0 +1,390 @@
+[
+  {
+    "id": "table.course_day",
+    "label": "Create table \"course_day\"",
+    "summary": "Creates table \"course_day\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "course_day"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"course_day\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"course_day\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"course_day\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"course_day\"",
+        "sql": "CREATE TABLE \"public\".\"course_day\" (\n  \"calendar_date\" date,\n  \"course_run_id\" int8 NOT NULL,\n  \"day_number\" int4 NOT NULL,\n  \"id\" BIGSERIAL NOT NULL,\n  \"quarter_number\" int4 NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"course_day\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"course_day\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"course_day\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.course_run",
+    "label": "Create table \"course_run\"",
+    "summary": "Creates table \"course_run\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "course_run"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"course_run\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"course_run\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"course_run\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"course_run\"",
+        "sql": "CREATE TABLE \"public\".\"course_run\" (\n  \"academic_year\" text NOT NULL,\n  \"course_key\" text NOT NULL,\n  \"id\" BIGSERIAL NOT NULL,\n  \"language_code\" text NOT NULL,\n  \"name\" text NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"course_run\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"course_run\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"course_run\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.source_document",
+    "label": "Create table \"source_document\"",
+    "summary": "Creates table \"source_document\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "source_document"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"source_document\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"source_document\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"source_document\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"source_document\"",
+        "sql": "CREATE TABLE \"public\".\"source_document\" (\n  \"id\" BIGSERIAL NOT NULL,\n  \"reference\" text,\n  \"revision\" text,\n  \"source_key\" text NOT NULL,\n  \"title\" text NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"source_document\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"source_document\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"source_document\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "index.course_day.course_day_course_run_id_quarter_number_day_number_key",
+    "label": "Create index \"course_day_course_run_id_quarter_number_day_number_key\" on \"course_day\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "course_day_course_run_id_quarter_number_day_number_key",
+        "table": "course_day"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"course_day_course_run_id_quarter_number_day_number_key\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"course_day_course_run_id_quarter_number_day_number_key\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"course_day_course_run_id_quarter_number_day_number_key\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"course_day_course_run_id_quarter_number_day_number_key\"",
+        "sql": "CREATE UNIQUE INDEX \"course_day_course_run_id_quarter_number_day_number_key\" ON \"public\".\"course_day\" (\"course_run_id\", \"quarter_number\", \"day_number\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"course_day_course_run_id_quarter_number_day_number_key\" exists on \"course_day\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND \"i\".\"indisunique\" AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"course_day_course_run_id_quarter_number_day_number_key\"",
+          "i",
+          "I",
+          "\"public\".\"course_day\"",
+          "btree",
+          "[\"course_run_id\",\"quarter_number\",\"day_number\"]",
+          "[0,0,0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.course_run.course_run_course_key_key",
+    "label": "Create index \"course_run_course_key_key\" on \"course_run\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "course_run_course_key_key",
+        "table": "course_run"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"course_run_course_key_key\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"course_run_course_key_key\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"course_run_course_key_key\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"course_run_course_key_key\"",
+        "sql": "CREATE UNIQUE INDEX \"course_run_course_key_key\" ON \"public\".\"course_run\" (\"course_key\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"course_run_course_key_key\" exists on \"course_run\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND \"i\".\"indisunique\" AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"course_run_course_key_key\"",
+          "i",
+          "I",
+          "\"public\".\"course_run\"",
+          "btree",
+          "[\"course_key\"]",
+          "[0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.source_document.source_document_source_key_key",
+    "label": "Create index \"source_document_source_key_key\" on \"source_document\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "source_document_source_key_key",
+        "table": "source_document"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"source_document_source_key_key\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"source_document_source_key_key\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"source_document_source_key_key\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"source_document_source_key_key\"",
+        "sql": "CREATE UNIQUE INDEX \"source_document_source_key_key\" ON \"public\".\"source_document\" (\"source_key\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"source_document_source_key_key\" exists on \"source_document\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND \"i\".\"indisunique\" AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"source_document_source_key_key\"",
+          "i",
+          "I",
+          "\"public\".\"source_document\"",
+          "btree",
+          "[\"source_key\"]",
+          "[0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.course_day.course_day_course_run_id_fkey",
+    "label": "Add foreign key \"course_day_course_run_id_fkey\" on \"course_day\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "course_day_course_run_id_fkey",
+        "table": "course_day"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"course_day_course_run_id_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "course_day_course_run_id_fkey",
+          "public",
+          "\"public\".\"course_day\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"course_day_course_run_id_fkey\" on \"course_day\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"course_day_course_run_id_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"course_day\"\nADD CONSTRAINT \"course_day_course_run_id_fkey\"\nFOREIGN KEY (\"course_run_id\")\nREFERENCES \"public\".\"course_run\" (\"id\")\nON DELETE RESTRICT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"course_day_course_run_id_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "course_day_course_run_id_fkey",
+          "public",
+          "\"public\".\"course_day\"",
+          "f",
+          "[\"course_run_id\"]",
+          "\"public\".\"course_run\"",
+          "[\"id\"]",
+          "r",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "curriculum.identity.v1",
+    "label": "Protect source keys and validate course identity",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres"
+    },
+    "precheck": [
+      {
+        "description": "Curriculum identity tables exist",
+        "sql": "SELECT to_regclass('public.course_run') IS NOT NULL\n            AND to_regclass('public.course_day') IS NOT NULL\n            AND to_regclass('public.source_document') IS NOT NULL AS result"
+      }
+    ],
+    "execute": [
+      {
+        "description": "Reject blank course metadata",
+        "sql": "ALTER TABLE public.course_run ADD CONSTRAINT course_run_nonblank CHECK (\n            course_key ~ '[^[:space:]]' AND name ~ '[^[:space:]]'\n            AND academic_year ~ '[^[:space:]]' AND language_code ~ '[^[:space:]]')"
+      },
+      {
+        "description": "Require positive instructional coordinates",
+        "sql": "ALTER TABLE public.course_day ADD CONSTRAINT course_day_positive\n            CHECK (quarter_number > 0 AND day_number > 0)"
+      },
+      {
+        "description": "Use null for unknown reference or revision",
+        "sql": "ALTER TABLE public.source_document ADD CONSTRAINT source_document_nonblank CHECK (\n            source_key ~ '[^[:space:]]' AND title ~ '[^[:space:]]'\n            AND (reference IS NULL OR reference ~ '[^[:space:]]')\n            AND (revision IS NULL OR revision ~ '[^[:space:]]'))"
+      },
+      {
+        "description": "Reject source key reassignment",
+        "sql": "CREATE FUNCTION public.reject_source_key_change() RETURNS trigger\n            LANGUAGE plpgsql AS $$\n            BEGIN\n              RAISE EXCEPTION 'Source keys are immutable' USING ERRCODE = '23514';\n            END $$"
+      },
+      {
+        "description": "Protect source keys on update",
+        "sql": "CREATE TRIGGER source_key_immutable AFTER UPDATE ON public.source_document\n            FOR EACH ROW WHEN (OLD.source_key IS DISTINCT FROM NEW.source_key)\n            EXECUTE FUNCTION public.reject_source_key_change()"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "Identity checks and source key trigger installed",
+        "sql": "SELECT count(*) = 3 AND EXISTS (SELECT FROM pg_trigger\n            WHERE tgrelid = 'public.source_document'::regclass\n              AND tgname = 'source_key_immutable' AND tgenabled = 'O') AS result\n            FROM pg_constraint WHERE convalidated AND (conrelid, conname) IN (\n              ('public.course_run'::regclass, 'course_run_nonblank'),\n              ('public.course_day'::regclass, 'course_day_positive'),\n              ('public.source_document'::regclass, 'source_document_nonblank'))"
+      }
+    ]
+  }
+]

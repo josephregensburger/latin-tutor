@@ -4,12 +4,12 @@
 **Planning baseline:** December 26, 2026  
 **Owner:** Parent<br>
 **Primary learner:** Student (Latin I)<br>
-**Status:** M1.1 and M1.2 complete. M1.3 design review in progress.<br>
+**Status:** M1 local foundation checks passed. M2.2 packet page 348 staged privately. Reviewed classifications and senses staged as pending. Answer checks remain open.<br>
 **Initial target:** A verified, private MVP by Sunday, January 3, 2027. The semester starts Monday, January 4.
 
-## Next session · Home lab deployment rehearsal
+## Earlier checkpoint · Home lab deployment rehearsal
 
-Start here before resuming schema design. The goal is to reproduce the local build from GitHub and verify connectivity on the home lab. Keep access restricted to the test client. Student access waits for M6.
+See the [implementation status](implementation-status.md) for prior rehearsal results. The goal is to reproduce the local build from GitHub and verify connectivity on the home lab. Keep access restricted to the test client. Student access waits for M6.
 
 1. Review the working tree on `feat/q3dev`, run checks and commit all intended changes. Exclude secrets, private school materials, learner data and local ingestion tooling.
 2. Push the branch to GitHub and record its commit SHA. Clone or fast-forward the home lab checkout and verify the same SHA.
@@ -23,14 +23,39 @@ Release acceptance depends on demonstrated software behavior, linguistic correct
 
 | Milestone | Current state | Evidence needed to advance |
 |---|---|---|
-| M1 Foundation | 2 of 5 tasks complete | Validated schema, isolated migrations and server-enforced ownership |
-| M2 Lexicon and morphology | Pending | Import one verified school list and pass independently reviewed morphology tests |
-| M3 First working tutor | Pending | Verify that Guided and Independent sessions persist, provide targeted feedback and pass the early homework checks below |
+| M1 Foundation | 5 of 5 passed locally | Validated schema, isolated migrations and server-enforced ownership |
+| M2 Lexicon and morphology | In progress | Import one verified school list and pass independently reviewed morphology tests |
+| M3 First working tutor | Pending | Verify persistence and targeted feedback in Guided and Independent sessions, including the [bidirectional pronoun exercise](design/hw-3-2-1-pronouns.md) |
 | M4 Paradigms and understanding | Preferred | Verify paradigm drills and transfer to unfamiliar examples |
 | M5 Curriculum and modes | Preferred | Check source-linked activities, scaffolding and deferred exam feedback |
 | M6 Release | Required for Student access | Verify authentication, access isolation, accessibility, backup, restore and private deployment |
 
 Prioritize M1–M3 and M6 if time is short. Parent reviews the demonstrated scope before release. The original estimates below exclude the added rehearsal and are not estimates of remaining work.
+
+### Early quiz coverage
+
+Parent identified Quizzes 3-1 and 3-2 as the first practice targets, covering roughly two weeks of preparation.
+
+| Quiz | Practice focus |
+|---|---|
+| 3-1 | [Decline and translate ego, nōs, tū, vōs](design/quiz-3-1-pronouns.md) |
+| 3-2 and 3-3 | [Shared vocabulary list, textbook page 147](design/quiz-3-2-vocabulary.md) |
+| 3-4 and 3-5 | Vocabulary only |
+| 3-6 | Decline ipse, ipsa, ipsum |
+| 3-7 | Decline is, ea, id |
+| 3-8 | Vocabulary only |
+
+### Approved release sequence
+
+- **R1 — Vocabulary and declension practice.** Quiz vocabulary from Latin to English and English to Latin. Given a Latin form, identify its case and translate it. Given an English cue, identify the case and produce the Latin form. Start with Quizzes 3-1 and 3-2. Use phrase-level cues to resolve ambiguity.
+- **R2 — Sentence translation.** Include sentence-level work from HW 3-3-2 and 3-4-3. Review Parent's sentence-tree methods before selecting a representation. Evaluate a dedicated translation service during R2 planning. No date set.
+- **R2 — [Lessons](design/lessons.md).** Introduce reusable interactive Lessons with three phases. The tutor demonstrates each step, the student practices with rule-based or LLM guidance, then the student completes unaided quiz-style exercises.
+
+Parent supplied HW 3-4-3 Q1 for English-to-Latin translation.
+
+> The pretty girl is pleasing to herself but not to us
+
+Preserve this prompt for a reviewed exercise on adjective agreement, reflexive reference and the two dative complements. No answer key has been verified.
 
 ## 1. Product direction
 
@@ -65,7 +90,7 @@ Priority definitions:
 
 | Release | Target window | Main outcome |
 |---|---|---|
-| MVP / v1.0 | Dec 26, 2026 – Jan 3, 2027 | First useful practice website, validated lexical/morphology drills, persisted individual history; preferred scope includes paradigm and early-quarter conceptual exercises |
+| MVP / v1.0 | Dec 26, 2026 – Jan 3, 2027 | R1 bidirectional vocabulary and declension/translation drills with persisted individual history |
 | v1.1 | Jan–Feb 2027 (proposed) | Expand verified curriculum coverage, competency reporting and evidence-based practice selection |
 | v2 | Longer-term; no committed date | Evaluate AI-assisted instruction and contextual generation; extend carefully into higher cognitive tasks |
 | Beyond v2 | Opportunity-led | Additional languages and optional integrations where justified |
@@ -110,11 +135,11 @@ Reserve January 2–3 for Parent testing, corrections, backup and restore checks
 
 - [x] **M1.1** Inventory the existing application, tooling and supplied design artifacts.
 - [x] **M1.2** Verify local Compose networking, health, development and test isolation, startup, credentials, TypeScript, ESLint and Vitest. The [Prisma 8.0.1 upgrade](decisions/003-prisma-8.md) passed isolated migration and application checks.
-- [ ] **M1.3** Resume with `WordForm` after the rehearsal. Review macrons, lookup normalization, alternate analyses, duplicate prevention and review status. Reconcile the lexical and curriculum drafts, then design Person, owned assessments, immutable items, accepted answers and responses.
-- [ ] **M1.4** Supply `pg_jsonschema`, missing from the current PostgreSQL image. Verify extension support, clean migrations, feature checks, uniqueness and foreign keys in isolated environments.
-- [ ] **M1.5** Provision test and learner identities with labeled fixtures. Verify server-side ownership, [Parent read-only review](decisions/001-review-and-ingestion.md), denied cross-person writes and test-history isolation.
+- [x] **M1.3** Implement the shared lexical and curriculum models. Review macrons, lookup normalization, alternate analyses, duplicate prevention and review status. Reconcile the lexical and curriculum drafts, then design Person, owned assessments, immutable items, accepted answers and responses.
+- [x] **M1.4** Supply `pg_jsonschema` using the lab PostgreSQL image. Verify extension support, clean migrations, feature checks, uniqueness and foreign keys in isolated environments.
+- [x] **M1.5** Provision test and learner identities with labeled fixtures. Verify server-side ownership, [Parent read-only review](decisions/001-review-and-ingestion.md), denied cross-person writes and test-history isolation.
 
-**Design checkpoint.** [ADR 004](decisions/004-lexical-subtypes.md) covers the approved lexical core, shared principal-part roles and paradigms, Latin nouns, verbs, adjectives, possessives, pronouns, adverbs and sense-specific preposition government. These designs await implementation. The current baseline has eight application models. Verify the school's fourth principal-part convention before importing verb answers.
+**Design checkpoint.** [ADR 004](decisions/004-lexical-subtypes.md) covers the approved lexical core, shared principal-part roles and paradigms, Latin nouns, verbs, adjectives, possessives, pronouns, adverbs and sense-specific preposition government. The active schema implements these designs. Verify the school's fourth principal-part convention before importing verb answers.
 
 **Deferred.** Keep [enclitic coordination](design/latin-conjunction.md), generalized case governance, lexical derivation links and [home lab reporting via FDW](decisions/002-home-lab-reporting.md) outside the immediate work. Track the development-only `tar` audit finding for release review.
 
@@ -124,7 +149,7 @@ Reserve January 2–3 for Parent testing, corrections, backup and restore checks
 
 **Outcome:** usable, authoritative starter data and reproducible linguistic operations.
 
-- Obtain actual starter vocabulary lists and relevant principal-part conventions from authorized school materials. Begin with a complete early-quarter list (e.g. page 147 if supplied) and familiar words for foundational forms. Preserve the list identity and original order; repeated school quizzes share the same list.
+- Review the shared page 147 vocabulary list printed on packet page 348 and verify citation conventions. Include familiar words for foundational forms. Preserve the list identity and original order; repeated school quizzes share the same list.
 - Establish ingestion as a first-class task: validate structure/feature values; preserve stable IDs, source references and original spelling; identify duplicate or unresolved entries; support repeatable, idempotent imports with explicit rejected-row reports.
 - Implement lexical lookup, approved glosses, principal parts/stems, form production and form analysis. Initially use verified materialized forms and bounded deterministic paradigms; distinguish unsupported requests from incorrect student responses.
 - Independently curate a golden dataset: reviewed forms, principal parts, accepted alternative parses, incorrect answers, spelling/macron cases and unsupported/irregular cases. Record review and source; never derive the expected golden results solely from the generator under test.
@@ -143,7 +168,7 @@ Reserve January 2–3 for Parent testing, corrections, backup and restore checks
 - Keep test-account and learner history separate. Validate access to another person's assessment is denied.
 - Adapt phone, tablet and desktop layouts from the beginning: large touch targets, keyboard access, readable Latin with macrons, browser zoom, no hover-dependent controls and no clipped items. The same authenticated person can start on a phone and resume on an iPad or desktop.
 
-- Verify [M3.6](latin-tutor-codex-implementation-plan.md) with reviewed test cases for the first three assignments. Check diagnostic feedback and targeted follow-up without requiring learner participation.
+- Verify [M3.6](latin-tutor-codex-implementation-plan.md) with reviewed test cases for both R1 directions and supported phrase exercises. Check diagnostic feedback and targeted follow-up without requiring learner participation.
 
 **Exit gate — first usable vertical slice.** Verify that the tutor serves a short reviewed session, returns feedback and a summary, resumes saved practice and isolates individual records. Verify representative phone/tablet/desktop browser layouts and cross-device session continuity. Missing authentic source data means prototype only. Perform M6 release checks before Student uses it on the shared network.
 
@@ -155,7 +180,7 @@ Reserve January 2–3 for Parent testing, corrections, backup and restore checks
 - Start with verified earlier material and early-quarter pronouns, then supported regular verbs and bounded passive forms as data permits. Enable six-tense synopses only for verified verbs and voice.
 - Run Experiment 01: five familiar human subject nouns × five suitable transitive verbs, attempting 25 contrast pairs (maximum 50 target sentences). Use deterministic grammatical realization plus seeded/constructive semantic selection; provide clear non-subject antecedents in context. Independently review each accepted pair; record failures, yields and data-model implications. Quarantine unsupported or unreviewed outputs. A smaller reviewed bank is acceptable for student use if the experiment is incomplete, but report the incomplete gate.
 - Integrate at least one contextual distinction, initially reflexive versus non-reflexive pronouns. Work through example, diagnostic cue, near contrast and independent discrimination. Add possessive reference or case versus grammatical function only as verified content/time permit.
-- Add a small number of curated parsing/phrase or constrained translation tasks; grade only validated objective components and alternatives. Do not claim general free-form translation scoring.
+- Add a small number of curated parsing tasks or word and phrase translation drills; grade only validated objective components and alternatives. Do not claim general free-form translation scoring.
 - Adapt tables and analysis layouts for phones (logical sections or labeled table scrolling), tablets and desktops without dropping required cells or feedback.
 
 **Exit gate:** verified cell-level paradigm assessments; at least one taught, independently testable contrast; only reviewed sentences available to learner; report experiment yield and actual supported paradigms. Reuse curated examples if generator yield is weak.
@@ -192,8 +217,8 @@ Reserve January 2–3 for Parent testing, corrections, backup and restore checks
 |---|---|---|
 | Lexical data | One source-backed starter list, principal parts, reviewed forms | Additional early-quarter lists and reusable references |
 | Morphology | Bounded form production/analysis, accepted alternatives | Paradigm UI, more verified forms/synopses |
-| Conceptual practice | Case and pronoun contrasts, structured parsing, bidirectional translation and targeted retry | Broader contrasts and independent transfer tasks |
-| Curriculum | Traceable starter content aligned to 3-2-1, 3-3-2 and 3-4-3 | First ten instructional days, source-backed homework/quiz specifications |
+| Conceptual practice | Case recognition, bidirectional word and phrase translation and targeted retry | Broader contrasts and independent transfer tasks |
+| Curriculum | Quizzes 3-1 and 3-2 plus supported HW 3-2-1 phrases | First ten instructional days, source-backed homework/quiz specifications |
 | Learning modes | Guided and Independent in narrow form | All four modes for supported exercises |
 | Persistence | Person-specific history, uncertainty, grades and resume | Mixed sessions and further mode/competency evidence |
 | Mobile web | Responsive phone/tablet/desktop browser flow and cross-device continuity | Adaptive table layouts and short-session options |

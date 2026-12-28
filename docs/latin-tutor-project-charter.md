@@ -93,7 +93,7 @@ Record explicit uncertainty, correctness and assistance separately. Guided succe
 - Vocabulary recall, principal parts and word-form production/analysis for supported content, with deterministic grading and accepted alternatives.
 - Mobile-first responsive website with accessible practice flow, uncertainty, feedback, summaries and saved, person-specific response history. Phone, tablet and desktop browsers use the same account and backend.
 - Independent and guided practice in minimal form.
-- Reviewed practice aligned with 3-2-1, 3-3-2 and 3-4-3. Support case and function identification, contextual pronoun and possessive contrasts, sentence parsing and guided translation in both directions. Grade only supported components. Explain specific errors and offer targeted follow-up practice.
+- Reviewed bidirectional vocabulary and declension practice aligned with Quizzes 3-1 and 3-2 and HW 3-2-1. Use word and phrase prompts for case identification and translation. Grade only supported components. Explain specific errors and offer targeted follow-up practice.
 - Verified correctness, test-account isolation and local release checks.
 
 If source material is absent, fixture-only practice is a prototype, not a curriculum-aligned release.
@@ -109,7 +109,10 @@ If source material is absent, fixture-only practice is a prototype, not a curric
 
 ### 5.3 Explicitly out of scope for initial release
 
+- R2 introduces [Lessons](design/lessons.md) as a first-class instructional entity. Each Lesson progresses from tutor-led instruction to student-led guided practice with rules or an LLM and then to unaided independent exercises.
+
 - Exhaustive Latin grammar, full third-quarter content ingestion, corpus ingestion and semantic ontology expansion.
+- Full-sentence translation in either direction is reserved for R2, including guided work on HW 3-3-2 and 3-4-3.
 - Unrestricted stochastic sentence generation; unconstrained translation scoring.
 - Runtime LLM dependency, local model benchmarking or AI gateway integration as required capabilities.
 - Sophisticated mastery models, spaced repetition, adaptive algorithms or metacognitive coaching.

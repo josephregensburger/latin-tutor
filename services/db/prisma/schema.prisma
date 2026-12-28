@@ -1,0 +1,1269 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum SentenceStatus {
+  DRAFT
+  IN_REVIEW
+  APPROVED
+  ARCHIVED
+}
+
+model Sentence {
+  id                    String           @id @default(cuid())
+  uuid                  String           @unique @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  latin                 String           @unique
+  literalTranslation    String?
+  translation           String?
+  alternateTranslations String[]         @default([])
+  source                String?
+  difficulty            Int              @default(1)
+  vocabularyLevel       String           @default("introductory")
+  grammarTopics         String[]         @default([])
+  status                SentenceStatus   @default(DRAFT)
+  approvedAt            DateTime?
+  tokens                SentenceToken[]
+  analysisRuns          AnalysisRun[]
+  attempts              StudentAttempt[]
+  lessons               LessonSentence[]
+  createdAt             DateTime         @default(now())
+  updatedAt             DateTime         @updatedAt
+
+  @@index([status, difficulty])
+}
+
+model Lesson {
+  id        String           @id @default(cuid())
+  title     String
+  sentences LessonSentence[]
+  createdAt DateTime         @default(now())
+  updatedAt DateTime         @updatedAt
+}
+
+model LessonSentence {
+  lessonId   String
+  lesson     Lesson   @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  sentenceId String
+  sentence   Sentence @relation(fields: [sentenceId], references: [id], onDelete: Cascade)
+  position   Int
+
+  @@id([lessonId, sentenceId])
+  @@unique([lessonId, position])
+  @@index([sentenceId])
+}
+
+model SentenceToken {
+  id            String   @id @default(cuid())
+  sentenceId    String
+  sentence      Sentence @relation(fields: [sentenceId], references: [id], onDelete: Cascade)
+  position      Int
+  word          String
+  lemma         String
+  partOfSpeech  String
+  morphology    Json
+  syntacticRole String?
+  headPosition  Int?
+  meanings      String[] @default([])
+
+  @@unique([sentenceId, position])
+  @@index([lemma])
+}
+
+model AnalysisRun {
+  id         String   @id @default(cuid())
+  sentenceId String
+  sentence   Sentence @relation(fields: [sentenceId], references: [id], onDelete: Cascade)
+  provider   String
+  model      String?
+  version    String?
+  status     String   @default("PROPOSED")
+  output     Json
+  reviewedAt DateTime?
+  createdAt  DateTime @default(now())
+
+  @@index([sentenceId, createdAt])
+}
+
+model StudentAttempt {
+  id                   String   @id @default(cuid())
+  sentenceId           String
+  sentence             Sentence @relation(fields: [sentenceId], references: [id], onDelete: Restrict)
+  submittedTranslation String?
+  stageAnswers         Json     @default("{}")
+  completedAt          DateTime?
+  createdAt            DateTime @default(now())
+
+  @@index([sentenceId, createdAt])
+}
+
+enum VocabularyPartOfSpeech {
+  NOUN
+  PLURAL_NOUN
+  INDECLINABLE_NOUN
+  ADVERB
+  ADJECTIVE
+  VERB
+  CONJUNCTION
+  ONE_TERMINATION_ADJECTIVE
+  TWO_TERMINATION_ADJECTIVE
+}
+
+model VocabularyQuiz {
+  id        String               @id @default(cuid())
+  title     String
+  questions VocabularyQuestion[]
+  createdAt DateTime             @default(now())
+}
+
+model VocabularyQuestion {
+  id           String                 @id @default(cuid())
+  quizId       String
+  quiz         VocabularyQuiz         @relation(fields: [quizId], references: [id], onDelete: Cascade)
+  position     Int
+  english      String
+  partOfSpeech VocabularyPartOfSpeech
+  answers      String[]
+
+  @@unique([quizId, position])
+}
+
+// Shared lexicon and Latin specializations (ADR 004).
+model Lexeme {
+  id               BigInt @id @default(autoincrement())
+  languageCode     String @map("language_code")
+  lemma            String
+  searchLemma      String @map("search_lemma")
+  partOfSpeech     String @map("part_of_speech")
+  // SQL: versioned pg_jsonschema object check excluding relational properties.
+  inherentFeatures Json   @default("{}") @map("inherent_features") @db.JsonB
+  sourceIdentities LexemeSourceIdentity[]
+  curriculumMemberships CurriculumListMember[]
+  curriculumLinks CurriculumListMemberLexeme[]
+  practiceItems PracticeItem[]
+
+  @@unique([id, languageCode])
+
+  noun         LatinNoun?
+  verb         LatinVerb?
+  adjective    LatinAdjective?
+  pronoun      LatinPronoun?
+  adverb       LatinAdverb?
+  preposition  LatinPreposition?
+  wordForms    WordForm[]
+  senses       LexicalSense[]
+  verbFrames   VerbFrame[]
+  principalParts PrincipalPart[]
+
+  // Composite target for language and part-of-speech consistency. Allow homographs.
+  @@unique([id, languageCode, partOfSpeech])
+  @@index([languageCode, lemma], map: "lexeme_lookup_idx")
+  @@index([languageCode, searchLemma], map: "lexeme_search_lemma_idx")
+  @@map("lexeme")
+}
+
+// Verified mappings only. Both spellings are snapshots taken at review.
+model LexemeSourceIdentity {
+  sourceDocumentId BigInt @map("source_document_id")
+  sourceLexemeKey  String @map("source_lexeme_key")
+  lexemeId         BigInt @map("lexeme_id")
+  sourceLemma      String @map("source_lemma")
+  reviewedLemma    String @map("reviewed_lemma")
+
+  document SourceDocument @relation(fields: [sourceDocumentId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  lexeme   Lexeme @relation(fields: [lexemeId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+
+  senseIdentities LexicalSenseSourceIdentity[]
+
+  @@id([sourceDocumentId, sourceLexemeKey])
+  @@unique([sourceDocumentId, sourceLexemeKey, lexemeId], map: "lexeme_source_identity_target_key")
+  @@index([lexemeId])
+  @@map("lexeme_source_identity")
+}
+
+model Paradigm {
+  languageCode String @map("language_code")
+  partOfSpeech String @map("part_of_speech")
+  code         String
+  nouns        LatinNoun[]
+  verbs        LatinVerb[]
+  adjectives   LatinAdjective[]
+  pronouns     LatinPronoun[]
+  adverbs      LatinAdverb[]
+
+  @@id([languageCode, partOfSpeech, code])
+  @@map("paradigm")
+}
+
+model PrincipalPartRole {
+  id           BigInt @id @default(autoincrement())
+  languageCode String @map("language_code")
+  partOfSpeech String @map("part_of_speech")
+  code         String
+  description  String
+  citations    PrincipalPart[]
+
+  @@unique([languageCode, partOfSpeech, code])
+  @@unique([id, languageCode, partOfSpeech])
+  @@map("principal_part_role")
+}
+
+enum PrincipalPartAvailability {
+  PRESENT
+  UNAVAILABLE
+  UNKNOWN
+  NOT_APPLICABLE
+}
+
+enum PrincipalPartReviewStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+model PrincipalPart {
+  lexemeId     BigInt  @map("lexeme_id")
+  languageCode String  @map("language_code")
+  partOfSpeech String  @map("part_of_speech")
+  roleId       BigInt  @map("role_id")
+  ordinal      Int     @db.SmallInt // SQL: ordinal > 0
+  citationText String? @map("citation_text")
+  availability PrincipalPartAvailability @default(PRESENT)
+  reviewStatus PrincipalPartReviewStatus @default(PENDING) @map("review_status")
+  sources      PrincipalPartSource[]
+  wordFormId   BigInt? @map("word_form_id")
+
+  lexeme   Lexeme            @relation(fields: [lexemeId, languageCode, partOfSpeech], references: [id, languageCode, partOfSpeech], onDelete: Cascade, onUpdate: NoAction)
+  role     PrincipalPartRole @relation(fields: [roleId, languageCode, partOfSpeech], references: [id, languageCode, partOfSpeech], onDelete: Restrict, onUpdate: NoAction)
+  wordForm WordForm?         @relation(fields: [lexemeId, wordFormId], references: [lexemeId, id], onDelete: Restrict, onUpdate: NoAction)
+
+  @@id([lexemeId, roleId])
+  @@unique([lexemeId, ordinal])
+  @@map("principal_part")
+}
+
+model PrincipalPartSource {
+  id               BigInt @id @default(autoincrement())
+  lexemeId         BigInt @map("lexeme_id")
+  roleId           BigInt @map("role_id")
+  sourceDocumentId BigInt? @map("source_document_id")
+  sourceReference  String @map("source_reference")
+  citation         PrincipalPart @relation(fields: [lexemeId, roleId], references: [lexemeId, roleId], onDelete: Cascade, onUpdate: NoAction, map: "principal_part_source_citation_fk")
+  document         SourceDocument? @relation(fields: [sourceDocumentId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+
+  @@unique([lexemeId, roleId, sourceDocumentId, sourceReference], map: "principal_part_attestation_key")
+  @@map("principal_part_source")
+}
+
+// Supporting lexical records. Source and review policy remain subject to linguistic review.
+// SQL: strict versioned pg_jsonschema on features and UNIQUE(lexeme_id, surface_form, features).
+enum WordFormOrigin {
+  IMPORTED
+  GENERATED
+  MANUAL
+}
+
+enum WordFormReviewStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+model WordForm {
+  id             BigInt @id @default(autoincrement())
+  lexemeId       BigInt @map("lexeme_id")
+  surfaceForm    String @map("surface_form")
+  searchForm     String @map("search_form")
+  features       Json   @db.JsonB
+  origin          WordFormOrigin
+  sourceReference String @map("source_reference")
+  reviewStatus   WordFormReviewStatus @default(PENDING) @map("review_status")
+  lexeme         Lexeme @relation(fields: [lexemeId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  principalParts PrincipalPart[]
+  practiceItems PracticeItem[]
+
+  @@unique([lexemeId, id])
+  @@index([searchForm])
+  // Native SQL (Prisma 8 cannot express this operator class):
+  // CREATE INDEX word_form_features_idx ON public.word_form USING gin (features jsonb_path_ops);
+  @@map("word_form")
+}
+
+enum LexicalSenseReviewStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+model LexicalSense {
+  id              BigInt  @id @default(autoincrement())
+  lexemeId        BigInt  @map("lexeme_id")
+  label           String?
+  definition      String?
+  // Retained read-only during migration. New writes use glosses and sources.
+  legacyGloss     String? @map("gloss")
+  legacyReference String? @map("source_reference")
+  glosses         LexicalGloss[]
+  sources         LexicalSenseSource[]
+  reviewStatus    LexicalSenseReviewStatus @default(PENDING) @map("review_status")
+  lexeme          Lexeme  @relation(fields: [lexemeId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  government      LatinPrepositionGovernment[]
+  classifications SenseSemanticClass[]
+  verbFrames      VerbFrame[]
+  curriculumSelections CurriculumListMemberSense[]
+  sourceIdentities LexicalSenseSourceIdentity[]
+
+  @@unique([lexemeId, id])
+  @@map("lexical_sense")
+}
+
+// A verified source sense must belong to the source entry's mapped lexeme.
+model LexicalSenseSourceIdentity {
+  sourceDocumentId BigInt @map("source_document_id")
+  sourceLexemeKey  String @map("source_lexeme_key")
+  sourceSenseKey   String @map("source_sense_key")
+  lexemeId         BigInt @map("lexeme_id")
+  senseId          BigInt @map("sense_id")
+  reviewedEvidence String @map("reviewed_evidence")
+
+  entry LexemeSourceIdentity @relation(fields: [sourceDocumentId, sourceLexemeKey, lexemeId], references: [sourceDocumentId, sourceLexemeKey, lexemeId], onDelete: Restrict, onUpdate: NoAction, map: "sense_identity_entry_fk")
+  sense LexicalSense @relation(fields: [lexemeId, senseId], references: [lexemeId, id], onDelete: Restrict, onUpdate: NoAction, map: "sense_identity_target_fk")
+
+  @@id([sourceDocumentId, sourceLexemeKey, sourceSenseKey])
+  @@index([lexemeId, senseId])
+  @@map("lexical_sense_source_identity")
+}
+
+enum LexicalGlossReviewStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+model LexicalGloss {
+  id           BigInt @id @default(autoincrement())
+  senseId      BigInt @map("sense_id")
+  languageCode String @map("language_code")
+  gloss        String
+  reviewStatus LexicalGlossReviewStatus @default(PENDING) @map("review_status")
+  sense        LexicalSense @relation(fields: [senseId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  sources      LexicalGlossSource[]
+  selections   CurriculumListMemberGloss[]
+
+  @@unique([senseId, languageCode, gloss])
+  @@unique([senseId, id])
+  @@map("lexical_gloss")
+}
+
+model LexicalSenseSource {
+  id               BigInt @id @default(autoincrement())
+  senseId          BigInt @map("sense_id")
+  sourceDocumentId BigInt? @map("source_document_id")
+  sourceReference  String @map("source_reference")
+  sense            LexicalSense @relation(fields: [senseId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  document         SourceDocument? @relation(fields: [sourceDocumentId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+
+  @@unique([senseId, sourceDocumentId, sourceReference], map: "lexical_sense_attestation_key")
+  @@map("lexical_sense_source")
+}
+
+model LexicalGlossSource {
+  id               BigInt @id @default(autoincrement())
+  glossId          BigInt @map("gloss_id")
+  sourceDocumentId BigInt? @map("source_document_id")
+  sourceReference  String @map("source_reference")
+  gloss            LexicalGloss @relation(fields: [glossId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  document         SourceDocument? @relation(fields: [sourceDocumentId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+
+  @@unique([glossId, sourceDocumentId, sourceReference], map: "lexical_gloss_attestation_key")
+  @@map("lexical_gloss_source")
+}
+
+// Native SQL rejects blank keys and labels and cycles in the parent chain.
+model SemanticClass {
+  id       BigInt               @id @default(autoincrement())
+  classKey String               @unique @map("class_key")
+  label    String
+  parentId BigInt?              @map("parent_id")
+  parent   SemanticClass?       @relation("ClassHierarchy", fields: [parentId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  children SemanticClass[]      @relation("ClassHierarchy")
+  senses   SenseSemanticClass[]
+  permittedRoles FrameRoleClass[]
+
+  @@index([parentId])
+  @@map("semantic_class")
+}
+
+model SenseSemanticClass {
+  senseId BigInt        @map("sense_id")
+  classId BigInt        @map("class_id")
+  sense   LexicalSense  @relation(fields: [senseId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  class   SemanticClass @relation(fields: [classId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+
+  @@id([senseId, classId])
+  @@index([classId])
+  @@map("sense_semantic_class")
+}
+
+// Scope columns bind the sense to a VERB in any supported language.
+// Native SQL fixes partOfSpeech and rejects blank construction and role names.
+model VerbFrame {
+  id               BigInt       @id @default(autoincrement())
+  lexemeId         BigInt       @map("lexeme_id")
+  languageCode     String       @map("language_code")
+  partOfSpeech     String       @default("VERB") @map("part_of_speech")
+  senseId          BigInt       @map("sense_id")
+  constructionKey  String       @map("construction_key")
+  reflexiveAllowed Boolean?     @map("reflexive_allowed")
+  lexeme           Lexeme       @relation(fields: [lexemeId, languageCode, partOfSpeech], references: [id, languageCode, partOfSpeech], onDelete: Restrict, onUpdate: NoAction)
+  sense            LexicalSense @relation(fields: [lexemeId, senseId], references: [lexemeId, id], onDelete: Restrict, onUpdate: NoAction)
+  roles            FrameRole[]
+
+  @@unique([senseId, constructionKey])
+  @@index([lexemeId])
+  @@map("verb_frame")
+}
+
+model FrameRole {
+  id             BigInt           @id @default(autoincrement())
+  frameId        BigInt           @map("frame_id")
+  roleName       String           @map("role_name")
+  isRequired     Boolean          @default(true) @map("is_required")
+  frame          VerbFrame        @relation(fields: [frameId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  allowedClasses FrameRoleClass[]
+
+  @@unique([frameId, roleName])
+  @@map("frame_role")
+}
+
+model FrameRoleClass {
+  roleId  BigInt        @map("role_id")
+  classId BigInt        @map("class_id")
+  role    FrameRole     @relation(fields: [roleId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  class   SemanticClass @relation(fields: [classId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+
+  @@id([roleId, classId])
+  @@index([classId])
+  @@map("frame_role_class")
+}
+
+// Subtype scope columns join both parent and paradigm. Defaults alone do not
+// constrain them. SQL must fix language_code = 'la' and part_of_speech to
+// each subtype's specified value. Do not infer regularity from missing input.
+
+model LatinNoun {
+  lexemeId     BigInt @id @map("lexeme_id")
+  languageCode String @default("la") @map("language_code")
+  partOfSpeech String @default("NOUN") @map("part_of_speech")
+  lexeme       Lexeme @relation(fields: [lexemeId, languageCode, partOfSpeech], references: [id, languageCode, partOfSpeech], onDelete: Cascade, onUpdate: NoAction)
+
+  paradigmKey String?   @map("paradigm_key")
+  paradigm    Paradigm? @relation(fields: [languageCode, partOfSpeech, paradigmKey], references: [languageCode, partOfSpeech, code], onDelete: Restrict, onUpdate: NoAction)
+  irregular   Boolean   @default(false)
+  gender            LatinGender
+  declension        Int?              @db.SmallInt
+  declensionSubtype String?           @map("declension_subtype")
+  numberRestriction NumberRestriction @map("number_restriction")
+  indeclinable      Boolean           @default(false)
+  // SQL: declension 1–5 when present, null if indeclinable.
+
+  @@unique([lexemeId, languageCode, partOfSpeech])
+  @@map("latin_noun")
+}
+
+model LatinVerb {
+  lexemeId     BigInt @id @map("lexeme_id")
+  languageCode String @default("la") @map("language_code")
+  partOfSpeech String @default("VERB") @map("part_of_speech")
+  lexeme       Lexeme @relation(fields: [lexemeId, languageCode, partOfSpeech], references: [id, languageCode, partOfSpeech], onDelete: Cascade, onUpdate: NoAction)
+
+  paradigmKey String?   @map("paradigm_key")
+  paradigm    Paradigm? @relation(fields: [languageCode, partOfSpeech, paradigmKey], references: [languageCode, partOfSpeech, code], onDelete: Restrict, onUpdate: NoAction)
+  irregular   Boolean   @default(false)
+  conjugation        Int?                 @db.SmallInt
+  conjugationSubtype LatinVerbSubtype?    @map("conjugation_subtype")
+  voiceBehavior      LatinVoiceBehavior   @map("voice_behavior")
+  personBehavior     LatinPersonBehavior  @map("person_behavior")
+  defective          Boolean              @default(false)
+  // SQL: conjugation 1–4 when present. THIRD_IO requires a non-null 3.
+
+  @@unique([lexemeId, languageCode, partOfSpeech])
+  @@map("latin_verb")
+}
+
+model LatinAdjective {
+  lexemeId     BigInt @id @map("lexeme_id")
+  languageCode String @default("la") @map("language_code")
+  partOfSpeech String @default("ADJECTIVE") @map("part_of_speech")
+  lexeme       Lexeme @relation(fields: [lexemeId, languageCode, partOfSpeech], references: [id, languageCode, partOfSpeech], onDelete: Cascade, onUpdate: NoAction)
+
+  paradigmKey String?   @map("paradigm_key")
+  paradigm    Paradigm? @relation(fields: [languageCode, partOfSpeech, paradigmKey], references: [languageCode, partOfSpeech, code], onDelete: Restrict, onUpdate: NoAction)
+  irregular   Boolean   @default(false)
+  declensionPattern      LatinAdjectiveDeclension?   @map("declension_pattern")
+  terminationCount       Int?                        @map("termination_count") @db.SmallInt
+  comparisonAvailability LatinComparisonAvailability @map("comparison_availability")
+  comparisonIrregular    Boolean                     @default(false) @map("comparison_irregular")
+  indeclinable           Boolean                     @default(false)
+  possessive             LatinPossessive?
+  // SQL: termination_count 1–3 when present, null pattern if indeclinable.
+
+  @@unique([lexemeId, languageCode, partOfSpeech])
+  @@map("latin_adjective")
+}
+
+model LatinPronoun {
+  lexemeId     BigInt @id @map("lexeme_id")
+  languageCode String @default("la") @map("language_code")
+  partOfSpeech String @default("PRONOUN") @map("part_of_speech")
+  lexeme       Lexeme @relation(fields: [lexemeId, languageCode, partOfSpeech], references: [id, languageCode, partOfSpeech], onDelete: Cascade, onUpdate: NoAction)
+
+  paradigmKey String?   @map("paradigm_key")
+  paradigm    Paradigm? @relation(fields: [languageCode, partOfSpeech, paradigmKey], references: [languageCode, partOfSpeech, code], onDelete: Restrict, onUpdate: NoAction)
+  irregular   Boolean   @default(false)
+  pronounType       LatinPronounType       @map("pronoun_type")
+  grammaticalPerson Int?                   @map("grammatical_person") @db.SmallInt
+  reflexiveBehavior LatinReflexiveBehavior @map("reflexive_behavior")
+  usage             LatinPronounUsage
+  defective         Boolean                @default(false)
+  indeclinable      Boolean                @default(false)
+  // SQL: person 1–3 when present, REFLEXIVE type requires REFLEXIVE behavior.
+  // An indeclinable pronoun must have a null paradigm key.
+
+  @@unique([lexemeId, languageCode, partOfSpeech])
+  @@map("latin_pronoun")
+}
+
+model LatinAdverb {
+  lexemeId     BigInt @id @map("lexeme_id")
+  languageCode String @default("la") @map("language_code")
+  partOfSpeech String @default("ADVERB") @map("part_of_speech")
+  lexeme       Lexeme @relation(fields: [lexemeId, languageCode, partOfSpeech], references: [id, languageCode, partOfSpeech], onDelete: Cascade, onUpdate: NoAction)
+
+  paradigmKey String?   @map("paradigm_key")
+  paradigm    Paradigm? @relation(fields: [languageCode, partOfSpeech, paradigmKey], references: [languageCode, partOfSpeech, code], onDelete: Restrict, onUpdate: NoAction)
+  irregular   Boolean   @default(false)
+  comparisonAvailability LatinComparisonAvailability @map("comparison_availability")
+
+  @@unique([lexemeId, languageCode, partOfSpeech])
+  @@map("latin_adverb")
+}
+
+model LatinPreposition {
+  lexemeId     BigInt @id @map("lexeme_id")
+  languageCode String @default("la") @map("language_code")
+  partOfSpeech String @default("PREPOSITION") @map("part_of_speech")
+  lexeme       Lexeme @relation(fields: [lexemeId, languageCode, partOfSpeech], references: [id, languageCode, partOfSpeech], onDelete: Cascade, onUpdate: NoAction)
+
+  placement  LatinPrepositionPlacement
+  government LatinPrepositionGovernment[]
+
+  @@unique([lexemeId, languageCode, partOfSpeech])
+  @@map("latin_preposition")
+}
+
+model LatinPossessive {
+  lexemeId        BigInt               @id @map("lexeme_id")
+  possessorPerson Int                  @map("possessor_person") @db.SmallInt // SQL: 1–3
+  possessorNumber LatinPossessorNumber @map("possessor_number")
+  reflexive       Boolean
+  adjective       LatinAdjective       @relation(fields: [lexemeId], references: [lexemeId], onDelete: Cascade, onUpdate: NoAction)
+
+  @@map("latin_possessive")
+}
+
+model LatinPrepositionGovernment {
+  lexemeId     BigInt           @map("lexeme_id")
+  senseId      BigInt           @map("sense_id")
+  governedCase LatinCase        @map("governed_case")
+  preposition  LatinPreposition @relation(fields: [lexemeId], references: [lexemeId], onDelete: Cascade, onUpdate: NoAction)
+  sense        LexicalSense     @relation(fields: [lexemeId, senseId], references: [lexemeId, id], onDelete: Restrict, onUpdate: NoAction)
+
+  @@id([lexemeId, senseId, governedCase])
+  @@map("latin_preposition_government")
+}
+
+enum LatinGender {
+  MASCULINE
+  FEMININE
+  NEUTER
+  COMMON
+}
+
+enum NumberRestriction {
+  BOTH
+  SINGULAR_ONLY
+  PLURAL_ONLY
+}
+
+enum LatinVerbSubtype {
+  THIRD_IO
+}
+
+enum LatinVoiceBehavior {
+  STANDARD
+  DEPONENT
+  SEMI_DEPONENT
+}
+
+enum LatinPersonBehavior {
+  PERSONAL
+  IMPERSONAL
+  BOTH
+}
+
+enum LatinAdjectiveDeclension {
+  FIRST_SECOND
+  THIRD
+}
+
+enum LatinComparisonAvailability {
+  FULL
+  PARTIAL
+  NONE
+}
+
+enum LatinPossessorNumber {
+  SINGULAR
+  PLURAL
+  BOTH
+}
+
+enum LatinPronounType {
+  PERSONAL
+  REFLEXIVE
+  DEMONSTRATIVE
+  RELATIVE
+  INTERROGATIVE
+  INDEFINITE
+  INTENSIVE
+  IDENTITY
+  NEGATIVE
+}
+
+enum LatinReflexiveBehavior {
+  REFLEXIVE
+  NON_REFLEXIVE
+  BOTH
+}
+
+enum LatinPronounUsage {
+  SUBSTANTIVAL
+  ADJECTIVAL
+  BOTH
+}
+
+enum LatinPrepositionPlacement {
+  PREPOSITIVE
+  POSTPOSITIVE
+  BOTH
+}
+
+enum LatinCase {
+  NOMINATIVE
+  GENITIVE
+  DATIVE
+  ACCUSATIVE
+  ABLATIVE
+  VOCATIVE
+  LOCATIVE
+}
+
+// Curriculum identity. Native SQL enforces positive days and immutable source keys.
+model CourseRun {
+  id            BigInt           @id @default(autoincrement())
+  courseKey     String           @unique @map("course_key")
+  name          String
+  academicYear  String           @map("academic_year")
+  languageCode  String           @map("language_code")
+  lists CurriculumList[]
+  activities SchoolActivity[]
+  sectionCompetencies SectionCompetency[]
+
+  @@unique([id, languageCode])
+
+  @@map("course_run")
+}
+
+model CourseDay {
+  id             BigInt           @id @default(autoincrement())
+  courseRunId    BigInt           @map("course_run_id")
+  courseRun      CourseRun        @relation(fields: [courseRunId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  quarterNumber  Int              @map("quarter_number")
+  dayNumber      Int              @map("day_number")
+  calendarDate   DateTime?        @map("calendar_date") @db.Date
+  activities SchoolActivity[]
+
+  // Distinguish school lesson/day from quiz/assignment number.
+  @@unique([courseRunId, quarterNumber, dayNumber])
+  @@unique([id, courseRunId])
+  @@map("course_day")
+}
+
+model SourceDocument {
+  id          BigInt           @id @default(autoincrement())
+  sourceKey   String           @unique @map("source_key")
+  title       String
+  reference   String?          // Authorized local/document identifier; not a signed URL.
+  revision    String?          // Source/version when known.
+  lexemeIdentities LexemeSourceIdentity[]
+  principalPartSources PrincipalPartSource[]
+  senseSources LexicalSenseSource[]
+  glossSources LexicalGlossSource[]
+  lists CurriculumList[]
+  activities SchoolActivity[]
+  learningActivities LearningActivity[]
+
+  @@map("source_document")
+}
+
+enum CurriculumListKind {
+  VOCABULARY
+  PRONOUNS
+  VERB_POOL
+  ADJECTIVES
+  IDIOMS
+  NUMERALS
+  OTHER
+}
+
+model CurriculumList {
+  id                BigInt                 @id @default(autoincrement())
+  courseRunId       BigInt                 @map("course_run_id")
+  languageCode      String                 @map("language_code")
+  courseRun         CourseRun              @relation(fields: [courseRunId, languageCode], references: [id, languageCode], onDelete: Restrict, onUpdate: NoAction)
+  listKey           String                 @map("list_key")
+  title             String
+  kind              CurriculumListKind
+  textbookPage      String?                @map("textbook_page")
+  sourceDocumentId  BigInt?                @map("source_document_id")
+  sourceDocument    SourceDocument?        @relation(fields: [sourceDocumentId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  sourceLocator     String?                @map("source_locator")
+  members           CurriculumListMember[]
+  sections SectionCurriculumList[]
+
+  // Reuse this row for repeated quizzes referencing the same list.
+  @@unique([courseRunId, listKey])
+  @@unique([id, languageCode])
+  @@unique([id, courseRunId])
+  @@map("curriculum_list")
+}
+
+model CurriculumListMember {
+  listId      BigInt         @map("list_id")
+  languageCode String        @map("language_code")
+  list        CurriculumList @relation(fields: [listId, languageCode], references: [id, languageCode], onDelete: Restrict, onUpdate: NoAction)
+  ordinal     Int
+  // One required link guarantees nonempty membership, without ranking the readings.
+  anchorLexemeId BigInt @map("lexeme_id")
+  anchor Lexeme @relation(fields: [anchorLexemeId, languageCode], references: [id, languageCode], onDelete: Restrict, onUpdate: NoAction)
+  // The migration defers this FK until commit so a position and its links can be inserted together.
+  requiredLink CurriculumListMemberLexeme @relation("RequiredMemberLink", fields: [listId, ordinal, anchorLexemeId], references: [listId, ordinal, lexemeId], onDelete: NoAction, onUpdate: NoAction, map: "member_required_link_fk")
+  lexemes CurriculumListMemberLexeme[] @relation("MemberLinks")
+  sourceText String? @map("source_text")
+
+  @@id([listId, ordinal])
+  @@unique([listId, ordinal, anchorLexemeId])
+  @@unique([listId, ordinal, languageCode], map: "member_language_key")
+  @@index([anchorLexemeId])
+  @@map("curriculum_list_member")
+}
+
+model CurriculumListMemberLexeme {
+  listId BigInt @map("list_id")
+  ordinal Int
+  languageCode String @map("language_code")
+  lexemeId BigInt @map("lexeme_id")
+  requiredBy CurriculumListMember? @relation("RequiredMemberLink")
+  member CurriculumListMember @relation("MemberLinks", fields: [listId, ordinal, languageCode], references: [listId, ordinal, languageCode], onDelete: Restrict, onUpdate: NoAction, map: "member_link_position_fk")
+  lexeme Lexeme @relation(fields: [lexemeId, languageCode], references: [id, languageCode], onDelete: Restrict, onUpdate: NoAction, map: "member_link_lexeme_fk")
+  senses CurriculumListMemberSense[]
+
+  @@id([listId, ordinal, lexemeId])
+  @@index([lexemeId])
+  @@map("curriculum_list_member_lexeme")
+}
+
+// The shared lexemeId makes both foreign keys agree on lexical identity.
+// No links means the source has not selected any specific meanings.
+model CurriculumListMemberSense {
+  listId   BigInt               @map("list_id")
+  ordinal  Int
+  lexemeId BigInt               @map("lexeme_id")
+  senseId  BigInt               @map("sense_id")
+  link CurriculumListMemberLexeme @relation(fields: [listId, ordinal, lexemeId], references: [listId, ordinal, lexemeId], onDelete: Restrict, onUpdate: NoAction, map: "member_sense_link_fk")
+  sense    LexicalSense         @relation(fields: [lexemeId, senseId], references: [lexemeId, id], onDelete: Restrict, onUpdate: NoAction)
+
+  glosses CurriculumListMemberGloss[]
+
+  @@id([listId, ordinal, senseId])
+  @@index([lexemeId, senseId])
+  @@map("curriculum_list_member_sense")
+}
+
+// A selected gloss must belong to the selected sense on this exact list row.
+model CurriculumListMemberGloss {
+  listId  BigInt @map("list_id")
+  ordinal Int
+  senseId BigInt @map("sense_id")
+  glossId BigInt @map("gloss_id")
+  selection CurriculumListMemberSense @relation(fields: [listId, ordinal, senseId], references: [listId, ordinal, senseId], onDelete: Restrict, onUpdate: NoAction, map: "member_gloss_selection_fk")
+  gloss LexicalGloss @relation(fields: [senseId, glossId], references: [senseId, id], onDelete: Restrict, onUpdate: NoAction, map: "member_gloss_sense_fk")
+
+  @@id([listId, ordinal, senseId, glossId])
+  @@index([senseId, glossId])
+  @@map("curriculum_list_member_gloss")
+}
+
+enum SchoolActivityKind {
+  HOMEWORK
+  QUIZ
+  TEST
+}
+
+enum ActivityOrigin {
+  DOCUMENT
+  VERBAL
+  MANUAL
+  GENERATED
+}
+
+enum SourceCoverage {
+  ANNOUNCEMENT_ONLY
+  STUDY_SPECIFICATION
+  ASSIGNED_PROMPTS
+  ACTUAL_ASSESSMENT
+  SYLLABUS_ONLY
+}
+
+
+enum DrillType {
+  LEXICAL_RECALL
+  PRINCIPAL_PARTS
+  STEM_IDENTIFICATION
+  FORM_PRODUCTION
+  FORM_ANALYSIS
+  CONJUGATION
+  SYNOPSIS
+  DECLENSION
+  ENDINGS_CHART
+  CASE_FUNCTION
+  CONCEPT_CONTRAST
+  INFINITIVE_IMPERATIVE
+  IDIOM_RECALL
+  NUMERAL_RECALL
+  SENTENCE_PARSING
+  TRANSLATION
+  OTHER
+}
+
+enum SelectionMode {
+  ALL
+  SUBSET
+  FIXED_ITEMS
+  UNSPECIFIED
+}
+
+enum CountUnit {
+  LEXICAL_ENTRIES
+  PARADIGMS
+  FORM_CELLS
+  PHRASES
+  SENTENCES
+  ITEMS
+  UNSPECIFIED
+}
+
+model SchoolActivity {
+  id                BigInt           @id @default(autoincrement())
+  courseRunId       BigInt           @map("course_run_id")
+  courseRun         CourseRun        @relation(fields: [courseRunId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  courseDayId       BigInt?          @map("course_day_id")
+  courseDay         CourseDay?       @relation(fields: [courseDayId, courseRunId], references: [id, courseRunId], onDelete: Restrict, onUpdate: NoAction)
+  kind              SchoolActivityKind
+  origin            ActivityOrigin
+  sourceCode        String?          @map("source_code")
+  title             String
+  coverage          SourceCoverage
+  sourceDocumentId  BigInt?          @map("source_document_id")
+  sourceDocument    SourceDocument?  @relation(fields: [sourceDocumentId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  sourceLocator     String?          @map("source_locator")
+  sections          ActivitySection[]
+
+  // ADR 006: reject GENERATED here. Unknown codes remain null.
+  // DOCUMENT and any locator require a linked document.
+  @@unique([courseDayId, kind, sourceCode])
+  @@unique([id, courseRunId])
+  @@index([courseRunId])
+  @@map("school_activity")
+}
+
+model ActivitySection {
+  id              BigInt                  @id @default(autoincrement())
+  activityId      BigInt                  @map("activity_id")
+  courseRunId     BigInt                  @map("course_run_id")
+  activity        SchoolActivity          @relation(fields: [activityId, courseRunId], references: [id, courseRunId], onDelete: Restrict, onUpdate: NoAction)
+  ordinal         Int
+  label           String?
+  taskType        DrillType               @map("task_type")
+  instructions    String?
+  selectionMode   SelectionMode           @default(UNSPECIFIED) @map("selection_mode")
+  expectedCount   Int?                    @map("expected_count")
+  countUnit       CountUnit               @default(UNSPECIFIED) @map("count_unit")
+  maxPoints       Decimal?                @map("max_points") @db.Decimal(10, 2)
+  sourceLocator   String?                 @map("source_locator")
+  lists           SectionCurriculumList[]
+  items           SchoolItem[]
+  competencies    SectionCompetency[]
+  learningActivities LearningActivitySection[]
+
+  // Expected count is stated scope, not necessarily question count.
+  // Only populate items when original prompts are actually supplied.
+  @@unique([activityId, ordinal])
+  @@unique([id, courseRunId])
+  @@map("activity_section")
+}
+
+model SectionCurriculumList {
+  courseRunId BigInt        @map("course_run_id")
+  sectionId BigInt          @map("section_id")
+  section   ActivitySection @relation(fields: [sectionId, courseRunId], references: [id, courseRunId], onDelete: Restrict, onUpdate: NoAction)
+  listId    BigInt          @map("list_id")
+  list      CurriculumList  @relation(fields: [listId, courseRunId], references: [id, courseRunId], onDelete: Restrict, onUpdate: NoAction)
+
+  @@id([sectionId, listId])
+  @@index([listId])
+  @@map("section_curriculum_list")
+}
+
+model SchoolItem {
+  id             BigInt          @id @default(autoincrement())
+  sectionId      BigInt          @map("section_id")
+  section        ActivitySection @relation(fields: [sectionId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  ordinal        Int
+  prompt         String
+  sourceLocator  String?         @map("source_locator")
+  maxPoints      Decimal?        @map("max_points") @db.Decimal(10, 2)
+
+  // Preserve supplied assigned prompts here only; do not synthesize missing
+  // actual school quiz items from study guides. No invented answer keys.
+  practiceItems PracticeItem[]
+
+  @@unique([sectionId, ordinal])
+  @@map("school_item")
+}
+
+enum CognitiveLevel {
+  REMEMBER
+  UNDERSTAND
+  APPLY
+  ANALYZE
+  EVALUATE
+  CREATE
+}
+
+enum KnowledgeType {
+  FACTUAL
+  CONCEPTUAL
+  PROCEDURAL
+  METACOGNITIVE
+}
+
+model Competency {
+  id            BigInt              @id @default(autoincrement())
+  competencyKey String              @unique @map("competency_key")
+  languageCode  String              @map("language_code")
+  title         String
+  description   String?
+  sections      SectionCompetency[]
+  prerequisites CompetencyPrerequisite[] @relation("RequiredSkills")
+  dependents    CompetencyPrerequisite[] @relation("DependentSkills")
+  states        PersonCompetency[]
+  learningActivities LearningActivityCompetency[]
+  practiceDemands PracticeItemCompetency[]
+
+  @@unique([id, languageCode])
+  @@map("competency")
+}
+
+model SectionCompetency {
+  courseRunId    BigInt          @map("course_run_id")
+  languageCode   String          @map("language_code")
+  courseRun      CourseRun       @relation(fields: [courseRunId, languageCode], references: [id, languageCode], onDelete: Restrict, onUpdate: NoAction)
+  sectionId      BigInt          @map("section_id")
+  section        ActivitySection @relation(fields: [sectionId, courseRunId], references: [id, courseRunId], onDelete: Restrict, onUpdate: NoAction)
+  competencyId   BigInt          @map("competency_id")
+  competency     Competency      @relation(fields: [competencyId, languageCode], references: [id, languageCode], onDelete: Restrict, onUpdate: NoAction)
+  cognitiveLevel CognitiveLevel  @map("cognitive_level")
+  knowledgeType  KnowledgeType   @map("knowledge_type")
+
+  // Describe the instructional demand independently of learner evidence.
+  @@id([sectionId, competencyId, cognitiveLevel, knowledgeType])
+  @@index([competencyId])
+  @@index([courseRunId])
+  @@map("section_competency")
+}
+
+// ADR 007. Shared dependencies describe curriculum only.
+model CompetencyPrerequisite {
+  competencyId   BigInt @map("competency_id")
+  prerequisiteId BigInt @map("prerequisite_id")
+  languageCode   String @map("language_code")
+  competency     Competency @relation("RequiredSkills", fields: [competencyId, languageCode], references: [id, languageCode], onDelete: Restrict, onUpdate: NoAction)
+  prerequisite   Competency @relation("DependentSkills", fields: [prerequisiteId, languageCode], references: [id, languageCode], onDelete: Restrict, onUpdate: NoAction)
+
+  @@id([competencyId, prerequisiteId])
+  @@index([prerequisiteId])
+  @@map("competency_prerequisite")
+}
+
+model Person {
+  id         BigInt @id @default(autoincrement())
+  isTestUser Boolean @map("is_test_user")
+  states     PersonCompetency[]
+  practiceAssessments PracticeAssessment[]
+
+  @@map("person")
+}
+
+enum CompetencyStatus {
+  UNASSESSED
+  IN_PROGRESS
+  ACHIEVED
+  NEEDS_REVIEW
+}
+
+enum CompetencyDecisionSource {
+  MANUAL
+  SOFTWARE
+  BUSINESS_RULE
+}
+
+// The caller supplies a decision. SQL records timestamps and history atomically.
+model PersonCompetency {
+  personId       BigInt                   @map("person_id")
+  competencyId   BigInt                   @map("competency_id")
+  status         CompetencyStatus
+  decisionSource CompetencyDecisionSource @map("decision_source")
+  achievedAt     DateTime?                @map("achieved_at") @db.Timestamptz(3)
+  updatedAt      DateTime                 @default(now()) @map("updated_at") @db.Timestamptz(3)
+  person         Person                   @relation(fields: [personId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  competency     Competency               @relation(fields: [competencyId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  history        PersonCompetencyHistory[]
+
+  @@id([personId, competencyId])
+  @@index([competencyId])
+  @@map("person_competency")
+}
+
+model PersonCompetencyHistory {
+  id             BigInt                   @id @default(autoincrement())
+  personId       BigInt                   @map("person_id")
+  competencyId   BigInt                   @map("competency_id")
+  status         CompetencyStatus
+  decisionSource CompetencyDecisionSource @map("decision_source")
+  recordedAt     DateTime                 @map("recorded_at") @db.Timestamptz(3)
+  state          PersonCompetency         @relation(fields: [personId, competencyId], references: [personId, competencyId], onDelete: Restrict, onUpdate: NoAction)
+
+  @@index([personId, competencyId, id])
+  @@map("person_competency_history")
+}
+
+// ADR 005. Shared instructional definitions.
+enum LearningPurpose {
+  ACQUISITION
+  REINFORCEMENT
+  REMEDIATION
+  EXPLORATION
+  DIAGNOSIS
+  EVALUATION
+}
+
+enum LearningFormat {
+  LESSON
+  EXERCISE_SET
+  WORKED_EXAMPLE
+  INTERACTIVE_INVESTIGATION
+}
+
+enum LearningMode {
+  LEARN
+  GUIDED
+  INDEPENDENT
+  EXAM
+}
+
+enum LearningActivityReviewStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+model LearningActivity {
+  id           BigInt                       @id @default(autoincrement())
+  activityKey  String                       @map("activity_key")
+  version      Int
+  title        String
+  description  String?
+  // Definition provenance is independent of why a learner starts a session.
+  origin           ActivityOrigin
+  sourceDocumentId BigInt?         @map("source_document_id")
+  sourceDocument   SourceDocument? @relation(fields: [sourceDocumentId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  sourceLocator    String?         @map("source_locator")
+  purpose      LearningPurpose
+  format       LearningFormat
+  reviewStatus LearningActivityReviewStatus @default(PENDING) @map("review_status")
+  steps        LearningActivityStep[]
+  competencies LearningActivityCompetency[]
+  sections     LearningActivitySection[]
+  practiceAssessments PracticeAssessment[]
+
+  @@unique([activityKey, version])
+  @@map("learning_activity")
+}
+
+model LearningActivityStep {
+  activityId BigInt           @map("activity_id")
+  ordinal    Int
+  mode       LearningMode
+  // Reviewed instructional text or an exact exercise template revision.
+  instruction     String?
+  templateKey     String? @map("template_key")
+  templateVersion Int?    @map("template_version")
+  demands         LearningStepCompetency[]
+  activity   LearningActivity @relation(fields: [activityId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+
+  @@id([activityId, ordinal])
+  @@map("learning_activity_step")
+}
+
+model LearningActivityCompetency {
+  activityId   BigInt           @map("activity_id")
+  competencyId BigInt           @map("competency_id")
+  activity     LearningActivity @relation(fields: [activityId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  demands      LearningStepCompetency[]
+  competency   Competency       @relation(fields: [competencyId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+
+  @@id([activityId, competencyId])
+  @@index([competencyId])
+  @@map("learning_activity_competency")
+}
+
+model LearningActivitySection {
+  activityId BigInt           @map("activity_id")
+  sectionId  BigInt           @map("section_id")
+  activity   LearningActivity @relation(fields: [activityId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  section    ActivitySection  @relation(fields: [sectionId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+
+  @@id([activityId, sectionId])
+  @@index([sectionId])
+  @@map("learning_activity_section")
+}
+
+// Link each demand to a step and a competency of the same activity revision.
+model LearningStepCompetency {
+  activityId     BigInt                     @map("activity_id")
+  ordinal        Int
+  competencyId   BigInt                     @map("competency_id")
+  cognitiveLevel CognitiveLevel             @map("cognitive_level")
+  knowledgeType  KnowledgeType              @map("knowledge_type")
+  step           LearningActivityStep       @relation(fields: [activityId, ordinal], references: [activityId, ordinal], onDelete: Restrict, onUpdate: NoAction)
+  target         LearningActivityCompetency @relation(fields: [activityId, competencyId], references: [activityId, competencyId], onDelete: Restrict, onUpdate: NoAction)
+
+  @@id([activityId, ordinal, competencyId, cognitiveLevel, knowledgeType])
+  @@index([activityId, competencyId])
+  @@map("learning_step_competency")
+}
+
+enum ResponseConfidence {
+  CONFIDENT
+  UNCERTAIN
+}
+
+// One resumable run. A standalone drill need not have a learning activity.
+model PracticeAssessment {
+  id                 BigInt            @id @default(autoincrement())
+  personId           BigInt            @map("person_id")
+  person             Person            @relation(fields: [personId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  learningActivityId BigInt?           @map("learning_activity_id")
+  learningActivity   LearningActivity? @relation(fields: [learningActivityId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  startedAt          DateTime          @default(now()) @map("started_at") @db.Timestamptz(3)
+  completedAt        DateTime?         @map("completed_at") @db.Timestamptz(3)
+  items              PracticeItem[]
+
+  @@index([personId, startedAt])
+  @@map("practice_assessment")
+}
+
+// Persist the exact served content. One answerable target per item in the first slice.
+model PracticeItem {
+  id                  BigInt             @id @default(autoincrement())
+  assessmentId        BigInt             @map("assessment_id")
+  assessment          PracticeAssessment @relation(fields: [assessmentId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  ordinal             Int
+  mode                LearningMode
+  prompt              String
+  explanation         String?
+  templateKey         String             @map("template_key")
+  templateVersion     Int                @map("template_version")
+  generatorVersion    String?            @map("generator_version")
+  seed                String?
+  answerPolicyKey     String?            @map("answer_policy_key")
+  answerPolicyVersion Int?               @map("answer_policy_version")
+  schoolItemId        BigInt?            @map("school_item_id")
+  schoolItem          SchoolItem?        @relation(fields: [schoolItemId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  lexemeId            BigInt?            @map("lexeme_id")
+  lexeme              Lexeme?            @relation(fields: [lexemeId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  wordFormId          BigInt?            @map("word_form_id")
+  wordForm            WordForm?          @relation(fields: [lexemeId, wordFormId], references: [lexemeId, id], onDelete: Restrict, onUpdate: NoAction)
+  servedAt            DateTime?          @map("served_at") @db.Timestamptz(3)
+  hintsUsed           Int                @default(0) @map("hints_used")
+  acknowledgedAt      DateTime?          @map("acknowledged_at") @db.Timestamptz(3)
+  answers             PracticeAcceptedAnswer[]
+  demands             PracticeItemCompetency[]
+  response            PracticeResponse?
+
+  @@unique([assessmentId, ordinal])
+  @@map("practice_item")
+}
+
+model PracticeAcceptedAnswer {
+  itemId  BigInt       @map("item_id")
+  item    PracticeItem @relation(fields: [itemId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  ordinal Int
+  answer  String
+
+  @@id([itemId, ordinal])
+  @@map("practice_accepted_answer")
+}
+
+model PracticeItemCompetency {
+  itemId         BigInt         @map("item_id")
+  item           PracticeItem   @relation(fields: [itemId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  competencyId   BigInt         @map("competency_id")
+  competency     Competency     @relation(fields: [competencyId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  cognitiveLevel CognitiveLevel @map("cognitive_level")
+  knowledgeType  KnowledgeType  @map("knowledge_type")
+
+  @@id([itemId, competencyId, cognitiveLevel, knowledgeType])
+  @@index([competencyId])
+  @@map("practice_item_competency")
+}
+
+model PracticeResponse {
+  itemId          BigInt             @id @map("item_id")
+  item            PracticeItem       @relation(fields: [itemId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  answer          String?
+  unsure          Boolean
+  confidence      ResponseConfidence?
+  correct         Boolean?
+  submittedAt     DateTime           @default(now()) @map("submitted_at") @db.Timestamptz(3)
+  feedback        String?
+  feedbackShownAt DateTime?          @map("feedback_shown_at") @db.Timestamptz(3)
+
+  @@map("practice_response")
+}

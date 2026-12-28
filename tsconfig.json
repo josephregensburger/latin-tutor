@@ -10,6 +10,7 @@
     "skipLibCheck": true,
     "strict": true,
     "noEmit": true,
+    "allowImportingTsExtensions": true,
     "esModuleInterop": true,
     "module": "preserve",
     "moduleResolution": "bundler",
@@ -24,16 +25,17 @@
     ],
     "paths": {
       "@/*": [
-        "./*"
+        "./apps/api/*"
+      ],
+      "@/lib/*": [
+        "./lib/*"
       ]
     }
   },
   "include": [
-    "next-env.d.ts",
-    "**/*.ts",
-    "**/*.tsx",
-    ".next/types/**/*.ts",
-    ".next/dev/types/**/*.ts"
+    "lib/**/*.ts",
+    "prisma.config.ts",
+    "vitest.config.ts"
   ],
   "exclude": [
     "node_modules",

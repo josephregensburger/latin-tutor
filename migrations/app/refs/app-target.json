@@ -1,0 +1,8 @@
+{
+  "formatVersion": 1,
+  "hash": "48950ed2a766d1506391e5ebc33c8f1b15df6cf33a4cc7bd5a40971a94ab057c",
+  "invariants": [
+    "latin:plural-noun-citations-v1",
+    "lexeme:inherent-v2"
+  ]
+}

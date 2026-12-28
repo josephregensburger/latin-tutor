@@ -41,9 +41,9 @@ P0 = mandatory for a worthwhile verified release; P1 = preferred MVP scope if ti
 
 - [x] M1.1 Inspect project; document chosen stack, run commands, existing capabilities and actual inputs.
 - [x] M1.2 Establish TypeScript build, linter/test runner, environment sample (no secrets), local Docker Compose app + PostgreSQL, health check, README quick start and isolated test database.
-- [ ] M1.3 Reconcile curriculum and lexical Prisma draft with existing schema. Add Person and minimal assessment/session/item/response models. All assessment instances require personId; response ownership derives from assessment. Model confidence, assistance/mode and timestamps separately. Add appropriate indexes and constraints.
-- [ ] M1.4 Review pg_jsonschema companion SQL, validate schema with pinned Prisma CLI, migrate clean development DB including native SQL, and test that malformed feature bundles and duplicate identical analyses fail. No production migrations.
-- [ ] M1.5 Seed two development identities (Parent marked test; Student initially clean) and minimal explicitly labeled fixture content; implement owner-scoped assessment read/write service.
+- [x] M1.3 Reconcile curriculum and lexical Prisma draft with existing schema. Add Person and minimal assessment/session/item/response models. All assessment instances require personId; response ownership derives from assessment. Model confidence, assistance/mode and timestamps separately. Add appropriate indexes and constraints. Include shared [learning activities](decisions/005-learning-activities.md), ordered steps, competency links and optional school section links. Keep purpose, format and mode independent.
+- [x] M1.4 Review pg_jsonschema companion SQL, validate schema with pinned Prisma CLI, migrate clean development DB including native SQL, and test that malformed feature bundles and duplicate identical analyses fail. No production migrations.
+- [x] M1.5 Seed two development identities (Parent marked test; Student initially clean) and minimal explicitly labeled fixture content; implement owner-scoped assessment read/write service.
 
 **Gate M1:** documented clean local startup; migration and seed succeed, malformed JSONB rejected; smoke tests create/read assessment for correct person and reject cross-person access. No learner-facing data imported yet unless verified. If extension installation blocks DB work, flag it and continue pure morphology tests in isolation; do not call M1 complete.
 
@@ -67,15 +67,29 @@ P0 = mandatory for a worthwhile verified release; P1 = preferred MVP scope if ti
 - [ ] M3.2 Connect real lexical recall (both directions as appropriate to gloss policy), principal parts and word-form production/parsing supported by M2. Start with deterministic matching and documented accepted variants.
 - [ ] M3.3 Add a minimal practice/assessment session with item snapshots, response records, correct/incorrect/uncertain status, confidence, mode/assistance, timestamps and summary. On reload, previous completed responses remain visible, and pending session can resume. Persist authoritative state server-side so the same authenticated person can start on a phone and resume on an iPad or desktop, preserving served items, responses, and pending item state. Avoid double-submit duplicate rows, including across two devices.
 - [ ] M3.4 Smoke-test end to end as Parent with a separate clean Student history; verify persistence after app restart and deny cross-person requests.
-- [ ] M3.5 Implement guided feedback and independent practice; preserve mode distinctions. The other two modes may be finished at M5. Verify responsive phone, tablet and desktop viewport layouts; keyboard/touch controls, zoom/larger text, Latin/macron readability, feedback and uncertainty without hover or color-only cues. Test session continuation across two independent browser contexts with the same authenticated identity; distinguish viewport emulation from physical-device testing.
+- [ ] M3.5 Implement guided feedback and independent practice; preserve mode distinctions. The other two modes may be finished at M5. Verify responsive phone, tablet and desktop viewport layouts; keyboard/touch controls, zoom/larger text, Latin/macron readability, feedback and uncertainty without hover or color-only cues. Test session continuation across two independent browser contexts with the same authenticated identity; distinguish viewport emulation from physical-device testing. Use a reviewed lesson for targeted remediation and check independent transfer.
 
 - [ ] M3.6 Verify bounded early-quarter practice with reviewed prompts and independent answer keys. Use a test identity and scripted responses. Trace coverage to the homework PDF.
-  - 3-2-1 (p. 133) — present personal pronoun phrases and grade case and grammatical function.
-  - 3-3-2 (p. 135) — support guided translation in both directions and distinguish reflexive from non-reflexive reference in context. Include a separately reviewed possessive contrast.
-  - 3-4-3 (p. 137) — support English-to-Latin construction with subject, verb, object where present, and agreement checks.
+  - Quiz 3-2 — test reviewed vocabulary in both directions.
+  - Quiz 3-1 — decline and translate pronouns. Test Latin form to case and English translation, and English cue to case and Latin form. Grade the two components independently.
+  - HW 3-2-1 (p. 133) — apply both directions to reviewed pronoun phrases. Disambiguate prompts or accept verified alternatives.
   - Exercise correct, incorrect, alternate valid and unsure responses. Verify component-specific explanations, a targeted follow-up after a demonstrated error, and separate storage of correctness, confidence, uncertainty, assistance and timestamps. Withhold unsupported free-form judgments.
 
 **Gate M3 — first usable vertical slice.** Pass M3.6 and verify that the tutor serves reviewed vocabulary and morphology practice, provides feedback and a summary, restores history after restart and on a second authenticated device, and leaves other accounts unaffected. Demonstrate usable phone/tablet/desktop viewport layouts. If school material is missing, this is a clearly marked prototype using fixtures, not a school-aligned tutor. M6 mandatory safeguards must pass before any learner-facing release.
+
+### R2 follow-up outside the R1 gate
+
+#### [Lessons](design/lessons.md)
+
+- [ ] R2.L1 Review the Lesson contract, legacy sentence links and person-owned session storage. Test required phase order and version preservation.
+- [ ] R2.L2 Deliver step-by-step tutor demonstrations followed by student-led practice with rule-based guidance. Verify that the lesson works without a model.
+- [ ] R2.L3 Deliver fresh independent exercises. Verify that the API withholds assistance until submission and reports independent evidence separately.
+- [ ] R2.L4 Exercise all three phases end to end, including resume after restart, duplicate submissions, owner isolation and read-only Parent review.
+- [ ] R2.L5 Evaluate optional LLM guidance for Guided steps. Review privacy and fallback behavior before integration. Verify that Independent blocks model assistance.
+
+#### Sentence translation
+
+Sentence translation includes HW 3-3-2 (p. 135) guided translation in both directions, reflexive reference and a reviewed possessive contrast, plus HW 3-4-3 (p. 137) English-to-Latin construction and agreement checks. Review Parent's sentence-tree work before choosing a representation. At R2 planning, assess whether sentence analysis and translation checks warrant a dedicated service alongside the existing Latin NLP service. R1 requires no translation service or integration.
 
 ### M4 — Paradigms and understanding (P1; target Dec 31; 3–5 h)
 
@@ -84,8 +98,8 @@ P0 = mandatory for a worthwhile verified release; P1 = preferred MVP scope if ti
 - [ ] M4.1 Implement reusable paradigm UI with cell-level grading and feedback. On narrow screens, use logical sections, stacked rows or clearly labeled table scrolling regions as needed; retain labels, all supported cells and feedback. Test zoom and touch/keyboard input. Conjugation fixes tense/voice/mood and varies person/number; synopsis fixes person/number/voice/mood and varies tense; declension varies case/number with controlled gender where applicable.
 - [ ] M4.2 Populate a small verified subset of pronoun/noun declensions and verb paradigms, initially including forms appropriate to early Q3 and previously taught material. Six-tense synopsis is only enabled for verified supported verbs/voices. Validate ambiguous and per-cell results.
 - [ ] M4.3 Run the retained Experiment 01: five familiar human subject nouns × five suitable transitive verbs; attempt 25 paired combinations (max 50 target sentences), with shared context establishing a distinct antecedent where needed. Generate present-active singular reflexive vs non-reflexive pairs via deterministic realization and explicit semantic constraints. Retain seed/inputs/rejection reasons, manually review every accepted pair, report yield and findings. If all 25 cannot be reviewed now, only reviewed pairs are eligible for students; mark incomplete experiment honestly. Reject invalid/unclear/unreviewed pairs.
-- [ ] M4.4 Integrate at least one curated contrast (reflexive vs nonreflexive) with worked example, explicit distinction/diagnostic cue, near contrast and independent discrimination. If time remains, add possessive vs nonreflexive possessive and case/function. Use validated existing contrast catalog and review.
-- [ ] M4.5 Extend M3.6 with one or two additional curated structured phrase/sentence-parsing or constrained translation tasks; grade only objectively supported components. Do not pretend deterministic matching can grade arbitrary translation.
+- [ ] M4.4 Integrate at least one curated contrast (reflexive vs nonreflexive) with worked example, explicit distinction/diagnostic cue, near contrast and independent discrimination. If time remains, add possessive vs nonreflexive possessive and case/function. Use validated existing contrast catalog and review. Support a structured exploration without requiring a scheduled assignment.
+- [ ] M4.5 Extend M3.6 with one or two additional curated parsing tasks or word and phrase translation drills; grade only objectively supported components. Do not pretend deterministic matching can grade arbitrary translation.
 
 **Gate M4:** verified paradigm cells independently assessed, at least one contrast taught and tested in unambiguous context, reviewed pairs only, documented test results. Record experiment findings and any schema changes required; defer ontology/corpus expansion.
 
@@ -95,7 +109,7 @@ P0 = mandatory for a worthwhile verified release; P1 = preferred MVP scope if ti
 
 - [ ] M5.1 Seed the source-backed third-quarter schedule and activity metadata from supplied syllabus/homework/quiz materials. Prioritize the first 10 instructional days and verified relevant lists; record import completeness. Ensure quiz 3-2/3-3 share page-147 list and distinguish day versus assignment number.
 - [ ] M5.2 Map activity sections to drill types and competencies using source-backed task demands; store Bloom and knowledge dimensions independently. Distinguish quiz study specifications from actual homework prompts. Implement no fabricated assessment questions.
-- [ ] M5.3 Add practice selector by instructional day / upcoming quiz / homework concept. Do not introduce unlearned material unless explicit preview. Support separate recall-focused and conceptual practice; selected items still share engine and persistence.
+- [ ] M5.3 Add practice selector by instructional day / upcoming quiz / homework concept. Do not introduce unlearned material unless explicit preview. Support separate recall-focused and conceptual practice; selected items still share engine and persistence. Use reviewed prerequisites and person-scoped evidence for deterministic recommendations. Keep unassessed skills distinct from demonstrated gaps.
 - [ ] M5.4 Complete four modes in narrow form: Learn (worked examples, explanations), Guided (hints and scaffolding), Independent (no hints before response; feedback after response), Exam (no hints; feedback when complete). Track assistance independent of correctness. Do not infer unassisted proficiency from guided success.
 - [ ] M5.5 Offer selectable brief mobile sessions (e.g. 3–5 minutes, not timed) as well as a mixed session (around 20 minutes, not a timer): 5 recall items, 5 morphology items, one paradigm, 4 discrimination items, 1–2 supported guided/context tasks. If any exercise family is unsupported, use eligible substitutes and report missing coverage; no fake completeness. Keep basic selection straightforward; sophisticated adaptive algorithms are deferred.
 

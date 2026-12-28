@@ -25,6 +25,14 @@ Parent is the project owner and acceptance reviewer. Follow his latest explicit 
 - Validate inputs at system boundaries. Handle unsupported or ambiguous cases explicitly. Never fabricate valid-looking data to suppress an error.
 - Keep commits small and reversible. Do not overwrite unrelated user changes, rewrite Git history, or create commits unless requested or authorized by the current workflow.
 
+### Readability and formatting
+
+- Apply the repository Prettier configuration to new and edited TypeScript and TSX across the project. Use an 88-column target, two-space indentation, double quotes, semicolons and trailing commas. Expand complex objects and test fixtures across lines so related fields are easy to scan.
+- Prefer descriptive names over single-letter abbreviations. Extract named functions for complex validation rules and use intermediate variables to clarify nested expressions.
+- Separate logical steps with blank lines. Explain the intent behind non-obvious domain decisions in comments.
+- Give each test a descriptive name. Include the behavior or failure condition in each parameterized case so failures make sense without looking up a row number.
+- Run `npm run lint` for ESLint and formatting checks. Automated Prettier checks and `npm run format` currently cover `lib/contracts`. Elsewhere, use the installed Prettier on the edited files or ranges. Keep unrelated formatting changes out of functional edits.
+
 ## 4. Data architecture — committed constraints
 
 - Use one PostgreSQL database. Shared lexicon, morphology, curriculum, competency definitions and exercise templates are not duplicated per user.

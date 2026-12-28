@@ -1,0 +1,10 @@
+{
+  "formatVersion": 1,
+  "from": "29288d64596b3940ef7868e475e3d94e001c94b5b788593fcd65e7e541eed5db",
+  "to": "29288d64596b3940ef7868e475e3d94e001c94b5b788593fcd65e7e541eed5db",
+  "providedInvariants": [
+    "lexeme:inherent-v2"
+  ],
+  "createdAt": "2026-12-27T20:20:09.435Z",
+  "migrationHash": "ce337e75630ac0d244fc5e05b969340b7adce2fa474ef7d2fb3e50ada57348c8"
+}

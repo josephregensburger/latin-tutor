@@ -1,0 +1,1049 @@
+[
+  {
+    "id": "createNativeEnumType.LexicalGlossReviewStatus",
+    "label": "Create enum type \"LexicalGlossReviewStatus\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "type",
+        "name": "LexicalGlossReviewStatus"
+      }
+    },
+    "precheck": [],
+    "execute": [
+      {
+        "description": "create enum type \"LexicalGlossReviewStatus\"",
+        "sql": "CREATE TYPE \"public\".\"LexicalGlossReviewStatus\" AS ENUM ('PENDING', 'APPROVED', 'REJECTED')",
+        "params": []
+      }
+    ],
+    "postcheck": []
+  },
+  {
+    "id": "table.curriculum_list_member_gloss",
+    "label": "Create table \"curriculum_list_member_gloss\"",
+    "summary": "Creates table \"curriculum_list_member_gloss\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "curriculum_list_member_gloss"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"curriculum_list_member_gloss\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"curriculum_list_member_gloss\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"curriculum_list_member_gloss\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"curriculum_list_member_gloss\"",
+        "sql": "CREATE TABLE \"public\".\"curriculum_list_member_gloss\" (\n  \"gloss_id\" int8 NOT NULL,\n  \"list_id\" int8 NOT NULL,\n  \"ordinal\" int4 NOT NULL,\n  \"sense_id\" int8 NOT NULL,\n  PRIMARY KEY (\"list_id\", \"ordinal\", \"sense_id\", \"gloss_id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"curriculum_list_member_gloss\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"curriculum_list_member_gloss\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"curriculum_list_member_gloss\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.lexical_gloss",
+    "label": "Create table \"lexical_gloss\"",
+    "summary": "Creates table \"lexical_gloss\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "lexical_gloss"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"lexical_gloss\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"lexical_gloss\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"lexical_gloss\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"lexical_gloss\"",
+        "sql": "CREATE TABLE \"public\".\"lexical_gloss\" (\n  \"gloss\" text NOT NULL,\n  \"id\" BIGSERIAL NOT NULL,\n  \"language_code\" text NOT NULL,\n  \"review_status\" \"LexicalGlossReviewStatus\" DEFAULT 'PENDING'::\"LexicalGlossReviewStatus\" NOT NULL,\n  \"sense_id\" int8 NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"lexical_gloss\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"lexical_gloss\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"lexical_gloss\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.lexical_gloss_source",
+    "label": "Create table \"lexical_gloss_source\"",
+    "summary": "Creates table \"lexical_gloss_source\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "lexical_gloss_source"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"lexical_gloss_source\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"lexical_gloss_source\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"lexical_gloss_source\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"lexical_gloss_source\"",
+        "sql": "CREATE TABLE \"public\".\"lexical_gloss_source\" (\n  \"gloss_id\" int8 NOT NULL,\n  \"id\" BIGSERIAL NOT NULL,\n  \"source_document_id\" int8,\n  \"source_reference\" text NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"lexical_gloss_source\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"lexical_gloss_source\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"lexical_gloss_source\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.lexical_sense_source",
+    "label": "Create table \"lexical_sense_source\"",
+    "summary": "Creates table \"lexical_sense_source\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "lexical_sense_source"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"lexical_sense_source\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"lexical_sense_source\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"lexical_sense_source\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"lexical_sense_source\"",
+        "sql": "CREATE TABLE \"public\".\"lexical_sense_source\" (\n  \"id\" BIGSERIAL NOT NULL,\n  \"sense_id\" int8 NOT NULL,\n  \"source_document_id\" int8,\n  \"source_reference\" text NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"lexical_sense_source\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"lexical_sense_source\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"lexical_sense_source\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "column.public.lexical_sense.label",
+    "label": "Add column \"label\" to \"lexical_sense\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "label",
+        "table": "lexical_sense"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"label\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "lexical_sense",
+          "label"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"label\" on \"lexical_sense\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"label\"",
+        "sql": "ALTER TABLE \"public\".\"lexical_sense\" ADD COLUMN \"label\" text"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"label\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "lexical_sense",
+          "label"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"label\" on \"lexical_sense\""
+        }
+      },
+      {
+        "description": "verify column \"label\" has type \"text\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "lexical_sense",
+          "label",
+          "text"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "alterNullability.dropNotNull.lexical_sense.gloss",
+    "label": "Drop NOT NULL on \"lexical_sense\".\"gloss\"",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "gloss",
+        "table": "lexical_sense"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"gloss\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "lexical_sense",
+          "gloss"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"gloss\" on \"lexical_sense\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "drop NOT NULL on \"gloss\"",
+        "sql": "ALTER TABLE \"public\".\"lexical_sense\" ALTER COLUMN \"gloss\" DROP NOT NULL"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"gloss\" is nullable",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3 AND \"is_nullable\" = $4)) AS \"result\"",
+        "params": [
+          "public",
+          "lexical_sense",
+          "gloss",
+          "YES"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "alterNullability.dropNotNull.lexical_sense.source_reference",
+    "label": "Drop NOT NULL on \"lexical_sense\".\"source_reference\"",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "source_reference",
+        "table": "lexical_sense"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"source_reference\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "lexical_sense",
+          "source_reference"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"source_reference\" on \"lexical_sense\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "drop NOT NULL on \"source_reference\"",
+        "sql": "ALTER TABLE \"public\".\"lexical_sense\" ALTER COLUMN \"source_reference\" DROP NOT NULL"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"source_reference\" is nullable",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3 AND \"is_nullable\" = $4)) AS \"result\"",
+        "params": [
+          "public",
+          "lexical_sense",
+          "source_reference",
+          "YES"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.curriculum_list_member_gloss.curriculum_list_member_gloss_sense_id_gloss_id_idx",
+    "label": "Create index \"curriculum_list_member_gloss_sense_id_gloss_id_idx\" on \"curriculum_list_member_gloss\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "curriculum_list_member_gloss_sense_id_gloss_id_idx",
+        "table": "curriculum_list_member_gloss"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"curriculum_list_member_gloss_sense_id_gloss_id_idx\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"curriculum_list_member_gloss_sense_id_gloss_id_idx\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"curriculum_list_member_gloss_sense_id_gloss_id_idx\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"curriculum_list_member_gloss_sense_id_gloss_id_idx\"",
+        "sql": "CREATE INDEX \"curriculum_list_member_gloss_sense_id_gloss_id_idx\" ON \"public\".\"curriculum_list_member_gloss\" (\"sense_id\", \"gloss_id\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"curriculum_list_member_gloss_sense_id_gloss_id_idx\" exists on \"curriculum_list_member_gloss\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"curriculum_list_member_gloss_sense_id_gloss_id_idx\"",
+          "i",
+          "I",
+          "\"public\".\"curriculum_list_member_gloss\"",
+          "btree",
+          "[\"sense_id\",\"gloss_id\"]",
+          "[0,0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.lexical_gloss.lexical_gloss_sense_id_id_key",
+    "label": "Create index \"lexical_gloss_sense_id_id_key\" on \"lexical_gloss\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "lexical_gloss_sense_id_id_key",
+        "table": "lexical_gloss"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"lexical_gloss_sense_id_id_key\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"lexical_gloss_sense_id_id_key\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"lexical_gloss_sense_id_id_key\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"lexical_gloss_sense_id_id_key\"",
+        "sql": "CREATE UNIQUE INDEX \"lexical_gloss_sense_id_id_key\" ON \"public\".\"lexical_gloss\" (\"sense_id\", \"id\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"lexical_gloss_sense_id_id_key\" exists on \"lexical_gloss\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND \"i\".\"indisunique\" AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"lexical_gloss_sense_id_id_key\"",
+          "i",
+          "I",
+          "\"public\".\"lexical_gloss\"",
+          "btree",
+          "[\"sense_id\",\"id\"]",
+          "[0,0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.lexical_gloss.lexical_gloss_sense_id_language_code_gloss_key",
+    "label": "Create index \"lexical_gloss_sense_id_language_code_gloss_key\" on \"lexical_gloss\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "lexical_gloss_sense_id_language_code_gloss_key",
+        "table": "lexical_gloss"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"lexical_gloss_sense_id_language_code_gloss_key\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"lexical_gloss_sense_id_language_code_gloss_key\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"lexical_gloss_sense_id_language_code_gloss_key\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"lexical_gloss_sense_id_language_code_gloss_key\"",
+        "sql": "CREATE UNIQUE INDEX \"lexical_gloss_sense_id_language_code_gloss_key\" ON \"public\".\"lexical_gloss\" (\"sense_id\", \"language_code\", \"gloss\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"lexical_gloss_sense_id_language_code_gloss_key\" exists on \"lexical_gloss\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND \"i\".\"indisunique\" AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"lexical_gloss_sense_id_language_code_gloss_key\"",
+          "i",
+          "I",
+          "\"public\".\"lexical_gloss\"",
+          "btree",
+          "[\"sense_id\",\"language_code\",\"gloss\"]",
+          "[0,0,0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.lexical_gloss_source.lexical_gloss_attestation_key",
+    "label": "Create index \"lexical_gloss_attestation_key\" on \"lexical_gloss_source\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "lexical_gloss_attestation_key",
+        "table": "lexical_gloss_source"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"lexical_gloss_attestation_key\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"lexical_gloss_attestation_key\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"lexical_gloss_attestation_key\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"lexical_gloss_attestation_key\"",
+        "sql": "CREATE UNIQUE INDEX \"lexical_gloss_attestation_key\" ON \"public\".\"lexical_gloss_source\" (\"gloss_id\", \"source_document_id\", \"source_reference\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"lexical_gloss_attestation_key\" exists on \"lexical_gloss_source\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND \"i\".\"indisunique\" AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"lexical_gloss_attestation_key\"",
+          "i",
+          "I",
+          "\"public\".\"lexical_gloss_source\"",
+          "btree",
+          "[\"gloss_id\",\"source_document_id\",\"source_reference\"]",
+          "[0,0,0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.lexical_sense_source.lexical_sense_attestation_key",
+    "label": "Create index \"lexical_sense_attestation_key\" on \"lexical_sense_source\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "lexical_sense_attestation_key",
+        "table": "lexical_sense_source"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"lexical_sense_attestation_key\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"lexical_sense_attestation_key\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"lexical_sense_attestation_key\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"lexical_sense_attestation_key\"",
+        "sql": "CREATE UNIQUE INDEX \"lexical_sense_attestation_key\" ON \"public\".\"lexical_sense_source\" (\"sense_id\", \"source_document_id\", \"source_reference\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"lexical_sense_attestation_key\" exists on \"lexical_sense_source\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND \"i\".\"indisunique\" AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"lexical_sense_attestation_key\"",
+          "i",
+          "I",
+          "\"public\".\"lexical_sense_source\"",
+          "btree",
+          "[\"sense_id\",\"source_document_id\",\"source_reference\"]",
+          "[0,0,0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.curriculum_list_member_gloss.member_gloss_selection_fk",
+    "label": "Add foreign key \"member_gloss_selection_fk\" on \"curriculum_list_member_gloss\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "member_gloss_selection_fk",
+        "table": "curriculum_list_member_gloss"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"member_gloss_selection_fk\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "member_gloss_selection_fk",
+          "public",
+          "\"public\".\"curriculum_list_member_gloss\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"member_gloss_selection_fk\" on \"curriculum_list_member_gloss\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"member_gloss_selection_fk\"",
+        "sql": "ALTER TABLE \"public\".\"curriculum_list_member_gloss\"\nADD CONSTRAINT \"member_gloss_selection_fk\"\nFOREIGN KEY (\"list_id\", \"ordinal\", \"sense_id\")\nREFERENCES \"public\".\"curriculum_list_member_sense\" (\"list_id\", \"ordinal\", \"sense_id\")\nON DELETE RESTRICT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"member_gloss_selection_fk\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "member_gloss_selection_fk",
+          "public",
+          "\"public\".\"curriculum_list_member_gloss\"",
+          "f",
+          "[\"list_id\",\"ordinal\",\"sense_id\"]",
+          "\"public\".\"curriculum_list_member_sense\"",
+          "[\"list_id\",\"ordinal\",\"sense_id\"]",
+          "r",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.curriculum_list_member_gloss.member_gloss_sense_fk",
+    "label": "Add foreign key \"member_gloss_sense_fk\" on \"curriculum_list_member_gloss\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "member_gloss_sense_fk",
+        "table": "curriculum_list_member_gloss"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"member_gloss_sense_fk\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "member_gloss_sense_fk",
+          "public",
+          "\"public\".\"curriculum_list_member_gloss\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"member_gloss_sense_fk\" on \"curriculum_list_member_gloss\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"member_gloss_sense_fk\"",
+        "sql": "ALTER TABLE \"public\".\"curriculum_list_member_gloss\"\nADD CONSTRAINT \"member_gloss_sense_fk\"\nFOREIGN KEY (\"sense_id\", \"gloss_id\")\nREFERENCES \"public\".\"lexical_gloss\" (\"sense_id\", \"id\")\nON DELETE RESTRICT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"member_gloss_sense_fk\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "member_gloss_sense_fk",
+          "public",
+          "\"public\".\"curriculum_list_member_gloss\"",
+          "f",
+          "[\"sense_id\",\"gloss_id\"]",
+          "\"public\".\"lexical_gloss\"",
+          "[\"sense_id\",\"id\"]",
+          "r",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.lexical_gloss.lexical_gloss_sense_id_fkey",
+    "label": "Add foreign key \"lexical_gloss_sense_id_fkey\" on \"lexical_gloss\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "lexical_gloss_sense_id_fkey",
+        "table": "lexical_gloss"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"lexical_gloss_sense_id_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "lexical_gloss_sense_id_fkey",
+          "public",
+          "\"public\".\"lexical_gloss\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"lexical_gloss_sense_id_fkey\" on \"lexical_gloss\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"lexical_gloss_sense_id_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"lexical_gloss\"\nADD CONSTRAINT \"lexical_gloss_sense_id_fkey\"\nFOREIGN KEY (\"sense_id\")\nREFERENCES \"public\".\"lexical_sense\" (\"id\")\nON DELETE RESTRICT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"lexical_gloss_sense_id_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "lexical_gloss_sense_id_fkey",
+          "public",
+          "\"public\".\"lexical_gloss\"",
+          "f",
+          "[\"sense_id\"]",
+          "\"public\".\"lexical_sense\"",
+          "[\"id\"]",
+          "r",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.lexical_gloss_source.lexical_gloss_source_gloss_id_fkey",
+    "label": "Add foreign key \"lexical_gloss_source_gloss_id_fkey\" on \"lexical_gloss_source\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "lexical_gloss_source_gloss_id_fkey",
+        "table": "lexical_gloss_source"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"lexical_gloss_source_gloss_id_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "lexical_gloss_source_gloss_id_fkey",
+          "public",
+          "\"public\".\"lexical_gloss_source\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"lexical_gloss_source_gloss_id_fkey\" on \"lexical_gloss_source\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"lexical_gloss_source_gloss_id_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"lexical_gloss_source\"\nADD CONSTRAINT \"lexical_gloss_source_gloss_id_fkey\"\nFOREIGN KEY (\"gloss_id\")\nREFERENCES \"public\".\"lexical_gloss\" (\"id\")\nON DELETE RESTRICT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"lexical_gloss_source_gloss_id_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "lexical_gloss_source_gloss_id_fkey",
+          "public",
+          "\"public\".\"lexical_gloss_source\"",
+          "f",
+          "[\"gloss_id\"]",
+          "\"public\".\"lexical_gloss\"",
+          "[\"id\"]",
+          "r",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.lexical_gloss_source.lexical_gloss_source_source_document_id_fkey",
+    "label": "Add foreign key \"lexical_gloss_source_source_document_id_fkey\" on \"lexical_gloss_source\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "lexical_gloss_source_source_document_id_fkey",
+        "table": "lexical_gloss_source"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"lexical_gloss_source_source_document_id_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "lexical_gloss_source_source_document_id_fkey",
+          "public",
+          "\"public\".\"lexical_gloss_source\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"lexical_gloss_source_source_document_id_fkey\" on \"lexical_gloss_source\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"lexical_gloss_source_source_document_id_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"lexical_gloss_source\"\nADD CONSTRAINT \"lexical_gloss_source_source_document_id_fkey\"\nFOREIGN KEY (\"source_document_id\")\nREFERENCES \"public\".\"source_document\" (\"id\")\nON DELETE RESTRICT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"lexical_gloss_source_source_document_id_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "lexical_gloss_source_source_document_id_fkey",
+          "public",
+          "\"public\".\"lexical_gloss_source\"",
+          "f",
+          "[\"source_document_id\"]",
+          "\"public\".\"source_document\"",
+          "[\"id\"]",
+          "r",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.lexical_sense_source.lexical_sense_source_sense_id_fkey",
+    "label": "Add foreign key \"lexical_sense_source_sense_id_fkey\" on \"lexical_sense_source\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "lexical_sense_source_sense_id_fkey",
+        "table": "lexical_sense_source"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"lexical_sense_source_sense_id_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "lexical_sense_source_sense_id_fkey",
+          "public",
+          "\"public\".\"lexical_sense_source\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"lexical_sense_source_sense_id_fkey\" on \"lexical_sense_source\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"lexical_sense_source_sense_id_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"lexical_sense_source\"\nADD CONSTRAINT \"lexical_sense_source_sense_id_fkey\"\nFOREIGN KEY (\"sense_id\")\nREFERENCES \"public\".\"lexical_sense\" (\"id\")\nON DELETE RESTRICT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"lexical_sense_source_sense_id_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "lexical_sense_source_sense_id_fkey",
+          "public",
+          "\"public\".\"lexical_sense_source\"",
+          "f",
+          "[\"sense_id\"]",
+          "\"public\".\"lexical_sense\"",
+          "[\"id\"]",
+          "r",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.lexical_sense_source.lexical_sense_source_source_document_id_fkey",
+    "label": "Add foreign key \"lexical_sense_source_source_document_id_fkey\" on \"lexical_sense_source\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "lexical_sense_source_source_document_id_fkey",
+        "table": "lexical_sense_source"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"lexical_sense_source_source_document_id_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "lexical_sense_source_source_document_id_fkey",
+          "public",
+          "\"public\".\"lexical_sense_source\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"lexical_sense_source_source_document_id_fkey\" on \"lexical_sense_source\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"lexical_sense_source_source_document_id_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"lexical_sense_source\"\nADD CONSTRAINT \"lexical_sense_source_source_document_id_fkey\"\nFOREIGN KEY (\"source_document_id\")\nREFERENCES \"public\".\"source_document\" (\"id\")\nON DELETE RESTRICT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"lexical_sense_source_source_document_id_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "lexical_sense_source_source_document_id_fkey",
+          "public",
+          "\"public\".\"lexical_sense_source\"",
+          "f",
+          "[\"source_document_id\"]",
+          "\"public\".\"source_document\"",
+          "[\"id\"]",
+          "r",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lexical.gloss.attestations.v1",
+    "label": "Preserve translations and their independent evidence",
+    "operationClass": "data",
+    "target": {
+      "id": "postgres"
+    },
+    "precheck": [
+      {
+        "description": "Legacy translations have citations",
+        "sql": "SELECT NOT EXISTS (SELECT FROM public.lexical_sense WHERE gloss IS NOT NULL AND source_reference IS NULL) AS result"
+      }
+    ],
+    "execute": [
+      {
+        "description": "Require nonblank labels when present",
+        "sql": "ALTER TABLE public.lexical_sense ADD CONSTRAINT sense_label_nonblank CHECK (label ~ '[^[:space:]]')"
+      },
+      {
+        "description": "Require a gloss and language",
+        "sql": "ALTER TABLE public.lexical_gloss ADD CONSTRAINT gloss_text_language_chk\n            CHECK (gloss ~ '[^[:space:]]' AND language_code ~ '^[a-z]{2,3}(-[a-z0-9]+)*$')"
+      },
+      {
+        "description": "Validate sense attestations",
+        "sql": "ALTER TABLE public.lexical_sense_source ADD CONSTRAINT sense_citation_nonblank\n            CHECK (source_reference ~ '[^[:space:]]')"
+      },
+      {
+        "description": "Uniquely identify unregistered sense citations",
+        "sql": "CREATE UNIQUE INDEX sense_unregistered_citation_idx ON public.lexical_sense_source\n            (sense_id, source_reference) WHERE source_document_id IS NULL"
+      },
+      {
+        "description": "Validate gloss attestations",
+        "sql": "ALTER TABLE public.lexical_gloss_source ADD CONSTRAINT gloss_citation_nonblank\n            CHECK (source_reference ~ '[^[:space:]]')"
+      },
+      {
+        "description": "Uniquely identify unregistered gloss citations",
+        "sql": "CREATE UNIQUE INDEX gloss_unregistered_citation_idx ON public.lexical_gloss_source\n            (gloss_id, source_reference) WHERE source_document_id IS NULL"
+      },
+      {
+        "description": "Preserve earlier sense references",
+        "sql": "INSERT INTO public.lexical_sense_source(sense_id, source_reference)\n            SELECT id, source_reference FROM public.lexical_sense WHERE source_reference IS NOT NULL"
+      },
+      {
+        "description": "Keep legacy translations pending until their language and approval are verified",
+        "sql": "INSERT INTO public.lexical_gloss(sense_id, language_code, gloss)\n            SELECT id, 'und', gloss FROM public.lexical_sense WHERE gloss IS NOT NULL"
+      },
+      {
+        "description": "Preserve translation provenance",
+        "sql": "INSERT INTO public.lexical_gloss_source(gloss_id, source_reference)\n            SELECT g.id, s.source_reference FROM public.lexical_sense s\n            JOIN public.lexical_gloss g ON g.sense_id = s.id AND g.gloss = s.gloss AND g.language_code = 'und'\n            WHERE s.source_reference IS NOT NULL"
+      },
+      {
+        "description": "Keep legacy columns read-only for rollback",
+        "sql": "CREATE FUNCTION public.protect_legacy_sense_fields() RETURNS trigger LANGUAGE plpgsql AS $$\n            BEGIN\n              IF NEW.gloss IS DISTINCT FROM OLD.gloss OR NEW.source_reference IS DISTINCT FROM OLD.source_reference THEN\n                RAISE EXCEPTION 'Use lexical_gloss and source attestations' USING ERRCODE = '23514';\n              END IF;\n              RETURN NEW;\n            END $$"
+      },
+      {
+        "description": "Protect archived values",
+        "sql": "CREATE TRIGGER protect_legacy_sense_fields BEFORE INSERT OR UPDATE OF gloss, source_reference\n            ON public.lexical_sense FOR EACH ROW EXECUTE FUNCTION public.protect_legacy_sense_fields()"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "Archived columns protected after copying",
+        "sql": "SELECT EXISTS (SELECT FROM pg_trigger WHERE tgrelid='public.lexical_sense'::regclass AND tgname='protect_legacy_sense_fields') AS result"
+      }
+    ]
+  }
+]

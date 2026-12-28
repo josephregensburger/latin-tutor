@@ -1,0 +1,522 @@
+[
+  {
+    "id": "createNativeEnumType.CognitiveLevel",
+    "label": "Create enum type \"CognitiveLevel\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "type",
+        "name": "CognitiveLevel"
+      }
+    },
+    "precheck": [],
+    "execute": [
+      {
+        "description": "create enum type \"CognitiveLevel\"",
+        "sql": "CREATE TYPE \"public\".\"CognitiveLevel\" AS ENUM ('REMEMBER', 'UNDERSTAND', 'APPLY', 'ANALYZE', 'EVALUATE', 'CREATE')",
+        "params": []
+      }
+    ],
+    "postcheck": []
+  },
+  {
+    "id": "createNativeEnumType.KnowledgeType",
+    "label": "Create enum type \"KnowledgeType\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "type",
+        "name": "KnowledgeType"
+      }
+    },
+    "precheck": [],
+    "execute": [
+      {
+        "description": "create enum type \"KnowledgeType\"",
+        "sql": "CREATE TYPE \"public\".\"KnowledgeType\" AS ENUM ('FACTUAL', 'CONCEPTUAL', 'PROCEDURAL', 'METACOGNITIVE')",
+        "params": []
+      }
+    ],
+    "postcheck": []
+  },
+  {
+    "id": "table.competency",
+    "label": "Create table \"competency\"",
+    "summary": "Creates table \"competency\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "competency"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"competency\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"competency\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"competency\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"competency\"",
+        "sql": "CREATE TABLE \"public\".\"competency\" (\n  \"competency_key\" text NOT NULL,\n  \"description\" text,\n  \"id\" BIGSERIAL NOT NULL,\n  \"language_code\" text NOT NULL,\n  \"title\" text NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"competency\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"competency\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"competency\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.section_competency",
+    "label": "Create table \"section_competency\"",
+    "summary": "Creates table \"section_competency\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "section_competency"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"section_competency\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"section_competency\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"section_competency\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"section_competency\"",
+        "sql": "CREATE TABLE \"public\".\"section_competency\" (\n  \"cognitive_level\" \"CognitiveLevel\" NOT NULL,\n  \"competency_id\" int8 NOT NULL,\n  \"course_run_id\" int8 NOT NULL,\n  \"knowledge_type\" \"KnowledgeType\" NOT NULL,\n  \"language_code\" text NOT NULL,\n  \"section_id\" int8 NOT NULL,\n  PRIMARY KEY (\"section_id\", \"competency_id\", \"cognitive_level\", \"knowledge_type\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"section_competency\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"section_competency\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"section_competency\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "index.competency.competency_competency_key_key",
+    "label": "Create index \"competency_competency_key_key\" on \"competency\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "competency_competency_key_key",
+        "table": "competency"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"competency_competency_key_key\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"competency_competency_key_key\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"competency_competency_key_key\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"competency_competency_key_key\"",
+        "sql": "CREATE UNIQUE INDEX \"competency_competency_key_key\" ON \"public\".\"competency\" (\"competency_key\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"competency_competency_key_key\" exists on \"competency\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND \"i\".\"indisunique\" AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"competency_competency_key_key\"",
+          "i",
+          "I",
+          "\"public\".\"competency\"",
+          "btree",
+          "[\"competency_key\"]",
+          "[0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.competency.competency_id_language_code_key",
+    "label": "Create index \"competency_id_language_code_key\" on \"competency\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "competency_id_language_code_key",
+        "table": "competency"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"competency_id_language_code_key\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"competency_id_language_code_key\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"competency_id_language_code_key\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"competency_id_language_code_key\"",
+        "sql": "CREATE UNIQUE INDEX \"competency_id_language_code_key\" ON \"public\".\"competency\" (\"id\", \"language_code\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"competency_id_language_code_key\" exists on \"competency\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND \"i\".\"indisunique\" AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"competency_id_language_code_key\"",
+          "i",
+          "I",
+          "\"public\".\"competency\"",
+          "btree",
+          "[\"id\",\"language_code\"]",
+          "[0,0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.section_competency.section_competency_competency_id_idx",
+    "label": "Create index \"section_competency_competency_id_idx\" on \"section_competency\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "section_competency_competency_id_idx",
+        "table": "section_competency"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"section_competency_competency_id_idx\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"section_competency_competency_id_idx\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"section_competency_competency_id_idx\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"section_competency_competency_id_idx\"",
+        "sql": "CREATE INDEX \"section_competency_competency_id_idx\" ON \"public\".\"section_competency\" (\"competency_id\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"section_competency_competency_id_idx\" exists on \"section_competency\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"section_competency_competency_id_idx\"",
+          "i",
+          "I",
+          "\"public\".\"section_competency\"",
+          "btree",
+          "[\"competency_id\"]",
+          "[0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.section_competency.section_competency_course_run_id_idx",
+    "label": "Create index \"section_competency_course_run_id_idx\" on \"section_competency\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "section_competency_course_run_id_idx",
+        "table": "section_competency"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"section_competency_course_run_id_idx\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"section_competency_course_run_id_idx\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"section_competency_course_run_id_idx\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"section_competency_course_run_id_idx\"",
+        "sql": "CREATE INDEX \"section_competency_course_run_id_idx\" ON \"public\".\"section_competency\" (\"course_run_id\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"section_competency_course_run_id_idx\" exists on \"section_competency\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"section_competency_course_run_id_idx\"",
+          "i",
+          "I",
+          "\"public\".\"section_competency\"",
+          "btree",
+          "[\"course_run_id\"]",
+          "[0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.section_competency.section_competency_competency_id_language_code_fkey",
+    "label": "Add foreign key \"section_competency_competency_id_language_code_fkey\" on \"section_competency\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "section_competency_competency_id_language_code_fkey",
+        "table": "section_competency"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"section_competency_competency_id_language_code_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "section_competency_competency_id_language_code_fkey",
+          "public",
+          "\"public\".\"section_competency\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"section_competency_competency_id_language_code_fkey\" on \"section_competency\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"section_competency_competency_id_language_code_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"section_competency\"\nADD CONSTRAINT \"section_competency_competency_id_language_code_fkey\"\nFOREIGN KEY (\"competency_id\", \"language_code\")\nREFERENCES \"public\".\"competency\" (\"id\", \"language_code\")\nON DELETE RESTRICT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"section_competency_competency_id_language_code_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "section_competency_competency_id_language_code_fkey",
+          "public",
+          "\"public\".\"section_competency\"",
+          "f",
+          "[\"competency_id\",\"language_code\"]",
+          "\"public\".\"competency\"",
+          "[\"id\",\"language_code\"]",
+          "r",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.section_competency.section_competency_course_run_id_language_code_fkey",
+    "label": "Add foreign key \"section_competency_course_run_id_language_code_fkey\" on \"section_competency\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "section_competency_course_run_id_language_code_fkey",
+        "table": "section_competency"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"section_competency_course_run_id_language_code_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "section_competency_course_run_id_language_code_fkey",
+          "public",
+          "\"public\".\"section_competency\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"section_competency_course_run_id_language_code_fkey\" on \"section_competency\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"section_competency_course_run_id_language_code_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"section_competency\"\nADD CONSTRAINT \"section_competency_course_run_id_language_code_fkey\"\nFOREIGN KEY (\"course_run_id\", \"language_code\")\nREFERENCES \"public\".\"course_run\" (\"id\", \"language_code\")\nON DELETE RESTRICT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"section_competency_course_run_id_language_code_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "section_competency_course_run_id_language_code_fkey",
+          "public",
+          "\"public\".\"section_competency\"",
+          "f",
+          "[\"course_run_id\",\"language_code\"]",
+          "\"public\".\"course_run\"",
+          "[\"id\",\"language_code\"]",
+          "r",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.section_competency.section_competency_section_id_course_run_id_fkey",
+    "label": "Add foreign key \"section_competency_section_id_course_run_id_fkey\" on \"section_competency\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "section_competency_section_id_course_run_id_fkey",
+        "table": "section_competency"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"section_competency_section_id_course_run_id_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "section_competency_section_id_course_run_id_fkey",
+          "public",
+          "\"public\".\"section_competency\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"section_competency_section_id_course_run_id_fkey\" on \"section_competency\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"section_competency_section_id_course_run_id_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"section_competency\"\nADD CONSTRAINT \"section_competency_section_id_course_run_id_fkey\"\nFOREIGN KEY (\"section_id\", \"course_run_id\")\nREFERENCES \"public\".\"activity_section\" (\"id\", \"course_run_id\")\nON DELETE RESTRICT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"section_competency_section_id_course_run_id_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "section_competency_section_id_course_run_id_fkey",
+          "public",
+          "\"public\".\"section_competency\"",
+          "f",
+          "[\"section_id\",\"course_run_id\"]",
+          "\"public\".\"activity_section\"",
+          "[\"id\",\"course_run_id\"]",
+          "r",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "competency.identity.v1",
+    "label": "Require nonblank competency identifiers and titles",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres"
+    },
+    "precheck": [
+      {
+        "description": "Competency table exists",
+        "sql": "SELECT to_regclass('public.competency') IS NOT NULL AS result"
+      }
+    ],
+    "execute": [
+      {
+        "description": "Reject empty keys, language codes and titles",
+        "sql": "ALTER TABLE public.competency ADD CONSTRAINT competency_identity_chk\n            CHECK (competency_key ~ '[^[:space:]]' AND language_code ~ '[^[:space:]]'\n              AND title ~ '[^[:space:]]')"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "Competency identity check is validated",
+        "sql": "SELECT EXISTS (SELECT FROM pg_constraint WHERE convalidated\n            AND conrelid = 'public.competency'::regclass AND conname = 'competency_identity_chk') AS result"
+      }
+    ]
+  }
+]

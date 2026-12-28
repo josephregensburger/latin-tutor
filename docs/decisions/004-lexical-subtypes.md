@@ -79,3 +79,9 @@ For the MVP, keep case requirements specific to each prepositional sense. For ex
 - Keep variants in `WordForm`, semantic classifications on senses and context-dependent attachment in the Latin realization rules.
 
 Defer a generalized `LatinCaseGovernment` table across parts of speech. Revisit after reviewing `VerbFrame` if concrete requirements justify sharing that structure.
+
+## Dec 27 clarification · scalar inherent features
+
+Use an object with lower camelCase keys and boolean, number or string values. The empty object means no additional properties supplied. Omission is distinct from false and zero. Reject null, nested structures, arrays and reserved names at ingestion and in PostgreSQL. Open keys still require linguistic review. The reserved list cannot identify every possible alias or source-specific term.
+
+Parent approved one explicit exception for the original Latin WordNet morphology tag. Preserve `lwnMorphology` as an optional nonblank string even where it duplicates structured information. Keep the exact spelling. Structured classifications and reviewed form features remain authoritative. Do not use the tag directly for grading, generation or unique identity. Defer decoding and conflict resolution to M2.1.3. Keep URIs and provenance outside this object.

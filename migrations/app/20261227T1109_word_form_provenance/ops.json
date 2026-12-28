@@ -1,0 +1,229 @@
+[
+  {
+    "id": "createNativeEnumType.WordFormOrigin",
+    "label": "Create enum type \"WordFormOrigin\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "type",
+        "name": "WordFormOrigin"
+      }
+    },
+    "precheck": [],
+    "execute": [
+      {
+        "description": "create enum type \"WordFormOrigin\"",
+        "sql": "CREATE TYPE \"public\".\"WordFormOrigin\" AS ENUM ('IMPORTED', 'GENERATED', 'MANUAL')",
+        "params": []
+      }
+    ],
+    "postcheck": []
+  },
+  {
+    "id": "column.public.word_form.source_reference",
+    "label": "Add column \"source_reference\" to \"word_form\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "source_reference",
+        "table": "word_form"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"source_reference\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "word_form",
+          "source_reference"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"source_reference\" on \"word_form\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"source_reference\"",
+        "sql": "ALTER TABLE \"public\".\"word_form\" ADD COLUMN \"source_reference\" text"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"source_reference\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "word_form",
+          "source_reference"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"source_reference\" on \"word_form\""
+        }
+      },
+      {
+        "description": "verify column \"source_reference\" has type \"text\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "word_form",
+          "source_reference",
+          "text"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "word_form.provenance.v1",
+    "label": "Require traceable word form sources",
+    "operationClass": "data",
+    "target": {
+      "id": "postgres"
+    },
+    "precheck": [
+      {
+        "description": "Every legacy origin must contain a known kind and source reference",
+        "sql": "SELECT NOT EXISTS (SELECT FROM public.word_form\n            WHERE upper(split_part(origin, ':', 1) COLLATE \"C\") NOT IN ('IMPORTED','GENERATED','MANUAL')\n               OR strpos(origin, ':') = 0\n               OR substring(origin FROM strpos(origin, ':') + 1) !~ '[^[:space:]]') AS result"
+      }
+    ],
+    "execute": [
+      {
+        "description": "Preserve the full source reference",
+        "sql": "UPDATE public.word_form SET source_reference = substring(origin FROM strpos(origin, ':') + 1)"
+      },
+      {
+        "description": "Reject blank references",
+        "sql": "ALTER TABLE public.word_form ADD CONSTRAINT word_form_source_nonblank\n            CHECK (source_reference ~ '[^[:space:]]')"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "Every form has a source reference",
+        "sql": "SELECT EXISTS (SELECT FROM pg_constraint\n            WHERE conrelid = 'public.word_form'::regclass\n              AND conname = 'word_form_source_nonblank' AND convalidated)\n            AND NOT EXISTS (SELECT FROM public.word_form WHERE source_reference IS NULL) AS result"
+      }
+    ]
+  },
+  {
+    "id": "alterNullability.setNotNull.word_form.source_reference",
+    "label": "Set NOT NULL on \"word_form\".\"source_reference\"",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "source_reference",
+        "table": "word_form"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"source_reference\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "word_form",
+          "source_reference"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"source_reference\" on \"word_form\""
+        }
+      },
+      {
+        "description": "ensure no NULL values in \"source_reference\"",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"public\".\"word_form\" WHERE \"source_reference\" IS NULL) AS \"result\"",
+        "params": [],
+        "meta": {
+          "requiredColumn": {
+            "table": "word_form",
+            "column": "source_reference",
+            "reason": "nullValues"
+          }
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "set NOT NULL on \"source_reference\"",
+        "sql": "ALTER TABLE \"public\".\"word_form\" ALTER COLUMN \"source_reference\" SET NOT NULL"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"source_reference\" is NOT NULL",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3 AND \"is_nullable\" = $4)) AS \"result\"",
+        "params": [
+          "public",
+          "word_form",
+          "source_reference",
+          "NO"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "alterType.word_form.origin",
+    "label": "Alter type of \"word_form\".\"origin\" to \"WordFormOrigin\"",
+    "operationClass": "data",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "origin",
+        "table": "word_form"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"origin\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "word_form",
+          "origin"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"origin\" on \"word_form\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "alter type of \"origin\" to \"WordFormOrigin\"",
+        "sql": "ALTER TABLE \"public\".\"word_form\" ALTER COLUMN \"origin\" TYPE \"WordFormOrigin\" USING upper(split_part(origin, ':', 1) COLLATE \"C\")::public.\"WordFormOrigin\"",
+        "meta": {
+          "convertedColumn": {
+            "table": "word_form",
+            "column": "origin",
+            "by": "conversion"
+          }
+        }
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"origin\" has type \"WordFormOrigin\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" WHERE (\"a\".\"attrelid\" = to_regclass($1) AND \"a\".\"attname\" = $2 AND \"a\".\"atttypid\" = to_regtype($3) AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "\"public\".\"word_form\"",
+          "origin",
+          "\"WordFormOrigin\""
+        ]
+      }
+    ],
+    "meta": {
+      "warning": "TABLE_REWRITE"
+    }
+  }
+]

@@ -1,14 +1,22 @@
-FROM node:22-alpine AS base
+FROM node:22-alpine AS dependencies
 WORKDIR /app
-
-FROM base AS dependencies
-COPY package.json package-lock.json ./
+COPY package.json package-lock.json tsconfig.json ./
+COPY apps/web/package.json apps/web/
+COPY apps/api/package.json apps/api/
+COPY lib/package.json lib/
 RUN npm ci
+COPY lib lib
 
-FROM base AS development
-ENV NODE_ENV=development
-COPY --from=dependencies /app/node_modules ./node_modules
-COPY . .
-RUN npm run db:generate
+FROM dependencies AS web
+COPY apps/web apps/web
 EXPOSE 3000
-CMD ["npm", "run", "dev", "--", "--hostname", "0.0.0.0"]
+CMD ["npm", "run", "dev", "-w", "apps/web", "--", "--hostname", "0.0.0.0", "--port", "3000"]
+
+FROM dependencies AS api
+COPY apps/api apps/api
+COPY prisma.config.ts ./
+COPY services/db/prisma services/db/prisma
+COPY migrations migrations
+RUN npm run db:generate
+EXPOSE 3001
+CMD ["npm", "run", "dev", "-w", "apps/api", "--", "--hostname", "0.0.0.0", "--port", "3001"]

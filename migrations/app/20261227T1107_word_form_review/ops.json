@@ -1,0 +1,162 @@
+[
+  {
+    "id": "createNativeEnumType.WordFormReviewStatus",
+    "label": "Create enum type \"WordFormReviewStatus\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "type",
+        "name": "WordFormReviewStatus"
+      }
+    },
+    "precheck": [],
+    "execute": [
+      {
+        "description": "create enum type \"WordFormReviewStatus\"",
+        "sql": "CREATE TYPE \"public\".\"WordFormReviewStatus\" AS ENUM ('PENDING', 'APPROVED', 'REJECTED')",
+        "params": []
+      }
+    ],
+    "postcheck": []
+  },
+  {
+    "id": "dropDefault.word_form.review_status",
+    "label": "Drop default on \"word_form\".\"review_status\"",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "review_status",
+        "table": "word_form"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"review_status\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "word_form",
+          "review_status"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"review_status\" on \"word_form\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "drop default on \"review_status\"",
+        "sql": "ALTER TABLE \"public\".\"word_form\" ALTER COLUMN \"review_status\" DROP DEFAULT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"review_status\" has no default",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3 AND \"column_default\" IS NULL)) AS \"result\"",
+        "params": [
+          "public",
+          "word_form",
+          "review_status"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "alterType.word_form.review_status",
+    "label": "Alter type of \"word_form\".\"review_status\" to \"WordFormReviewStatus\"",
+    "operationClass": "data",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "review_status",
+        "table": "word_form"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"review_status\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "word_form",
+          "review_status"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"review_status\" on \"word_form\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "alter type of \"review_status\" to \"WordFormReviewStatus\"",
+        "sql": "ALTER TABLE \"public\".\"word_form\" ALTER COLUMN \"review_status\" TYPE \"WordFormReviewStatus\" USING upper(\"review_status\" COLLATE \"C\")::public.\"WordFormReviewStatus\"",
+        "meta": {
+          "convertedColumn": {
+            "table": "word_form",
+            "column": "review_status",
+            "by": "conversion"
+          }
+        }
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"review_status\" has type \"WordFormReviewStatus\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" WHERE (\"a\".\"attrelid\" = to_regclass($1) AND \"a\".\"attname\" = $2 AND \"a\".\"atttypid\" = to_regtype($3) AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "\"public\".\"word_form\"",
+          "review_status",
+          "\"WordFormReviewStatus\""
+        ]
+      }
+    ],
+    "meta": {
+      "warning": "TABLE_REWRITE"
+    }
+  },
+  {
+    "id": "setDefault.word_form.review_status",
+    "label": "Set default on \"word_form\".\"review_status\"",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "review_status",
+        "table": "word_form"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"review_status\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "word_form",
+          "review_status"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"review_status\" on \"word_form\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "set default on \"review_status\"",
+        "sql": "ALTER TABLE \"public\".\"word_form\" ALTER COLUMN \"review_status\" SET DEFAULT 'PENDING'::\"WordFormReviewStatus\""
+      }
+    ],
+    "postcheck": []
+  }
+]

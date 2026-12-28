@@ -4,19 +4,23 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
+    "dev": "node scripts/run-apps.mjs dev",
+    "build": "npm run build -w apps/api && npm run build -w apps/web",
+    "start": "node scripts/run-apps.mjs start",
     "db:setup": "sh scripts/setup-databases.sh",
+    "db:check": "sh scripts/check-migrations.sh",
+    "db:seed:practice": "node --env-file-if-exists=.env.local scripts/seed-practice.mjs",
     "db:generate": "prisma contract emit",
-    "db:migrate": "prisma db migrate",
+    "db:migrate": "prisma db migrate --to app-target",
     "db:studio": "prisma studio",
-    "lint": "eslint .",
+    "lint": "eslint . && npm run format:check",
     "test": "vitest run",
     "test:watch": "vitest",
-    "typecheck": "tsc --noEmit --incremental false",
+    "typecheck": "tsc --noEmit --incremental false && tsc -p apps/api --incremental false && tsc -p apps/web --incremental false",
     "db:status": "prisma migration status",
-    "db:plan": "prisma migration plan"
+    "db:plan": "prisma migration plan",
+    "format": "prettier --write \"lib/contracts/**/*.ts\"",
+    "format:check": "prettier --check \"lib/contracts/**/*.ts\""
   },
   "dependencies": {
     "@prisma/orm-family-sql": "8.0.1",
@@ -25,11 +29,7 @@
     "@prisma/orm-target-postgres": "8.0.1",
     "@prisma/orm-toolchain": "8.0.1",
     "dotenv": "^17.2.0",
-    "next": "^16.1.0",
-    "pg": "^8.22.0",
-    "react": "^19.2.0",
-    "react-dom": "^19.2.0",
-    "temporal-polyfill": "^1.0.8"
+    "pg": "^8.22.0"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
@@ -40,9 +40,14 @@
     "@types/react-dom": "^19.0.0",
     "eslint": "^10.17.0",
     "globals": "^17.15.1",
+    "prettier": "3.10.3",
     "prisma": "8.0.1",
     "typescript": "^5.9.0",
     "typescript-eslint": "^8.77.0",
     "vitest": "^4.1.12"
-  }
+  },
+  "workspaces": [
+    "apps/*",
+    "lib"
+  ]
 }

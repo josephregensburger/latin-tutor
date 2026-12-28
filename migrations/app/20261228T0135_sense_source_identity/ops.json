@@ -1,0 +1,279 @@
+[
+  {
+    "id": "table.lexical_sense_source_identity",
+    "label": "Create table \"lexical_sense_source_identity\"",
+    "summary": "Creates table \"lexical_sense_source_identity\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "lexical_sense_source_identity"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"lexical_sense_source_identity\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"lexical_sense_source_identity\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"lexical_sense_source_identity\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"lexical_sense_source_identity\"",
+        "sql": "CREATE TABLE \"public\".\"lexical_sense_source_identity\" (\n  \"lexeme_id\" int8 NOT NULL,\n  \"reviewed_evidence\" text NOT NULL,\n  \"sense_id\" int8 NOT NULL,\n  \"source_document_id\" int8 NOT NULL,\n  \"source_lexeme_key\" text NOT NULL,\n  \"source_sense_key\" text NOT NULL,\n  PRIMARY KEY (\"source_document_id\", \"source_lexeme_key\", \"source_sense_key\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"lexical_sense_source_identity\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"lexical_sense_source_identity\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"lexical_sense_source_identity\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "index.lexeme_source_identity.lexeme_source_identity_target_key",
+    "label": "Create index \"lexeme_source_identity_target_key\" on \"lexeme_source_identity\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "lexeme_source_identity_target_key",
+        "table": "lexeme_source_identity"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"lexeme_source_identity_target_key\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"lexeme_source_identity_target_key\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"lexeme_source_identity_target_key\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"lexeme_source_identity_target_key\"",
+        "sql": "CREATE UNIQUE INDEX \"lexeme_source_identity_target_key\" ON \"public\".\"lexeme_source_identity\" (\"source_document_id\", \"source_lexeme_key\", \"lexeme_id\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"lexeme_source_identity_target_key\" exists on \"lexeme_source_identity\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND \"i\".\"indisunique\" AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"lexeme_source_identity_target_key\"",
+          "i",
+          "I",
+          "\"public\".\"lexeme_source_identity\"",
+          "btree",
+          "[\"source_document_id\",\"source_lexeme_key\",\"lexeme_id\"]",
+          "[0,0,0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.lexical_sense_source_identity.lexical_sense_source_identity_lexeme_id_sense_id_idx",
+    "label": "Create index \"lexical_sense_source_identity_lexeme_id_sense_id_idx\" on \"lexical_sense_source_identity\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "lexical_sense_source_identity_lexeme_id_sense_id_idx",
+        "table": "lexical_sense_source_identity"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"lexical_sense_source_identity_lexeme_id_sense_id_idx\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"lexical_sense_source_identity_lexeme_id_sense_id_idx\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"lexical_sense_source_identity_lexeme_id_sense_id_idx\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"lexical_sense_source_identity_lexeme_id_sense_id_idx\"",
+        "sql": "CREATE INDEX \"lexical_sense_source_identity_lexeme_id_sense_id_idx\" ON \"public\".\"lexical_sense_source_identity\" (\"lexeme_id\", \"sense_id\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"lexical_sense_source_identity_lexeme_id_sense_id_idx\" exists on \"lexical_sense_source_identity\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"lexical_sense_source_identity_lexeme_id_sense_id_idx\"",
+          "i",
+          "I",
+          "\"public\".\"lexical_sense_source_identity\"",
+          "btree",
+          "[\"lexeme_id\",\"sense_id\"]",
+          "[0,0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.lexical_sense_source_identity.sense_identity_entry_fk",
+    "label": "Add foreign key \"sense_identity_entry_fk\" on \"lexical_sense_source_identity\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "sense_identity_entry_fk",
+        "table": "lexical_sense_source_identity"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"sense_identity_entry_fk\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "sense_identity_entry_fk",
+          "public",
+          "\"public\".\"lexical_sense_source_identity\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"sense_identity_entry_fk\" on \"lexical_sense_source_identity\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"sense_identity_entry_fk\"",
+        "sql": "ALTER TABLE \"public\".\"lexical_sense_source_identity\"\nADD CONSTRAINT \"sense_identity_entry_fk\"\nFOREIGN KEY (\"source_document_id\", \"source_lexeme_key\", \"lexeme_id\")\nREFERENCES \"public\".\"lexeme_source_identity\" (\"source_document_id\", \"source_lexeme_key\", \"lexeme_id\")\nON DELETE RESTRICT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"sense_identity_entry_fk\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "sense_identity_entry_fk",
+          "public",
+          "\"public\".\"lexical_sense_source_identity\"",
+          "f",
+          "[\"source_document_id\",\"source_lexeme_key\",\"lexeme_id\"]",
+          "\"public\".\"lexeme_source_identity\"",
+          "[\"source_document_id\",\"source_lexeme_key\",\"lexeme_id\"]",
+          "r",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.lexical_sense_source_identity.sense_identity_target_fk",
+    "label": "Add foreign key \"sense_identity_target_fk\" on \"lexical_sense_source_identity\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "sense_identity_target_fk",
+        "table": "lexical_sense_source_identity"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"sense_identity_target_fk\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "sense_identity_target_fk",
+          "public",
+          "\"public\".\"lexical_sense_source_identity\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"sense_identity_target_fk\" on \"lexical_sense_source_identity\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"sense_identity_target_fk\"",
+        "sql": "ALTER TABLE \"public\".\"lexical_sense_source_identity\"\nADD CONSTRAINT \"sense_identity_target_fk\"\nFOREIGN KEY (\"lexeme_id\", \"sense_id\")\nREFERENCES \"public\".\"lexical_sense\" (\"lexeme_id\", \"id\")\nON DELETE RESTRICT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"sense_identity_target_fk\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "sense_identity_target_fk",
+          "public",
+          "\"public\".\"lexical_sense_source_identity\"",
+          "f",
+          "[\"lexeme_id\",\"sense_id\"]",
+          "\"public\".\"lexical_sense\"",
+          "[\"lexeme_id\",\"id\"]",
+          "r",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lexical.sense-identity.v1",
+    "label": "Validate local sense keys and versioned review evidence",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres"
+    },
+    "precheck": [
+      {
+        "description": "Sense identity table exists",
+        "sql": "SELECT to_regclass('public.lexical_sense_source_identity') IS NOT NULL AS result"
+      }
+    ],
+    "execute": [
+      {
+        "description": "Require trimmed nonempty keys and a v1 SHA-256 fingerprint",
+        "sql": "ALTER TABLE public.lexical_sense_source_identity ADD CONSTRAINT sense_identity_evidence_chk\n            CHECK (source_sense_key <> '' AND source_sense_key !~ '^[[:space:]]|[[:space:]]$'\n              AND reviewed_evidence ~ '^v1:[0-9a-f]{64}$')"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "Evidence constraint is validated",
+        "sql": "SELECT EXISTS (SELECT FROM pg_constraint WHERE conname='sense_identity_evidence_chk' AND convalidated) AS result"
+      }
+    ]
+  }
+]

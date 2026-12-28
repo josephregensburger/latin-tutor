@@ -1,12 +1,25 @@
 services:
   web:
-    networks: [latin-tutor, nlp]
+    networks: [frontend]
     build:
       context: .
-      target: development
-    command: ["sh", "-c", "npm run db:generate && exec npm run dev -- --hostname 0.0.0.0"]
+      target: web
     ports:
-      - "${WEB_PORT:-3030}:3000"
+      - "${WEB_BIND_ADDRESS:-127.0.0.1}:${WEB_PORT:-3030}:3000"
+    environment:
+      API_URL: http://api:3001
+    volumes:
+      - ./apps/web:/app/apps/web
+      - /app/apps/web/.next
+      - ./lib:/app/lib:ro
+    depends_on:
+      - api
+
+  api:
+    networks: [frontend, latin-tutor, nlp]
+    build:
+      context: .
+      target: api
     environment:
       DATABASE_HOST: database
       DATABASE_PORT: "5432"
@@ -14,15 +27,16 @@ services:
       DATABASE_SCHEMA_NAME: "${DATABASE_SCHEMA_NAME:-public}"
       DATABASE_USERNAME: "${DATABASE_USERNAME:?Database username required}"
       DATABASE_PASSWORD: "${DATABASE_PASSWORD:?Database password required}"
-      LATIN_NLP_URL: http://latin-nlp:8001
+      TRANSLATOR_URL: http://translator:8001
     volumes:
-      - .:/app
-      - node_modules_v8:/app/node_modules
+      - ./apps/api:/app/apps/api
+      - /app/apps/api/.next
+      - ./lib:/app/lib:ro
+      - ./services/db/prisma:/app/services/db/prisma:ro
+      - ./migrations:/app/migrations
     depends_on:
       database:
         condition: service_healthy
-      latin-nlp:
-        condition: service_started
 
   database:
     networks: [latin-tutor]
@@ -41,13 +55,16 @@ services:
       timeout: 5s
       retries: 10
 
-  latin-nlp:
+  translator:
+    profiles: [translator]
     networks: [nlp]
-    build: ./services/latin-nlp
+    build: ./services/translator
     environment:
       LATINCY_MODEL: "${LATINCY_MODEL:-la_core_web_lg}"
 
 networks:
+  frontend:
+    driver: bridge
   nlp:
     driver: bridge
     internal: true
@@ -56,5 +73,4 @@ networks:
     driver: bridge
 
 volumes:
-  node_modules_v8:
   postgres_data:

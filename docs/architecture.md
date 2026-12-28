@@ -1,24 +1,15 @@
 # Architecture
 
-## Product shape
+The [monorepo decision](decisions/013-service-boundaries.md) splits the two Next.js applications at an HTTP boundary. Both use the root npm lockfile and shared TypeScript domain code.
 
-Lingua is a local-first Latin tutor with two workflows. Student practice uses reviewed, stored sentence analyses and deterministic answer checks. Sentence authoring can call linguistic tools to propose analyses; a human reviews and approves every sentence before publication.
+## Browser and API
 
-## Services
+The browser talks to web. Server-rendered pages and server actions call the API over the server-only `API_URL` (default `http://127.0.0.1:3001`). The web proxy forwards only health, database health and the existing development practice endpoints. The API retains the development token checks and production exclusion. Admin and student pages still require authentication before shared use.
 
-- **Next.js / TypeScript** (`app/`, `components/`, `lib/`) serves the student and authoring interfaces and API routes.
-- **PostgreSQL / Prisma** (`prisma/`, `lib/database/`) stores sentences, token annotations, analysis runs, and attempts.
-- **Latin NLP service** (`services/latin-nlp/`) provides a Python API for local spaCy/LatinCy analysis. Candidate output is never treated as approved ground truth.
-- **LLM assistance** is an optional server-side authoring and tutoring capability. It is not part of routine answer grading.
+The API handles quiz creation and listing at `/internal/quizzes`, shuffled prompt retrieval at `/internal/quizzes/[id]` and grading at `/internal/quizzes/[id]/grade`. Retrieval omits the answer key. The custom request header on writes prevents ordinary browser form posts. It does not authenticate users. Keep these routes private.
 
-## Data flow
+## Storage and translation
 
-Sentence authoring → NLP candidates → human correction and approval → approved sentence store → guided SCAN / LABEL / LINK / TRANSLATE / CHECK practice → recorded attempt.
+The API owns Prisma and PostgreSQL communication for the applications. Database tooling runs from the repository root or the API container. PostgreSQL retains its existing Compose service name and volume names. See [setup and verification](../README.md) for the separate Alpine and extension-enabled lab configurations.
 
-## Current state
-
-The existing single-lesson prototype remains at `/prototype/index.html` and is presented from `/student`. The app routes, persistence models, and NLP service are foundations; authentication, sentence authoring, migrations, and native React student components remain roadmap items.
-
-## Local development
-
-Copy `.env.example` to `.env`, then use Docker Compose to start PostgreSQL, the web app, and the NLP API. Install the LatinCy model in the NLP image before using `/analyze`. Create the database schema with `npm run db:migrate` after dependencies are installed.
+The optional translator provides FastAPI health, single analysis and bulk analysis on port 8001. LatinCy output remains a review candidate. The static lesson at `/prototype/index.html` still works independently. Sentence translation, tree representation and grading are R2 design work. No learner content is sent to the Python service by the applications.

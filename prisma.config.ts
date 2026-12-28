@@ -1,11 +1,11 @@
 import "dotenv/config";
 import { definePrismaConfig } from "prisma/config";
 import { defineConfig, postgres17, postgresDriver, prisma7Schema } from "@prisma/orm-postgres/config";
-import { databaseUrl } from "./lib/database/connection";
+import { databaseUrl } from "./apps/api/database/connection";
 
 export default definePrismaConfig({
   orm: defineConfig({
-    contract: prisma7Schema("prisma/schema.prisma", {
+    contract: prisma7Schema("services/db/prisma/schema.prisma", {
       requiredCapabilities: [...postgres17, ...postgresDriver],
     }),
     output: "generated/prisma8",

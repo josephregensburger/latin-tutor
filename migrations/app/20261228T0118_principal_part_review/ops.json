@@ -1,0 +1,471 @@
+[
+  {
+    "id": "createNativeEnumType.PrincipalPartAvailability",
+    "label": "Create enum type \"PrincipalPartAvailability\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "type",
+        "name": "PrincipalPartAvailability"
+      }
+    },
+    "precheck": [],
+    "execute": [
+      {
+        "description": "create enum type \"PrincipalPartAvailability\"",
+        "sql": "CREATE TYPE \"public\".\"PrincipalPartAvailability\" AS ENUM ('PRESENT', 'UNAVAILABLE', 'UNKNOWN', 'NOT_APPLICABLE')",
+        "params": []
+      }
+    ],
+    "postcheck": []
+  },
+  {
+    "id": "createNativeEnumType.PrincipalPartReviewStatus",
+    "label": "Create enum type \"PrincipalPartReviewStatus\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "type",
+        "name": "PrincipalPartReviewStatus"
+      }
+    },
+    "precheck": [],
+    "execute": [
+      {
+        "description": "create enum type \"PrincipalPartReviewStatus\"",
+        "sql": "CREATE TYPE \"public\".\"PrincipalPartReviewStatus\" AS ENUM ('PENDING', 'APPROVED', 'REJECTED')",
+        "params": []
+      }
+    ],
+    "postcheck": []
+  },
+  {
+    "id": "table.principal_part_source",
+    "label": "Create table \"principal_part_source\"",
+    "summary": "Creates table \"principal_part_source\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "principal_part_source"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"principal_part_source\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"principal_part_source\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"principal_part_source\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"principal_part_source\"",
+        "sql": "CREATE TABLE \"public\".\"principal_part_source\" (\n  \"id\" BIGSERIAL NOT NULL,\n  \"lexeme_id\" int8 NOT NULL,\n  \"role_id\" int8 NOT NULL,\n  \"source_document_id\" int8,\n  \"source_reference\" text NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"principal_part_source\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"principal_part_source\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"principal_part_source\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "column.public.principal_part.availability",
+    "label": "Add column \"availability\" to \"principal_part\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "availability",
+        "table": "principal_part"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"availability\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "principal_part",
+          "availability"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"availability\" on \"principal_part\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"availability\"",
+        "sql": "ALTER TABLE \"public\".\"principal_part\" ADD COLUMN \"availability\" \"PrincipalPartAvailability\" DEFAULT 'PRESENT'::\"PrincipalPartAvailability\" NOT NULL"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"availability\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "principal_part",
+          "availability"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"availability\" on \"principal_part\""
+        }
+      },
+      {
+        "description": "verify column \"availability\" has type \"PrincipalPartAvailability\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" WHERE (\"a\".\"attrelid\" = to_regclass($1) AND \"a\".\"attname\" = $2 AND \"a\".\"atttypid\" = to_regtype($3) AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "\"public\".\"principal_part\"",
+          "availability",
+          "\"PrincipalPartAvailability\""
+        ]
+      },
+      {
+        "description": "verify column \"availability\" is NOT NULL",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3 AND \"is_nullable\" = $4)) AS \"result\"",
+        "params": [
+          "public",
+          "principal_part",
+          "availability",
+          "NO"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.principal_part.review_status",
+    "label": "Add column \"review_status\" to \"principal_part\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "review_status",
+        "table": "principal_part"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"review_status\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "principal_part",
+          "review_status"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"review_status\" on \"principal_part\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"review_status\"",
+        "sql": "ALTER TABLE \"public\".\"principal_part\" ADD COLUMN \"review_status\" \"PrincipalPartReviewStatus\" DEFAULT 'PENDING'::\"PrincipalPartReviewStatus\" NOT NULL"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"review_status\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "principal_part",
+          "review_status"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"review_status\" on \"principal_part\""
+        }
+      },
+      {
+        "description": "verify column \"review_status\" has type \"PrincipalPartReviewStatus\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" WHERE (\"a\".\"attrelid\" = to_regclass($1) AND \"a\".\"attname\" = $2 AND \"a\".\"atttypid\" = to_regtype($3) AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "\"public\".\"principal_part\"",
+          "review_status",
+          "\"PrincipalPartReviewStatus\""
+        ]
+      },
+      {
+        "description": "verify column \"review_status\" is NOT NULL",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3 AND \"is_nullable\" = $4)) AS \"result\"",
+        "params": [
+          "public",
+          "principal_part",
+          "review_status",
+          "NO"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "alterNullability.dropNotNull.principal_part.citation_text",
+    "label": "Drop NOT NULL on \"principal_part\".\"citation_text\"",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "citation_text",
+        "table": "principal_part"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"citation_text\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "principal_part",
+          "citation_text"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"citation_text\" on \"principal_part\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "drop NOT NULL on \"citation_text\"",
+        "sql": "ALTER TABLE \"public\".\"principal_part\" ALTER COLUMN \"citation_text\" DROP NOT NULL"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"citation_text\" is nullable",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3 AND \"is_nullable\" = $4)) AS \"result\"",
+        "params": [
+          "public",
+          "principal_part",
+          "citation_text",
+          "YES"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.principal_part_source.principal_part_attestation_key",
+    "label": "Create index \"principal_part_attestation_key\" on \"principal_part_source\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "principal_part_attestation_key",
+        "table": "principal_part_source"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"principal_part_attestation_key\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"principal_part_attestation_key\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"principal_part_attestation_key\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"principal_part_attestation_key\"",
+        "sql": "CREATE UNIQUE INDEX \"principal_part_attestation_key\" ON \"public\".\"principal_part_source\" (\"lexeme_id\", \"role_id\", \"source_document_id\", \"source_reference\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"principal_part_attestation_key\" exists on \"principal_part_source\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND \"i\".\"indisunique\" AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"principal_part_attestation_key\"",
+          "i",
+          "I",
+          "\"public\".\"principal_part_source\"",
+          "btree",
+          "[\"lexeme_id\",\"role_id\",\"source_document_id\",\"source_reference\"]",
+          "[0,0,0,0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.principal_part_source.principal_part_source_source_document_id_fkey",
+    "label": "Add foreign key \"principal_part_source_source_document_id_fkey\" on \"principal_part_source\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "principal_part_source_source_document_id_fkey",
+        "table": "principal_part_source"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"principal_part_source_source_document_id_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "principal_part_source_source_document_id_fkey",
+          "public",
+          "\"public\".\"principal_part_source\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"principal_part_source_source_document_id_fkey\" on \"principal_part_source\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"principal_part_source_source_document_id_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"principal_part_source\"\nADD CONSTRAINT \"principal_part_source_source_document_id_fkey\"\nFOREIGN KEY (\"source_document_id\")\nREFERENCES \"public\".\"source_document\" (\"id\")\nON DELETE RESTRICT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"principal_part_source_source_document_id_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "principal_part_source_source_document_id_fkey",
+          "public",
+          "\"public\".\"principal_part_source\"",
+          "f",
+          "[\"source_document_id\"]",
+          "\"public\".\"source_document\"",
+          "[\"id\"]",
+          "r",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.principal_part_source.principal_part_source_citation_fk",
+    "label": "Add foreign key \"principal_part_source_citation_fk\" on \"principal_part_source\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "principal_part_source_citation_fk",
+        "table": "principal_part_source"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"principal_part_source_citation_fk\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "principal_part_source_citation_fk",
+          "public",
+          "\"public\".\"principal_part_source\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"principal_part_source_citation_fk\" on \"principal_part_source\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"principal_part_source_citation_fk\"",
+        "sql": "ALTER TABLE \"public\".\"principal_part_source\"\nADD CONSTRAINT \"principal_part_source_citation_fk\"\nFOREIGN KEY (\"lexeme_id\", \"role_id\")\nREFERENCES \"public\".\"principal_part\" (\"lexeme_id\", \"role_id\")\nON DELETE CASCADE"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"principal_part_source_citation_fk\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "principal_part_source_citation_fk",
+          "public",
+          "\"public\".\"principal_part_source\"",
+          "f",
+          "[\"lexeme_id\",\"role_id\"]",
+          "\"public\".\"principal_part\"",
+          "[\"lexeme_id\",\"role_id\"]",
+          "c",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "principal-part.review.v1",
+    "label": "Validate citation availability and register Latin role definitions",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres"
+    },
+    "precheck": [
+      {
+        "description": "Review any blank legacy citations before upgrading",
+        "sql": "SELECT NOT EXISTS (SELECT FROM public.principal_part WHERE citation_text !~ '[^[:space:]]') AS result"
+      }
+    ],
+    "execute": [
+      {
+        "description": "Only present citations have text or a form link",
+        "sql": "ALTER TABLE public.principal_part ADD CONSTRAINT principal_part_availability_chk CHECK (\n              (availability = 'PRESENT' AND citation_text IS NOT NULL AND citation_text ~ '[^[:space:]]')\n              OR (availability <> 'PRESENT' AND citation_text IS NULL AND word_form_id IS NULL)\n            )"
+      },
+      {
+        "description": "Require a traceable source reference",
+        "sql": "ALTER TABLE public.principal_part_source ADD CONSTRAINT principal_part_reference_chk\n              CHECK (source_reference ~ '[^[:space:]]')"
+      },
+      {
+        "description": "Deduplicate citations with no registered document",
+        "sql": "CREATE UNIQUE INDEX principal_part_unregistered_source_idx\n              ON public.principal_part_source (lexeme_id, role_id, source_reference)\n              WHERE source_document_id IS NULL"
+      },
+      {
+        "description": "Register the six confirmed Latin role codes without changing existing definitions",
+        "sql": "INSERT INTO public.principal_part_role(language_code, part_of_speech, code, description)\n              VALUES\n                ('la','NOUN','NOMINATIVE_SINGULAR','Nominative singular'),\n                ('la','NOUN','GENITIVE_SINGULAR','Genitive singular'),\n                ('la','VERB','PRESENT_ACTIVE_INDICATIVE_1SG','Present active indicative, first person singular'),\n                ('la','VERB','PRESENT_ACTIVE_INFINITIVE','Present active infinitive'),\n                ('la','VERB','PERFECT_ACTIVE_INDICATIVE_1SG','Perfect active indicative, first person singular'),\n                ('la','VERB','PERFECT_PASSIVE_PARTICIPLE','Perfect passive participle')\n              ON CONFLICT (language_code, part_of_speech, code) DO NOTHING"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "Availability and source checks are enforced",
+        "sql": "SELECT count(*) = 2 AS result FROM pg_constraint\n            WHERE connamespace = 'public'::regnamespace AND convalidated\n              AND conname IN ('principal_part_availability_chk','principal_part_reference_chk')"
+      }
+    ]
+  }
+]

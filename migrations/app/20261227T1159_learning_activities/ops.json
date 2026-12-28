@@ -1,0 +1,1005 @@
+[
+  {
+    "id": "createNativeEnumType.LearningActivityReviewStatus",
+    "label": "Create enum type \"LearningActivityReviewStatus\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "type",
+        "name": "LearningActivityReviewStatus"
+      }
+    },
+    "precheck": [],
+    "execute": [
+      {
+        "description": "create enum type \"LearningActivityReviewStatus\"",
+        "sql": "CREATE TYPE \"public\".\"LearningActivityReviewStatus\" AS ENUM ('PENDING', 'APPROVED', 'REJECTED')",
+        "params": []
+      }
+    ],
+    "postcheck": []
+  },
+  {
+    "id": "createNativeEnumType.LearningFormat",
+    "label": "Create enum type \"LearningFormat\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "type",
+        "name": "LearningFormat"
+      }
+    },
+    "precheck": [],
+    "execute": [
+      {
+        "description": "create enum type \"LearningFormat\"",
+        "sql": "CREATE TYPE \"public\".\"LearningFormat\" AS ENUM ('LESSON', 'EXERCISE_SET', 'WORKED_EXAMPLE', 'INTERACTIVE_INVESTIGATION')",
+        "params": []
+      }
+    ],
+    "postcheck": []
+  },
+  {
+    "id": "createNativeEnumType.LearningMode",
+    "label": "Create enum type \"LearningMode\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "type",
+        "name": "LearningMode"
+      }
+    },
+    "precheck": [],
+    "execute": [
+      {
+        "description": "create enum type \"LearningMode\"",
+        "sql": "CREATE TYPE \"public\".\"LearningMode\" AS ENUM ('LEARN', 'GUIDED', 'INDEPENDENT', 'EXAM')",
+        "params": []
+      }
+    ],
+    "postcheck": []
+  },
+  {
+    "id": "createNativeEnumType.LearningPurpose",
+    "label": "Create enum type \"LearningPurpose\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "type",
+        "name": "LearningPurpose"
+      }
+    },
+    "precheck": [],
+    "execute": [
+      {
+        "description": "create enum type \"LearningPurpose\"",
+        "sql": "CREATE TYPE \"public\".\"LearningPurpose\" AS ENUM ('ACQUISITION', 'REINFORCEMENT', 'REMEDIATION', 'EXPLORATION', 'DIAGNOSIS', 'EVALUATION')",
+        "params": []
+      }
+    ],
+    "postcheck": []
+  },
+  {
+    "id": "table.learning_activity",
+    "label": "Create table \"learning_activity\"",
+    "summary": "Creates table \"learning_activity\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "learning_activity"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"learning_activity\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"learning_activity\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"learning_activity\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"learning_activity\"",
+        "sql": "CREATE TABLE \"public\".\"learning_activity\" (\n  \"activity_key\" text NOT NULL,\n  \"description\" text,\n  \"format\" \"LearningFormat\" NOT NULL,\n  \"id\" BIGSERIAL NOT NULL,\n  \"origin\" \"ActivityOrigin\" NOT NULL,\n  \"purpose\" \"LearningPurpose\" NOT NULL,\n  \"review_status\" \"LearningActivityReviewStatus\" DEFAULT 'PENDING'::\"LearningActivityReviewStatus\" NOT NULL,\n  \"source_document_id\" int8,\n  \"source_locator\" text,\n  \"title\" text NOT NULL,\n  \"version\" int4 NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"learning_activity\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"learning_activity\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"learning_activity\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.learning_activity_competency",
+    "label": "Create table \"learning_activity_competency\"",
+    "summary": "Creates table \"learning_activity_competency\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "learning_activity_competency"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"learning_activity_competency\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"learning_activity_competency\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"learning_activity_competency\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"learning_activity_competency\"",
+        "sql": "CREATE TABLE \"public\".\"learning_activity_competency\" (\n  \"activity_id\" int8 NOT NULL,\n  \"competency_id\" int8 NOT NULL,\n  PRIMARY KEY (\"activity_id\", \"competency_id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"learning_activity_competency\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"learning_activity_competency\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"learning_activity_competency\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.learning_activity_section",
+    "label": "Create table \"learning_activity_section\"",
+    "summary": "Creates table \"learning_activity_section\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "learning_activity_section"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"learning_activity_section\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"learning_activity_section\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"learning_activity_section\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"learning_activity_section\"",
+        "sql": "CREATE TABLE \"public\".\"learning_activity_section\" (\n  \"activity_id\" int8 NOT NULL,\n  \"section_id\" int8 NOT NULL,\n  PRIMARY KEY (\"activity_id\", \"section_id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"learning_activity_section\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"learning_activity_section\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"learning_activity_section\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.learning_activity_step",
+    "label": "Create table \"learning_activity_step\"",
+    "summary": "Creates table \"learning_activity_step\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "learning_activity_step"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"learning_activity_step\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"learning_activity_step\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"learning_activity_step\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"learning_activity_step\"",
+        "sql": "CREATE TABLE \"public\".\"learning_activity_step\" (\n  \"activity_id\" int8 NOT NULL,\n  \"instruction\" text,\n  \"mode\" \"LearningMode\" NOT NULL,\n  \"ordinal\" int4 NOT NULL,\n  \"template_key\" text,\n  \"template_version\" int4,\n  PRIMARY KEY (\"activity_id\", \"ordinal\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"learning_activity_step\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"learning_activity_step\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"learning_activity_step\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.learning_step_competency",
+    "label": "Create table \"learning_step_competency\"",
+    "summary": "Creates table \"learning_step_competency\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "learning_step_competency"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"learning_step_competency\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"learning_step_competency\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"learning_step_competency\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"learning_step_competency\"",
+        "sql": "CREATE TABLE \"public\".\"learning_step_competency\" (\n  \"activity_id\" int8 NOT NULL,\n  \"cognitive_level\" \"CognitiveLevel\" NOT NULL,\n  \"competency_id\" int8 NOT NULL,\n  \"knowledge_type\" \"KnowledgeType\" NOT NULL,\n  \"ordinal\" int4 NOT NULL,\n  PRIMARY KEY (\"activity_id\", \"ordinal\", \"competency_id\", \"cognitive_level\", \"knowledge_type\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"learning_step_competency\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"learning_step_competency\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"learning_step_competency\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "index.learning_activity.learning_activity_activity_key_version_key",
+    "label": "Create index \"learning_activity_activity_key_version_key\" on \"learning_activity\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "learning_activity_activity_key_version_key",
+        "table": "learning_activity"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"learning_activity_activity_key_version_key\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"learning_activity_activity_key_version_key\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"learning_activity_activity_key_version_key\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"learning_activity_activity_key_version_key\"",
+        "sql": "CREATE UNIQUE INDEX \"learning_activity_activity_key_version_key\" ON \"public\".\"learning_activity\" (\"activity_key\", \"version\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"learning_activity_activity_key_version_key\" exists on \"learning_activity\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND \"i\".\"indisunique\" AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"learning_activity_activity_key_version_key\"",
+          "i",
+          "I",
+          "\"public\".\"learning_activity\"",
+          "btree",
+          "[\"activity_key\",\"version\"]",
+          "[0,0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.learning_activity_competency.learning_activity_competency_competency_id_idx",
+    "label": "Create index \"learning_activity_competency_competency_id_idx\" on \"learning_activity_competency\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "learning_activity_competency_competency_id_idx",
+        "table": "learning_activity_competency"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"learning_activity_competency_competency_id_idx\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"learning_activity_competency_competency_id_idx\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"learning_activity_competency_competency_id_idx\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"learning_activity_competency_competency_id_idx\"",
+        "sql": "CREATE INDEX \"learning_activity_competency_competency_id_idx\" ON \"public\".\"learning_activity_competency\" (\"competency_id\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"learning_activity_competency_competency_id_idx\" exists on \"learning_activity_competency\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"learning_activity_competency_competency_id_idx\"",
+          "i",
+          "I",
+          "\"public\".\"learning_activity_competency\"",
+          "btree",
+          "[\"competency_id\"]",
+          "[0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.learning_activity_section.learning_activity_section_section_id_idx",
+    "label": "Create index \"learning_activity_section_section_id_idx\" on \"learning_activity_section\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "learning_activity_section_section_id_idx",
+        "table": "learning_activity_section"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"learning_activity_section_section_id_idx\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"learning_activity_section_section_id_idx\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"learning_activity_section_section_id_idx\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"learning_activity_section_section_id_idx\"",
+        "sql": "CREATE INDEX \"learning_activity_section_section_id_idx\" ON \"public\".\"learning_activity_section\" (\"section_id\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"learning_activity_section_section_id_idx\" exists on \"learning_activity_section\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"learning_activity_section_section_id_idx\"",
+          "i",
+          "I",
+          "\"public\".\"learning_activity_section\"",
+          "btree",
+          "[\"section_id\"]",
+          "[0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.learning_step_competency.learning_step_competency_activity_id_competency_id_idx",
+    "label": "Create index \"learning_step_competency_activity_id_competency_id_idx\" on \"learning_step_competency\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "learning_step_competency_activity_id_competency_id_idx",
+        "table": "learning_step_competency"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"learning_step_competency_activity_id_competency_id_idx\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"learning_step_competency_activity_id_competency_id_idx\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"learning_step_competency_activity_id_competency_id_idx\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"learning_step_competency_activity_id_competency_id_idx\"",
+        "sql": "CREATE INDEX \"learning_step_competency_activity_id_competency_id_idx\" ON \"public\".\"learning_step_competency\" (\"activity_id\", \"competency_id\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"learning_step_competency_activity_id_competency_id_idx\" exists on \"learning_step_competency\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"learning_step_competency_activity_id_competency_id_idx\"",
+          "i",
+          "I",
+          "\"public\".\"learning_step_competency\"",
+          "btree",
+          "[\"activity_id\",\"competency_id\"]",
+          "[0,0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.learning_activity.learning_activity_source_document_id_fkey",
+    "label": "Add foreign key \"learning_activity_source_document_id_fkey\" on \"learning_activity\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "learning_activity_source_document_id_fkey",
+        "table": "learning_activity"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"learning_activity_source_document_id_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "learning_activity_source_document_id_fkey",
+          "public",
+          "\"public\".\"learning_activity\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"learning_activity_source_document_id_fkey\" on \"learning_activity\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"learning_activity_source_document_id_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"learning_activity\"\nADD CONSTRAINT \"learning_activity_source_document_id_fkey\"\nFOREIGN KEY (\"source_document_id\")\nREFERENCES \"public\".\"source_document\" (\"id\")\nON DELETE RESTRICT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"learning_activity_source_document_id_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "learning_activity_source_document_id_fkey",
+          "public",
+          "\"public\".\"learning_activity\"",
+          "f",
+          "[\"source_document_id\"]",
+          "\"public\".\"source_document\"",
+          "[\"id\"]",
+          "r",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.learning_activity_competency.learning_activity_competency_competency_id_fkey",
+    "label": "Add foreign key \"learning_activity_competency_competency_id_fkey\" on \"learning_activity_competency\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "learning_activity_competency_competency_id_fkey",
+        "table": "learning_activity_competency"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"learning_activity_competency_competency_id_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "learning_activity_competency_competency_id_fkey",
+          "public",
+          "\"public\".\"learning_activity_competency\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"learning_activity_competency_competency_id_fkey\" on \"learning_activity_competency\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"learning_activity_competency_competency_id_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"learning_activity_competency\"\nADD CONSTRAINT \"learning_activity_competency_competency_id_fkey\"\nFOREIGN KEY (\"competency_id\")\nREFERENCES \"public\".\"competency\" (\"id\")\nON DELETE RESTRICT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"learning_activity_competency_competency_id_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "learning_activity_competency_competency_id_fkey",
+          "public",
+          "\"public\".\"learning_activity_competency\"",
+          "f",
+          "[\"competency_id\"]",
+          "\"public\".\"competency\"",
+          "[\"id\"]",
+          "r",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.learning_activity_competency.learning_activity_competency_activity_id_fkey",
+    "label": "Add foreign key \"learning_activity_competency_activity_id_fkey\" on \"learning_activity_competency\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "learning_activity_competency_activity_id_fkey",
+        "table": "learning_activity_competency"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"learning_activity_competency_activity_id_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "learning_activity_competency_activity_id_fkey",
+          "public",
+          "\"public\".\"learning_activity_competency\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"learning_activity_competency_activity_id_fkey\" on \"learning_activity_competency\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"learning_activity_competency_activity_id_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"learning_activity_competency\"\nADD CONSTRAINT \"learning_activity_competency_activity_id_fkey\"\nFOREIGN KEY (\"activity_id\")\nREFERENCES \"public\".\"learning_activity\" (\"id\")\nON DELETE RESTRICT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"learning_activity_competency_activity_id_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "learning_activity_competency_activity_id_fkey",
+          "public",
+          "\"public\".\"learning_activity_competency\"",
+          "f",
+          "[\"activity_id\"]",
+          "\"public\".\"learning_activity\"",
+          "[\"id\"]",
+          "r",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.learning_activity_section.learning_activity_section_section_id_fkey",
+    "label": "Add foreign key \"learning_activity_section_section_id_fkey\" on \"learning_activity_section\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "learning_activity_section_section_id_fkey",
+        "table": "learning_activity_section"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"learning_activity_section_section_id_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "learning_activity_section_section_id_fkey",
+          "public",
+          "\"public\".\"learning_activity_section\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"learning_activity_section_section_id_fkey\" on \"learning_activity_section\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"learning_activity_section_section_id_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"learning_activity_section\"\nADD CONSTRAINT \"learning_activity_section_section_id_fkey\"\nFOREIGN KEY (\"section_id\")\nREFERENCES \"public\".\"activity_section\" (\"id\")\nON DELETE RESTRICT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"learning_activity_section_section_id_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "learning_activity_section_section_id_fkey",
+          "public",
+          "\"public\".\"learning_activity_section\"",
+          "f",
+          "[\"section_id\"]",
+          "\"public\".\"activity_section\"",
+          "[\"id\"]",
+          "r",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.learning_activity_section.learning_activity_section_activity_id_fkey",
+    "label": "Add foreign key \"learning_activity_section_activity_id_fkey\" on \"learning_activity_section\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "learning_activity_section_activity_id_fkey",
+        "table": "learning_activity_section"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"learning_activity_section_activity_id_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "learning_activity_section_activity_id_fkey",
+          "public",
+          "\"public\".\"learning_activity_section\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"learning_activity_section_activity_id_fkey\" on \"learning_activity_section\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"learning_activity_section_activity_id_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"learning_activity_section\"\nADD CONSTRAINT \"learning_activity_section_activity_id_fkey\"\nFOREIGN KEY (\"activity_id\")\nREFERENCES \"public\".\"learning_activity\" (\"id\")\nON DELETE RESTRICT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"learning_activity_section_activity_id_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "learning_activity_section_activity_id_fkey",
+          "public",
+          "\"public\".\"learning_activity_section\"",
+          "f",
+          "[\"activity_id\"]",
+          "\"public\".\"learning_activity\"",
+          "[\"id\"]",
+          "r",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.learning_activity_step.learning_activity_step_activity_id_fkey",
+    "label": "Add foreign key \"learning_activity_step_activity_id_fkey\" on \"learning_activity_step\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "learning_activity_step_activity_id_fkey",
+        "table": "learning_activity_step"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"learning_activity_step_activity_id_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "learning_activity_step_activity_id_fkey",
+          "public",
+          "\"public\".\"learning_activity_step\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"learning_activity_step_activity_id_fkey\" on \"learning_activity_step\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"learning_activity_step_activity_id_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"learning_activity_step\"\nADD CONSTRAINT \"learning_activity_step_activity_id_fkey\"\nFOREIGN KEY (\"activity_id\")\nREFERENCES \"public\".\"learning_activity\" (\"id\")\nON DELETE RESTRICT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"learning_activity_step_activity_id_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "learning_activity_step_activity_id_fkey",
+          "public",
+          "\"public\".\"learning_activity_step\"",
+          "f",
+          "[\"activity_id\"]",
+          "\"public\".\"learning_activity\"",
+          "[\"id\"]",
+          "r",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.learning_step_competency.learning_step_competency_activity_id_competency_id_fkey",
+    "label": "Add foreign key \"learning_step_competency_activity_id_competency_id_fkey\" on \"learning_step_competency\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "learning_step_competency_activity_id_competency_id_fkey",
+        "table": "learning_step_competency"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"learning_step_competency_activity_id_competency_id_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "learning_step_competency_activity_id_competency_id_fkey",
+          "public",
+          "\"public\".\"learning_step_competency\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"learning_step_competency_activity_id_competency_id_fkey\" on \"learning_step_competency\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"learning_step_competency_activity_id_competency_id_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"learning_step_competency\"\nADD CONSTRAINT \"learning_step_competency_activity_id_competency_id_fkey\"\nFOREIGN KEY (\"activity_id\", \"competency_id\")\nREFERENCES \"public\".\"learning_activity_competency\" (\"activity_id\", \"competency_id\")\nON DELETE RESTRICT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"learning_step_competency_activity_id_competency_id_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "learning_step_competency_activity_id_competency_id_fkey",
+          "public",
+          "\"public\".\"learning_step_competency\"",
+          "f",
+          "[\"activity_id\",\"competency_id\"]",
+          "\"public\".\"learning_activity_competency\"",
+          "[\"activity_id\",\"competency_id\"]",
+          "r",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.learning_step_competency.learning_step_competency_activity_id_ordinal_fkey",
+    "label": "Add foreign key \"learning_step_competency_activity_id_ordinal_fkey\" on \"learning_step_competency\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "learning_step_competency_activity_id_ordinal_fkey",
+        "table": "learning_step_competency"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"learning_step_competency_activity_id_ordinal_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "learning_step_competency_activity_id_ordinal_fkey",
+          "public",
+          "\"public\".\"learning_step_competency\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"learning_step_competency_activity_id_ordinal_fkey\" on \"learning_step_competency\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"learning_step_competency_activity_id_ordinal_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"learning_step_competency\"\nADD CONSTRAINT \"learning_step_competency_activity_id_ordinal_fkey\"\nFOREIGN KEY (\"activity_id\", \"ordinal\")\nREFERENCES \"public\".\"learning_activity_step\" (\"activity_id\", \"ordinal\")\nON DELETE RESTRICT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"learning_step_competency_activity_id_ordinal_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "learning_step_competency_activity_id_ordinal_fkey",
+          "public",
+          "\"public\".\"learning_step_competency\"",
+          "f",
+          "[\"activity_id\",\"ordinal\"]",
+          "\"public\".\"learning_activity_step\"",
+          "[\"activity_id\",\"ordinal\"]",
+          "r",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "learning.activities.v1",
+    "label": "Protect reviewed lessons and validate step content",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres"
+    },
+    "precheck": [
+      {
+        "description": "Learning tables exist",
+        "sql": "SELECT to_regclass('public.learning_activity') IS NOT NULL\n            AND to_regclass('public.learning_activity_step') IS NOT NULL AS result"
+      }
+    ],
+    "execute": [
+      {
+        "description": "Require revision identity and valid provenance",
+        "sql": "ALTER TABLE public.learning_activity ADD CONSTRAINT learning_activity_identity_chk CHECK (\n            version > 0 AND activity_key ~ '[^[:space:]]' AND title ~ '[^[:space:]]'\n            AND (source_locator IS NULL OR source_locator ~ '[^[:space:]]')\n            AND (source_document_id IS NOT NULL OR (origin <> 'DOCUMENT' AND source_locator IS NULL)))"
+      },
+      {
+        "description": "Separate instruction from versioned practice",
+        "sql": "ALTER TABLE public.learning_activity_step ADD CONSTRAINT learning_step_content_chk CHECK (\n            ordinal > 0 AND (\n              (mode = 'LEARN' AND instruction IS NOT NULL AND instruction ~ '[^[:space:]]'\n                AND template_key IS NULL AND template_version IS NULL)\n              OR (mode IN ('GUIDED','INDEPENDENT','EXAM') AND instruction IS NULL\n                AND template_key IS NOT NULL AND template_key ~ '[^[:space:]]'\n                AND template_version IS NOT NULL AND template_version > 0)))"
+      },
+      {
+        "description": "Require complete targets and steps before approving a revision",
+        "sql": "CREATE FUNCTION public.check_learning_revision() RETURNS trigger\n            LANGUAGE plpgsql AS $$\n            BEGIN\n              IF TG_OP <> 'INSERT' AND OLD.review_status <> 'PENDING' THEN\n                -- A reviewed revision can be withdrawn without changing its content.\n                IF TG_OP = 'UPDATE' AND NEW.review_status = 'REJECTED' THEN\n                  OLD.review_status := NEW.review_status;\n                  IF OLD IS NOT DISTINCT FROM NEW THEN RETURN NEW; END IF;\n                END IF;\n                RAISE EXCEPTION 'Create a new revision for reviewed content' USING ERRCODE = '23514';\n              END IF;\n              IF TG_OP = 'DELETE' THEN RETURN OLD; END IF;\n              IF NEW.review_status = 'APPROVED' AND (\n                TG_OP = 'INSERT' OR NOT EXISTS (\n                  SELECT FROM public.learning_activity_step WHERE activity_id = NEW.id)\n                OR EXISTS (SELECT FROM public.learning_activity_step s WHERE s.activity_id = NEW.id\n                  AND NOT EXISTS (SELECT FROM public.learning_step_competency d\n                    WHERE d.activity_id = s.activity_id AND d.ordinal = s.ordinal))\n                OR EXISTS (SELECT FROM public.learning_activity_competency c WHERE c.activity_id = NEW.id\n                  AND NOT EXISTS (SELECT FROM public.learning_step_competency d\n                    WHERE d.activity_id = c.activity_id AND d.competency_id = c.competency_id))\n              ) THEN\n                RAISE EXCEPTION 'Map each step and target before approval' USING ERRCODE = '23514';\n              END IF;\n              RETURN NEW;\n            END $$"
+      },
+      {
+        "description": "Guard revision approval and withdrawal",
+        "sql": "CREATE TRIGGER learning_revision_guard BEFORE INSERT OR UPDATE OR DELETE\n            ON public.learning_activity FOR EACH ROW EXECUTE FUNCTION public.check_learning_revision()"
+      },
+      {
+        "description": "Lock both revisions on dependent row edits",
+        "sql": "CREATE FUNCTION public.guard_learning_content() RETURNS trigger\n            LANGUAGE plpgsql AS $$\n            DECLARE revision_status public.\"LearningActivityReviewStatus\";\n            BEGIN\n              FOR revision_status IN\n                SELECT review_status FROM public.learning_activity\n                  WHERE id IN (OLD.activity_id, NEW.activity_id) ORDER BY id FOR SHARE\n              LOOP\n                IF revision_status <> 'PENDING' THEN\n                  RAISE EXCEPTION 'Only pending revisions can be edited' USING ERRCODE = '23514';\n                END IF;\n              END LOOP;\n              IF TG_OP = 'DELETE' THEN RETURN OLD; END IF;\n              RETURN NEW;\n            END $$"
+      },
+      {
+        "description": "Protect learning_activity_step edits",
+        "sql": "CREATE TRIGGER learning_content_guard BEFORE INSERT OR UPDATE OR DELETE\n            ON public.learning_activity_step FOR EACH ROW EXECUTE FUNCTION public.guard_learning_content()"
+      },
+      {
+        "description": "Protect learning_activity_competency edits",
+        "sql": "CREATE TRIGGER learning_content_guard BEFORE INSERT OR UPDATE OR DELETE\n            ON public.learning_activity_competency FOR EACH ROW EXECUTE FUNCTION public.guard_learning_content()"
+      },
+      {
+        "description": "Protect learning_step_competency edits",
+        "sql": "CREATE TRIGGER learning_content_guard BEFORE INSERT OR UPDATE OR DELETE\n            ON public.learning_step_competency FOR EACH ROW EXECUTE FUNCTION public.guard_learning_content()"
+      },
+      {
+        "description": "Protect learning_activity_section edits",
+        "sql": "CREATE TRIGGER learning_content_guard BEFORE INSERT OR UPDATE OR DELETE\n            ON public.learning_activity_section FOR EACH ROW EXECUTE FUNCTION public.guard_learning_content()"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "Learning checks and triggers installed",
+        "sql": "SELECT count(*) = 2 AND (SELECT count(*) = 5 FROM pg_trigger WHERE tgenabled = 'O'\n            AND tgfoid IN (to_regprocedure('public.check_learning_revision()'),\n              to_regprocedure('public.guard_learning_content()'))) AS result\n            FROM pg_constraint WHERE convalidated AND connamespace = 'public'::regnamespace\n              AND conname IN ('learning_activity_identity_chk','learning_step_content_chk')"
+      }
+    ]
+  }
+]
