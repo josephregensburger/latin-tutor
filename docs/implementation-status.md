@@ -578,3 +578,15 @@ Parent will implement [MorphologyEngine](../lib/latin/morphology-engine.ts) inde
 [QuizGenerator](../lib/exercises/quiz-generator.ts) accepts a source of reviewed candidates. [QuizScorer](../lib/grading/quiz-scorer.ts) accepts a versioned policy registry. The [shared item types](../lib/exercises/quiz.ts) separate server snapshots from public prompts. These are specifications for independent implementation. No sampling, grading, persistence, routes or release behavior changed. M2.5 remains open. Suggested first checks are seeded selection against reordered fixtures and frozen-answer evaluation with an unavailable policy.
 
 Direct Node checks verified ten method-specific unimplemented errors. Typecheck, lint, edited-file Prettier and npm test passed (279 passed, 18 skipped).
+
+## M2.4 · R1 private worksheet validation · 2026-12-28
+
+Run `LATIN_GOLDEN=1 npm test -- lib/golden lib/grading/answers.test.ts` from the repository root. The opt-in suite in lib/golden reads ../latin-tutor-private/golden-answers-r1.md and ingestion/packet-review.json locally. Keep both inputs and any failure diffs private. Missing inputs fail an opted-in run. Synthetic reader and translation tests run without private files.
+
+All 71 Parent-reviewed IDs passed structural checks including review state and attribution. The 14 forward positions and 19 reverse prompts agree with the pending packet report, including ordered citations, gender, plural restrictions and shared glosses. The 20 pronoun rows check alternative handling. The 18 edge rows cover paired spellings, wrong answers, macron normalization, sense exclusions and policy expectations. D13 records policy in its prompt. lib/grading/answers.ts now checks one or more separately supplied translations without splitting internal punctuation. No routes changed.
+
+Parent confirmed teacher practice exam pronoun variants. Latin-to-English supplies the citation and gender and scores only English. English-to-Latin uses equal credit per requested component. Cognate clues are available in Learn and on request in Guided, excluded from Independent and Exam.
+
+Verification passed for `LATIN_GOLDEN=1 npm test` (365 passed, 18 integration tests skipped), typecheck, lint, edited-file Prettier and API/web build. No database comparison, writes or publication. No Parent decision needed.
+
+M2.4 remains open for runtime verification. D09 checks the reviewed unsupported expectation, D10 distinguishes the two spellings and D12 checks field counts. These checks do not establish actual morphology or partial scoring. Next M2.3 implement lookup and ambiguous analysis, then compare exact returned analyses and generated forms against R1, including irregular and unsupported requests. Verify component scoring and clue visibility when M2.5 is available.
